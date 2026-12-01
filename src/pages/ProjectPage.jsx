@@ -4,7 +4,7 @@ import LevelBadge from '../components/LevelBadge.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './ProjectPage.module.css'
 
-function ModuleRow({ projectId, module }) {
+function ModuleRow({ basePath, module }) {
   const body = (
     <>
       <span className={styles.num}>{String(module.order).padStart(2, '0')}</span>
@@ -17,7 +17,7 @@ function ModuleRow({ projectId, module }) {
   )
 
   return module.ready ? (
-    <Link to={`/p/${projectId}/${module.id}`} className={styles.row}>
+    <Link to={`${basePath}/${module.id}`} className={styles.row}>
       {body}
     </Link>
   ) : (
@@ -27,17 +27,17 @@ function ModuleRow({ projectId, module }) {
   )
 }
 
-export default function ProjectPage() {
+export default function ProjectPage({ interview = false }) {
   const { projectId } = useParams()
-  const project = getProject(projectId)
+  const project = getProject(interview ? 'devops-interview' : projectId)
 
   if (!project) return <NotFound />
 
   return (
     <>
-      <Link to="/" className={styles.back}>
+      {!interview && <Link to="/" className={styles.back}>
         ← Все проекты
-      </Link>
+      </Link>}
 
       <header className={styles.header}>
         <h1>{project.title}</h1>
@@ -47,15 +47,22 @@ export default function ProjectPage() {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <a href={project.repo} target="_blank" rel="noreferrer">
-          Репозиторий на GitHub ↗
-        </a>
+        {project.repo && (
+          <a href={project.repo} target="_blank" rel="noreferrer">
+            Репозиторий на GitHub ↗
+          </a>
+        )}
+        {project.source && (
+          <a href={project.source} target="_blank" rel="noreferrer">
+            Программа тренировок Яндекса ↗
+          </a>
+        )}
       </header>
 
       <h2 className={styles.sectionTitle}>Модули</h2>
       <div className={styles.list}>
         {project.modules.map((module) => (
-          <ModuleRow key={module.id} projectId={project.id} module={module} />
+          <ModuleRow key={module.id} basePath={interview ? '/interview' : `/p/${project.id}`} module={module} />
         ))}
       </div>
     </>

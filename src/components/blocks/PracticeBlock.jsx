@@ -3,6 +3,32 @@ import CodeBlock from '../CodeBlock.jsx'
 import useLocalStorage from '../../hooks/useLocalStorage.js'
 import styles from './PracticeBlock.module.css'
 
+function PracticeCheck({ check, markSolved }) {
+  const [answer, setAnswer] = useState('')
+  const [feedback, setFeedback] = useState('')
+
+  function verify(event) {
+    event.preventDefault()
+    const matches = check.accepted.includes(answer.trim())
+    setFeedback(matches ? 'Верно.' : 'Этот вариант не совпал с образцом. Сверься с решением или проверь в терминале.')
+    if (matches) markSolved()
+  }
+
+  return (
+    <form className={styles.checkForm} onSubmit={verify}>
+      <label>
+        {check.prompt}
+        <input required value={answer} onChange={(event) => {
+          setAnswer(event.target.value)
+          setFeedback('')
+        }} />
+      </label>
+      <button type="submit" className={styles.btn}>Проверить</button>
+      <p role="status">{feedback}</p>
+    </form>
+  )
+}
+
 function TaskCard({ task, index, solved, onToggleSolved }) {
   const [showHint, setShowHint] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
@@ -18,6 +44,9 @@ function TaskCard({ task, index, solved, onToggleSolved }) {
       </header>
 
       <p className={styles.task}>{task.task}</p>
+      {task.check && <PracticeCheck check={task.check} markSolved={() => {
+        if (!solved) onToggleSolved()
+      }} />}
 
       <div className={styles.actions}>
         {task.hint && (

@@ -5,6 +5,10 @@
 }
 
 .header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -12,6 +16,16 @@
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(8px);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.nav a[aria-current='page'] {
+  font-weight: 700;
 }
 
 .logo {

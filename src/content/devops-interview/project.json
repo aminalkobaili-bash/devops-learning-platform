@@ -1,0 +1,17 @@
+{
+  "id": "devops-interview",
+  "title": "Подготовка к DevOps-собеседованию",
+  "description": "Короткие конспекты для чтения с телефона, домашние задания и вопросы для самопроверки. Сейчас доступно первое занятие.",
+  "stack": ["Linux", "Сети", "Облако", "PostgreSQL"],
+  "source": "https://yandex.ru/yaintern/training/devops-training",
+  "modules": [
+    { "id": "01-devops-engineer", "order": 1, "title": "Кто такой DevOps-инженер", "level": "beginner", "topics": ["автоматизация", "эксплуатация", "диагностика"] },
+    { "id": "02-cloud", "order": 2, "title": "Облако. Кто виноват и что делать?", "level": "intermediate", "topics": ["облако", "надёжность"] },
+    { "id": "03-linux-processes", "order": 3, "title": "Процессы Linux", "level": "intermediate", "topics": ["потоки", "cgroups", "namespaces"] },
+    { "id": "04-networks", "order": 4, "title": "Сети. Часть 1", "level": "intermediate", "topics": ["сетевой стек", "диагностика"] },
+    { "id": "05-linux-cli", "order": 5, "title": "Linux: инструменты командной строки", "level": "intermediate", "topics": ["CLI", "анализ производительности"] },
+    { "id": "06-databases", "order": 6, "title": "Базы данных", "level": "intermediate", "topics": ["PostgreSQL", "архитектура"] },
+    { "id": "07-networks", "order": 7, "title": "Сети. Часть 2", "level": "intermediate", "topics": ["протоколы", "передача данных"] },
+    { "id": "08-cloud-platform", "order": 8, "title": "Как запустить облако", "level": "advanced", "topics": ["облачная платформа", "отказоустойчивость"] }
+  ]
+}

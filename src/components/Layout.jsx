@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import styles from './Layout.module.css'
 
 export default function Layout() {
@@ -16,6 +16,10 @@ export default function Layout() {
         <Link to="/" className={styles.logo}>
           <span className={styles.prompt}>$</span> devops-learning
         </Link>
+        <nav className={styles.nav} aria-label="Разделы сайта">
+          <NavLink to="/" end>База проектов</NavLink>
+          <NavLink to="/interview">Подготовка к собеседованию</NavLink>
+        </nav>
       </header>
       <main className={styles.main}>
         <Outlet />

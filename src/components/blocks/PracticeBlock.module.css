@@ -113,3 +113,13 @@
 .empty {
   color: var(--muted);
 }
+.checkForm input {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font: inherit;
+}

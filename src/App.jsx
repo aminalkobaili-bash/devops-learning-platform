@@ -10,6 +10,8 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="interview" element={<ProjectPage interview />} />
+        <Route path="interview/:moduleId" element={<ModulePage interview />} />
         <Route path="p/:projectId" element={<ProjectPage />} />
         <Route path="p/:projectId/:moduleId" element={<ModulePage />} />
         <Route path="*" element={<NotFound />} />

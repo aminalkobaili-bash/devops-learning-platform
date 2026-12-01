@@ -115,3 +115,13 @@
 .empty {
   color: var(--muted);
 }
+.writtenAnswer {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px;
+  resize: vertical;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font: inherit;
+}

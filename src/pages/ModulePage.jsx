@@ -5,6 +5,7 @@ import LevelBadge from '../components/LevelBadge.jsx'
 import TheoryBlock from '../components/blocks/TheoryBlock.jsx'
 import PracticeBlock from '../components/blocks/PracticeBlock.jsx'
 import QuizBlock from '../components/blocks/QuizBlock.jsx'
+import WrittenQuestions from '../components/blocks/WrittenQuestions.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './ModulePage.module.css'
 
@@ -23,30 +24,40 @@ function Section({ id, title, children }) {
   )
 }
 
-function ModuleNav({ projectId, prev, next }) {
+function ModuleNav({ basePath, prev, next }) {
   return (
     <nav className={styles.pager}>
       {prev ? (
-        <Link to={`/p/${projectId}/${prev.id}`}>← {prev.title}</Link>
+        <Link to={`${basePath}/${prev.id}`}>← {prev.title}</Link>
       ) : (
         <span />
       )}
-      {next && <Link to={`/p/${projectId}/${next.id}`}>{next.title} →</Link>}
+      {next && <Link to={`${basePath}/${next.id}`}>{next.title} →</Link>}
     </nav>
   )
 }
 
-export default function ModulePage() {
+export default function ModulePage({ interview = false }) {
   const { projectId, moduleId } = useParams()
-  const result = getModule(projectId, moduleId)
+  const result = getModule(interview ? 'devops-interview' : projectId, moduleId)
 
   if (!result) return <NotFound />
 
   const { project, meta, data, theory, prev, next } = result
+  const basePath = interview ? '/interview' : `/p/${project.id}`
+  const sections = interview
+    ? [SECTIONS[0], { id: 'quiz', title: 'Вопросы по теории' }, SECTIONS[1]]
+    : SECTIONS
+  const practice = data && (
+    <Section id="practice" title="Практика">
+      {data.homework && <p><a href={data.homework}>Оригинал домашнего задания Яндекса</a></p>}
+      <PracticeBlock tasks={data.practice} storageKey={`practice:${project.id}/${meta.id}`} />
+    </Section>
+  )
 
   return (
     <>
-      <Link to={`/p/${project.id}`} className={styles.back}>
+      <Link to={basePath} className={styles.back}>
         ← {project.title}
       </Link>
 
@@ -59,7 +70,7 @@ export default function ModulePage() {
         {data && (
           <nav className={styles.toc}>
             {/* Кнопки, а не <a href="#id">: в HashRouter часть URL после # занята маршрутом */}
-            {SECTIONS.map((s) => (
+            {sections.map((s) => (
               <button
                 key={s.id}
                 type="button"
@@ -79,18 +90,18 @@ export default function ModulePage() {
           <Section id="theory" title="Теория">
             <TheoryBlock markdown={theory} />
           </Section>
-          <Section id="practice" title="Практика">
-            <PracticeBlock tasks={data.practice} storageKey={`practice:${project.id}/${meta.id}`} />
-          </Section>
-          <Section id="quiz" title="Квиз">
+          {!interview && practice}
+          <Section id="quiz" title={interview ? 'Вопросы по теории' : 'Квиз'}>
+            {data.writtenQuestions && <WrittenQuestions questions={data.writtenQuestions} storageKey={`written:${project.id}/${meta.id}`} />}
             <QuizBlock questions={data.quiz} storageKey={`quiz:${project.id}/${meta.id}`} />
           </Section>
+          {interview && practice}
         </Fragment>
       ) : (
         <p className={styles.empty}>Модуль ещё не заполнен.</p>
       )}
 
-      <ModuleNav projectId={project.id} prev={prev} next={next} />
+      <ModuleNav basePath={basePath} prev={prev?.ready ? prev : null} next={next?.ready ? next : null} />
     </>
   )
 }
