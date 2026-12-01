@@ -1,0 +1,45 @@
+{
+  "id": "networking",
+  "theoryFile": "networking.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Что проверять при DNS-ошибке?",
+      "answer": "Написание имени, настройки резолвера и ответ DNS."
+    },
+    {
+      "id": "written-2",
+      "question": "Что уже произошло, если получен HTTP 503?",
+      "answer": "Клиент установил соединение с компонентом, который сформировал HTTP-ответ."
+    }
+  ],
+  "practice": [
+    {
+      "id": "route",
+      "task": "Найди маршрут до тестового адреса, прочитай исходный IP и интерфейс.",
+      "hint": "ip route get показывает решение без отправки пакета.",
+      "solution": "ip -br address\nip route get 192.0.2.10",
+      "language": "bash"
+    },
+    {
+      "id": "request",
+      "task": "Запроси существующий и отсутствующий путь своего локального сервиса. Объясни разницу по verbose-выводу.",
+      "hint": "Сравни статус и тело ответа.",
+      "solution": "curl -v --max-time 3 http://127.0.0.1:8000/\ncurl -v --max-time 3 http://127.0.0.1:8000/missing",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что сопоставляет имя с IP?",
+      "options": [
+        "DNS",
+        "TLS",
+        "TCP"
+      ],
+      "correctIndex": 0,
+      "explanation": "DNS возвращает записи имени, включая адреса."
+    }
+  ]
+}

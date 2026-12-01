@@ -1,0 +1,51 @@
+{
+  "id": "git-team",
+  "theoryFile": "git-team.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему rebase общей ветки требует координации?",
+      "answer": "Новые коммиты получают другие SHA, история коллег может разойтись."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему origin/main и main могут различаться?",
+      "answer": "origin/main — последнее известное состояние удалённой ветки, main — локальная ссылка."
+    }
+  ],
+  "practice": [
+    {
+      "id": "conflict",
+      "task": "В отдельном учебном репозитории измени одну строку в обеих ветках, слей их и разреши конфликт.",
+      "hint": "Начни с version=1. В feature сделай version=2, в main — version=3. Закоммить оба изменения.",
+      "solution": "git merge feature/config\ngit status\n# Отредактируй конфликтный файл, затем git add и git commit.\ngit log --oneline --graph --all",
+      "language": "bash"
+    },
+    {
+      "id": "undo",
+      "task": "Создай отдельный тестовый коммит и отмени его с сохранением истории.",
+      "hint": "Отменяй последний обычный коммит этого упражнения.",
+      "solution": "git revert --no-edit HEAD\ngit log -2 --oneline",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши подкоманду для обратного коммита.",
+        "accepted": [
+          "revert"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что обновляет git fetch origin?",
+      "options": [
+        "Сведения об удалённых ветках",
+        "Рабочие файлы немедленно",
+        "Историю на сервере"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fetch получает объекты и обновляет ссылки удалённого отслеживания."
+    }
+  ]
+}

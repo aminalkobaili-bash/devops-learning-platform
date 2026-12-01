@@ -1,0 +1,45 @@
+{
+  "id": "delivery",
+  "theoryFile": "delivery.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Чем артефакт отличается от окружения?",
+      "answer": "Артефакт — сборка, окружение — настройки и ресурсы, в которых она запускается."
+    },
+    {
+      "id": "written-2",
+      "question": "Зачем smoke test после деплоя?",
+      "answer": "Он проверяет доступность и минимальный пользовательский сценарий на целевой среде."
+    }
+  ],
+  "practice": [
+    {
+      "id": "gate",
+      "task": "Смоделируй локальную проверку перед сборкой. Убери тестовый index.html из контекста и проверь, что build не запускается.",
+      "hint": "Оператор && переходит к сборке только при успехе проверки.",
+      "solution": "test -s index.html && docker build -t junior-web:checked .",
+      "language": "bash"
+    },
+    {
+      "id": "smoke",
+      "task": "Напиши проверку, которая падает при HTTP-ошибке или несовпадении версии.",
+      "hint": "Остановись, если curl вернул ошибку. Затем сравни тело с ожидаемым текстом.",
+      "solution": "body=$(curl --fail --silent --show-error --max-time 3 http://127.0.0.1:8080/) || exit 1\n[ \"$body\" = 'version=1' ]",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Как лучше идентифицировать образ для релиза?",
+      "options": [
+        "Неизменяемым digest",
+        "Плавающим latest",
+        "Именем разработчика"
+      ],
+      "correctIndex": 0,
+      "explanation": "Digest фиксирует содержимое."
+    }
+  ]
+}

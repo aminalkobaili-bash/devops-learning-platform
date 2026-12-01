@@ -37,16 +37,17 @@ function ModuleNav({ basePath, prev, next }) {
   )
 }
 
-export default function ModulePage({ interview = false }) {
+export default function ModulePage({ sectionId, basePath: sectionPath }) {
   const { projectId, moduleId } = useParams()
-  const result = getModule(interview ? 'devops-interview' : projectId, moduleId)
+  const result = getModule(sectionId ?? projectId, moduleId)
 
   if (!result) return <NotFound />
 
   const { project, meta, data, theory, prev, next } = result
-  const basePath = interview ? '/interview' : `/p/${project.id}`
-  const sections = interview
-    ? [SECTIONS[0], { id: 'quiz', title: 'Вопросы по теории' }, SECTIONS[1]]
+  const basePath = sectionPath ?? `/p/${project.id}`
+  const quizTitle = sectionId ? 'Вопросы для самопроверки' : 'Квиз'
+  const sections = sectionId
+    ? [SECTIONS[0], { id: 'quiz', title: quizTitle }, SECTIONS[1]]
     : SECTIONS
   const practice = data && (
     <Section id="practice" title="Практика">
@@ -90,12 +91,12 @@ export default function ModulePage({ interview = false }) {
           <Section id="theory" title="Теория">
             <TheoryBlock markdown={theory} />
           </Section>
-          {!interview && practice}
-          <Section id="quiz" title={interview ? 'Вопросы по теории' : 'Квиз'}>
+          {!sectionId && practice}
+          <Section id="quiz" title={quizTitle}>
             {data.writtenQuestions && <WrittenQuestions questions={data.writtenQuestions} storageKey={`written:${project.id}/${meta.id}`} />}
             <QuizBlock questions={data.quiz} storageKey={`quiz:${project.id}/${meta.id}`} />
           </Section>
-          {interview && practice}
+          {sectionId && practice}
         </Fragment>
       ) : (
         <p className={styles.empty}>Модуль ещё не заполнен.</p>

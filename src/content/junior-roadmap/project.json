@@ -1,0 +1,96 @@
+{
+  "id": "junior-roadmap",
+  "title": "Маршрут Junior DevOps",
+  "description": "Учи технологии по порядку. У каждого шага есть минимальные навыки, пошаговые примеры и критерий готовности. После базового маршрута переходи к общему и техническому собеседованиям.",
+  "stack": [
+    "Linux",
+    "Git",
+    "Сети",
+    "Docker",
+    "CI/CD",
+    "Эксплуатация"
+  ],
+  "modules": [
+    {
+      "id": "linux",
+      "title": "Linux: от терминала до диагностики сервиса",
+      "level": "beginner",
+      "topics": [
+        "права",
+        "процессы",
+        "журналы"
+      ],
+      "order": 1
+    },
+    {
+      "id": "git-basics",
+      "title": "Git: зачем нужен и как устроен",
+      "level": "beginner",
+      "topics": [
+        "рабочая папка",
+        "index",
+        "commit"
+      ],
+      "order": 2
+    },
+    {
+      "id": "git-team",
+      "title": "Git в команде: ветки, конфликты и откат",
+      "level": "beginner",
+      "topics": [
+        "branch",
+        "merge",
+        "remote",
+        "revert"
+      ],
+      "order": 3
+    },
+    {
+      "id": "networking",
+      "title": "Сети: от адреса до HTTP-ответа",
+      "level": "beginner",
+      "topics": [
+        "IP",
+        "DNS",
+        "TCP",
+        "HTTP"
+      ],
+      "order": 4
+    },
+    {
+      "id": "docker",
+      "title": "Docker: сборка и запуск приложения",
+      "level": "beginner",
+      "topics": [
+        "Dockerfile",
+        "порты",
+        "тома",
+        "Compose"
+      ],
+      "order": 5
+    },
+    {
+      "id": "delivery",
+      "title": "CI/CD: от коммита до проверки релиза",
+      "level": "intermediate",
+      "topics": [
+        "тесты",
+        "registry",
+        "smoke test"
+      ],
+      "order": 6
+    },
+    {
+      "id": "operations",
+      "title": "Эксплуатация: доступы, мониторинг и восстановление",
+      "level": "intermediate",
+      "topics": [
+        "SSH",
+        "метрики",
+        "backup",
+        "инциденты"
+      ],
+      "order": 7
+    }
+  ]
+}

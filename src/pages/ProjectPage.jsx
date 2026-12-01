@@ -27,15 +27,15 @@ function ModuleRow({ basePath, module }) {
   )
 }
 
-export default function ProjectPage({ interview = false }) {
+export default function ProjectPage({ sectionId, basePath }) {
   const { projectId } = useParams()
-  const project = getProject(interview ? 'devops-interview' : projectId)
+  const project = getProject(sectionId ?? projectId)
 
   if (!project) return <NotFound />
 
   return (
     <>
-      {!interview && <Link to="/" className={styles.back}>
+      {!sectionId && <Link to="/" className={styles.back}>
         ← Все проекты
       </Link>}
 
@@ -57,7 +57,7 @@ export default function ProjectPage({ interview = false }) {
       <h2 className={styles.sectionTitle}>Модули</h2>
       <div className={styles.list}>
         {project.modules.map((module) => (
-          <ModuleRow key={module.id} basePath={interview ? '/interview' : `/p/${project.id}`} module={module} />
+          <ModuleRow key={module.id} basePath={basePath ?? `/p/${project.id}`} module={module} />
         ))}
       </div>
     </>

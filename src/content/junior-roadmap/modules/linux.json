@@ -1,0 +1,52 @@
+{
+  "id": "linux",
+  "theoryFile": "linux.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Что показывает ss -ltn?",
+      "answer": "Слушающие TCP-сокеты с числовыми адресами и портами."
+    },
+    {
+      "id": "written-2",
+      "question": "Чем отличаются 404 и Connection refused?",
+      "answer": "404 — полученный HTTP-ответ. При отказе подключения HTTP-обмен не начался."
+    }
+  ],
+  "practice": [
+    {
+      "id": "permissions",
+      "task": "В учебном файле оставь владельцу чтение и запись, группе чтение.",
+      "hint": "Сопоставь r=4, w=2, x=1.",
+      "solution": "touch training.conf\nchmod 640 training.conf\nls -l training.conf",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши числовой режим.",
+        "accepted": [
+          "640",
+          "0640"
+        ]
+      }
+    },
+    {
+      "id": "health",
+      "task": "Запусти сервер и сравни рабочий путь, отсутствующий путь и запрос после остановки.",
+      "hint": "Смотри HTTP-статус и ошибки соединения.",
+      "solution": "curl -i http://127.0.0.1:8000/\ncurl -i http://127.0.0.1:8000/missing\n# Останови сервер и повтори запрос.",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Где начать искать журнал службы под systemd?",
+      "options": [
+        "journalctl -u имя-службы",
+        "git status",
+        "chmod"
+      ],
+      "correctIndex": 0,
+      "explanation": "Фильтр -u выбирает записи юнита."
+    }
+  ]
+}

@@ -5,13 +5,23 @@ import ProjectPage from './pages/ProjectPage.jsx'
 import ModulePage from './pages/ModulePage.jsx'
 import NotFound from './pages/NotFound.jsx'
 
+const studySections = [
+  { path: 'roadmap', projectId: 'junior-roadmap' },
+  { path: 'general-interview', projectId: 'general-interview' },
+  { path: 'interview', projectId: 'devops-interview' },
+]
+
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="interview" element={<ProjectPage interview />} />
-        <Route path="interview/:moduleId" element={<ModulePage interview />} />
+        {studySections.map(({ path, projectId }) => (
+          <Route key={path} path={path}>
+            <Route index element={<ProjectPage sectionId={projectId} basePath={`/${path}`} />} />
+            <Route path=":moduleId" element={<ModulePage sectionId={projectId} basePath={`/${path}`} />} />
+          </Route>
+        ))}
         <Route path="p/:projectId" element={<ProjectPage />} />
         <Route path="p/:projectId/:moduleId" element={<ModulePage />} />
         <Route path="*" element={<NotFound />} />

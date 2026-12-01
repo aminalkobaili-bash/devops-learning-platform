@@ -1,0 +1,52 @@
+{
+  "id": "git-basics",
+  "theoryFile": "git-basics.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Что произойдёт, если отредактировать файл после git add?",
+      "answer": "В staging останется прежняя версия до повторного git add."
+    },
+    {
+      "id": "written-2",
+      "question": "Зачем фиксировать SHA коммита в CI?",
+      "answer": "Чтобы связать сборку, проверку и выложенный артефакт с исходным кодом."
+    }
+  ],
+  "practice": [
+    {
+      "id": "staging",
+      "task": "Подготовь version=2 через git add. Затем замени её на version=3 без повторного add. Покажи обе разницы.",
+      "hint": "Сравни git diff и git diff --cached.",
+      "solution": "git diff\n# version=2 → version=3\ngit diff --cached\n# version=1 → version=2",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши флаг git diff для подготовленных изменений.",
+        "accepted": [
+          "--cached",
+          "--staged"
+        ]
+      }
+    },
+    {
+      "id": "history",
+      "task": "Сделай второй коммит и покажи его изменения и два SHA.",
+      "hint": "Используй git show и git log.",
+      "solution": "git show HEAD\ngit log -2 --format='%h %s'",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что делает .gitignore с уже отслеживаемым файлом?",
+      "options": [
+        "Файл продолжает отслеживаться",
+        "Файл удаляется из истории",
+        "Git отзывает секрет"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ignore применяется к неотслеживаемым файлам."
+    }
+  ]
+}

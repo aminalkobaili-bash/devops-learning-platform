@@ -1,0 +1,51 @@
+{
+  "id": "docker",
+  "theoryFile": "docker.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Зачем нужен Dockerfile?",
+      "answer": "Фиксирует шаги построения образа из исходных файлов."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему localhost внутри контейнера не ведёт на соседний контейнер?",
+      "answer": "Он обозначает loopback текущего сетевого пространства."
+    }
+  ],
+  "practice": [
+    {
+      "id": "image",
+      "task": "Собери сайт из инструкции и проверь, что HTTP-ответ содержит version=1.",
+      "hint": "Образ получает index.html во время build.",
+      "solution": "docker build -t junior-web:1 .\ndocker run --rm -d --name junior-web -p 127.0.0.1:8080:80 junior-web:1\ncurl -fsS http://127.0.0.1:8080/\ndocker stop junior-web",
+      "language": "bash"
+    },
+    {
+      "id": "compose",
+      "task": "Перенеси тот же запуск в compose.yaml, проверь и останови свой стенд.",
+      "hint": "Укажи build: . и привязку 127.0.0.1.",
+      "solution": "services:\n  web:\n    build: .\n    ports:\n      - '127.0.0.1:8080:80'",
+      "language": "yaml",
+      "check": {
+        "prompt": "Впиши подкоманду Compose для проверки итоговой конфигурации.",
+        "accepted": [
+          "config"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что сохраняет данные независимо от замены контейнера?",
+      "options": [
+        "Именованный том",
+        "PID процесса",
+        "Временный слой контейнера"
+      ],
+      "correctIndex": 0,
+      "explanation": "У тома свой жизненный цикл."
+    }
+  ]
+}
