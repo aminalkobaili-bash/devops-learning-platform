@@ -1,0 +1,52 @@
+{
+  "id": "linux-disks",
+  "theoryFile": "linux-disks.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему df -h и du могут расходиться?",
+      "answer": "df считает блоки файловой системы, du обходит доступные имена. Удалённый файл может оставаться открытым и занимать блоки."
+    },
+    {
+      "id": "written-2",
+      "question": "Что значит 100% inode при свободных гигабайтах?",
+      "answer": "Файловая система исчерпала записи для новых файлов, хотя место для данных ещё есть."
+    }
+  ],
+  "practice": [
+    {
+      "id": "mount",
+      "task": "Найди, на каком устройстве и файловой системе лежит твой домашний каталог. Сопоставь вывод трёх команд.",
+      "hint": "findmnt -T ищет точку по пути.",
+      "solution": "findmnt -T \"$HOME\"\nlsblk -f\ndf -h \"$HOME\"\ndf -i \"$HOME\"",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши флаг df для inode.",
+        "accepted": [
+          "-i",
+          "--inodes"
+        ]
+      }
+    },
+    {
+      "id": "sizes",
+      "task": "В своей временной папке создай два небольших файла и выведи размеры каталогов по убыванию.",
+      "hint": "Используй du и sort -rh.",
+      "solution": "lab=$(mktemp -d)\nmkdir \"$lab/a\" \"$lab/b\"\ndd if=/dev/zero of=\"$lab/a/data\" bs=1024 count=8 status=none\ndd if=/dev/zero of=\"$lab/b/data\" bs=1024 count=32 status=none\ndu -h --max-depth=1 \"$lab\" | sort -rh",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что связывает файловую систему с каталогом?",
+      "options": [
+        "Монтирование",
+        "Смена владельца",
+        "DNS"
+      ],
+      "correctIndex": 0,
+      "explanation": "Точка монтирования открывает доступ к файловой системе."
+    }
+  ]
+}

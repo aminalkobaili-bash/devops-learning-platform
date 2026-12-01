@@ -1,0 +1,52 @@
+{
+  "id": "linux-permissions",
+  "theoryFile": "linux-permissions.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему права самого файла могут быть правильными, а чтение не работает?",
+      "answer": "У пользователя может не быть права x хотя бы на одном из каталогов в пути."
+    },
+    {
+      "id": "written-2",
+      "question": "Чем chmod отличается от chown?",
+      "answer": "chmod меняет разрешения, chown меняет владельца или группу."
+    }
+  ],
+  "practice": [
+    {
+      "id": "mode",
+      "task": "В своей временной папке установи файлу режим: владельцу чтение и запись, группе чтение, остальным без доступа.",
+      "hint": "Сложи значения r и w.",
+      "solution": "lab=$(mktemp -d)\ntouch \"$lab/app.conf\"\nchmod 640 \"$lab/app.conf\"\nstat -c '%A %a %U %G %n' \"$lab/app.conf\"",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши режим.",
+        "accepted": [
+          "640",
+          "0640"
+        ]
+      }
+    },
+    {
+      "id": "path",
+      "task": "В своей временной папке проверь текущего пользователя и права всех компонентов пути к созданному файлу.",
+      "hint": "Используй id и namei -l.",
+      "solution": "id\nnamei -l \"$lab/app.conf\"",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Какое право нужно для прохода через каталог по известному имени?",
+      "options": [
+        "x",
+        "w",
+        "Только r"
+      ],
+      "correctIndex": 0,
+      "explanation": "Право x позволяет обращаться к объектам внутри каталога по имени."
+    }
+  ]
+}

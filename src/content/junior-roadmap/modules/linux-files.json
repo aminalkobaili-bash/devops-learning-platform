@@ -1,0 +1,45 @@
+{
+  "id": "linux-files",
+  "theoryFile": "linux-files.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Когда нужен find, а когда grep?",
+      "answer": "find ищет файлы по их свойствам. grep ищет строки, соответствующие шаблону."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему символьная ссылка может стать битой?",
+      "answer": "Она хранит путь. Если цель переместили и по старому пути ничего нет, ссылка уже не ведёт к файлу."
+    }
+  ],
+  "practice": [
+    {
+      "id": "navigation",
+      "task": "Создай временный каталог. В нём создай папки config и backup, файл с пробелом в имени и его копию. Покажи текущий путь и результат поиска.",
+      "hint": "Используй mktemp -d и заключай имена в кавычки.",
+      "solution": "lab=$(mktemp -d)\ncd \"$lab\"\nmkdir config backup\nprintf 'mode=dev\\n' > 'config/app settings.conf'\ncp 'config/app settings.conf' backup/\npwd\nfind . -type f -name '*.conf'",
+      "language": "bash"
+    },
+    {
+      "id": "archive",
+      "task": "В каталоге предыдущего задания сделай символьную ссылку на настройки, упакуй config в архив и проверь его содержимое.",
+      "hint": "ln -s создаёт ссылку, tar -tzf показывает список.",
+      "solution": "ln -s 'config/app settings.conf' app.conf\nreadlink app.conf\ntar -czf config.tar.gz config\ntar -tzf config.tar.gz",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что показывает pwd?",
+      "options": [
+        "Текущий каталог",
+        "Все открытые файлы",
+        "Свободное место"
+      ],
+      "correctIndex": 0,
+      "explanation": "pwd показывает рабочий путь."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "linux-network",
+  "theoryFile": "linux-network.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему служба на 127.0.0.1 не видна с другой машины?",
+      "answer": "Она принимает подключения только через loopback."
+    },
+    {
+      "id": "written-2",
+      "question": "Где должен храниться приватный SSH-ключ?",
+      "answer": "На клиентской стороне с закрытыми правами. На сервер передаётся публичный ключ."
+    }
+  ],
+  "practice": [
+    {
+      "id": "port",
+      "task": "Запусти в одном терминале учебный сервер из первого урока. В другом проверь, кто слушает 8000 и с какого адреса можно подключиться.",
+      "hint": "Сравни локальный адрес в ss и URL запроса.",
+      "solution": "ss -ltnp 'sport = :8000'\ncurl -v --max-time 3 http://127.0.0.1:8000/",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши IPv4-адрес loopback.",
+        "accepted": [
+          "127.0.0.1"
+        ]
+      }
+    },
+    {
+      "id": "ssh-preview",
+      "task": "Выведи итоговые клиентские настройки SSH для условного имени training-host без подключения к машине. Найди user, hostname и port.",
+      "hint": "ssh -G только печатает конфигурацию.",
+      "solution": "ssh -G training-host 2>/dev/null | grep -E '^(user|hostname|port) '",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что делает getent hosts?",
+      "options": [
+        "Проверяет разрешение имени с настройками системы",
+        "Открывает порт",
+        "Перезапускает SSH"
+      ],
+      "correctIndex": 0,
+      "explanation": "getent обращается к настроенному механизму поиска имён."
+    }
+  ]
+}

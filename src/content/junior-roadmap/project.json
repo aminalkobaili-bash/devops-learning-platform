@@ -1,7 +1,7 @@
 {
   "id": "junior-roadmap",
   "title": "Маршрут Junior DevOps",
-  "description": "Учи технологии по порядку. У каждого шага есть минимальные навыки, пошаговые примеры и критерий готовности. После базового маршрута переходи к общему и техническому собеседованиям.",
+  "description": "Начни с Linux: пройди девять уроков от терминала до диагностики сервиса. Затем переходи к Git, сетям, Docker, CI/CD и эксплуатации.",
   "stack": [
     "Linux",
     "Git",
@@ -13,7 +13,7 @@
   "modules": [
     {
       "id": "linux",
-      "title": "Linux: от терминала до диагностики сервиса",
+      "title": "Linux: с чего начать и какой минимум нужен",
       "level": "beginner",
       "topics": [
         "права",
@@ -21,6 +21,100 @@
         "журналы"
       ],
       "order": 1
+    },
+    {
+      "id": "linux-files",
+      "title": "Linux: файлы, каталоги и поиск",
+      "level": "beginner",
+      "topics": [
+        "FHS",
+        "find",
+        "ссылки",
+        "tar"
+      ],
+      "order": 2
+    },
+    {
+      "id": "linux-permissions",
+      "title": "Linux: пользователи, группы и права",
+      "level": "beginner",
+      "topics": [
+        "chmod",
+        "chown",
+        "sudo"
+      ],
+      "order": 3
+    },
+    {
+      "id": "linux-bash",
+      "title": "Linux: Bash, перенаправления и обработка логов",
+      "level": "beginner",
+      "topics": [
+        "grep",
+        "sort",
+        "awk",
+        "коды выхода"
+      ],
+      "order": 4
+    },
+    {
+      "id": "linux-processes",
+      "title": "Linux: процессы, сигналы, CPU и память",
+      "level": "beginner",
+      "topics": [
+        "ps",
+        "top",
+        "free",
+        "OOM"
+      ],
+      "order": 5
+    },
+    {
+      "id": "linux-disks",
+      "title": "Linux: диски, место и файловые системы",
+      "level": "beginner",
+      "topics": [
+        "lsblk",
+        "df",
+        "du",
+        "inode"
+      ],
+      "order": 6
+    },
+    {
+      "id": "linux-services",
+      "title": "Linux: загрузка, пакеты, systemd и журналы",
+      "level": "beginner",
+      "topics": [
+        "apt",
+        "systemctl",
+        "journalctl",
+        "cron"
+      ],
+      "order": 7
+    },
+    {
+      "id": "linux-network",
+      "title": "Linux: сеть, порты и SSH",
+      "level": "beginner",
+      "topics": [
+        "ip",
+        "ss",
+        "curl",
+        "SSH"
+      ],
+      "order": 8
+    },
+    {
+      "id": "linux-lab",
+      "title": "Linux: итоговая диагностика сервиса",
+      "level": "beginner",
+      "topics": [
+        "симптом",
+        "гипотеза",
+        "проверка"
+      ],
+      "order": 9
     },
     {
       "id": "git-basics",
@@ -31,7 +125,7 @@
         "index",
         "commit"
       ],
-      "order": 2
+      "order": 10
     },
     {
       "id": "git-team",
@@ -43,7 +137,7 @@
         "remote",
         "revert"
       ],
-      "order": 3
+      "order": 11
     },
     {
       "id": "networking",
@@ -55,7 +149,7 @@
         "TCP",
         "HTTP"
       ],
-      "order": 4
+      "order": 12
     },
     {
       "id": "docker",
@@ -67,7 +161,7 @@
         "тома",
         "Compose"
       ],
-      "order": 5
+      "order": 13
     },
     {
       "id": "delivery",
@@ -78,7 +172,7 @@
         "registry",
         "smoke test"
       ],
-      "order": 6
+      "order": 14
     },
     {
       "id": "operations",
@@ -90,7 +184,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 7
+      "order": 15
     }
   ]
 }

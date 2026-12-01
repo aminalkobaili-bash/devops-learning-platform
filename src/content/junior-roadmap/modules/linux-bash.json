@@ -1,0 +1,51 @@
+{
+  "id": "linux-bash",
+  "theoryFile": "linux-bash.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Чем отличаются > и >>?",
+      "answer": "Первый оператор перезаписывает файл, второй дописывает."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему перед uniq -c обычно используют sort?",
+      "answer": "uniq сравнивает соседние строки. Сортировка группирует одинаковые значения."
+    }
+  ],
+  "practice": [
+    {
+      "id": "count",
+      "task": "Создай журнал из строк «200 /ok», «503 /api», «200 /ok», «500 /api», «404 /missing». Посчитай число строк 5xx по каждому пути.",
+      "hint": "awk может проверить первое поле и вывести второе.",
+      "solution": "printf '%s\\n' '200 /ok' '503 /api' '200 /ok' '500 /api' '404 /missing' > access.log\nawk '$1 ~ /^5[0-9][0-9]$/ {print $2}' access.log | sort | uniq -c\n# Ожидается: 2 /api",
+      "language": "bash"
+    },
+    {
+      "id": "cron",
+      "task": "Напиши расписание, которое запускает /home/dev/check.sh каждые пять минут. Записывай stdout и stderr в один файл.",
+      "hint": "Поле минут может содержать шаг.",
+      "solution": "*/5 * * * * /bin/bash /home/dev/check.sh >> /home/dev/check.log 2>&1",
+      "language": "crontab",
+      "check": {
+        "prompt": "Впиши поле минут.",
+        "accepted": [
+          "*/5"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Как перенаправить только stderr?",
+      "options": [
+        "2>",
+        "|",
+        ">>"
+      ],
+      "correctIndex": 0,
+      "explanation": "stderr соответствует файловому дескриптору 2."
+    }
+  ]
+}

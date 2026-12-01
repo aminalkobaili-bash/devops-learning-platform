@@ -1,0 +1,52 @@
+{
+  "id": "linux-processes",
+  "theoryFile": "linux-processes.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Зачем начинать с SIGTERM?",
+      "answer": "Процесс может завершить запросы и сохранить состояние перед выходом."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему маленький free не обязательно означает нехватку RAM?",
+      "answer": "Часть RAM используется как кеш. available лучше оценивает память, доступную новым задачам."
+    }
+  ],
+  "practice": [
+    {
+      "id": "process",
+      "task": "Запусти свой sleep в фоне, найди PID, PPID и состояние, затем останови.",
+      "hint": "$! содержит PID последнего фонового процесса.",
+      "solution": "sleep 120 &\npid=$!\nps -o pid,ppid,stat,comm -p \"$pid\"\nkill -TERM \"$pid\"\nwait \"$pid\"",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши имя сигнала штатной остановки.",
+        "accepted": [
+          "SIGTERM",
+          "TERM"
+        ]
+      }
+    },
+    {
+      "id": "resources",
+      "task": "Сделай снимок CPU и памяти на своей машине. Найди пять процессов с наибольшим RSS и отметь доступную память.",
+      "hint": "ps можно отсортировать по RSS.",
+      "solution": "uptime\nnproc\nfree -h\nps -eo pid,comm,rss --sort=-rss | head -n 6",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Какая колонка free -h полезнее для оценки запаса RAM?",
+      "options": [
+        "available",
+        "shared",
+        "total"
+      ],
+      "correctIndex": 0,
+      "explanation": "available учитывает часть памяти, которую можно освободить."
+    }
+  ]
+}

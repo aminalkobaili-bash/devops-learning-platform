@@ -1,0 +1,51 @@
+{
+  "id": "linux-services",
+  "theoryFile": "linux-services.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Чем start отличается от enable?",
+      "answer": "start запускает сейчас, enable настраивает запуск при загрузке."
+    },
+    {
+      "id": "written-2",
+      "question": "Что проверить после изменения файла .service?",
+      "answer": "Перечитать определения через daemon-reload, перезапустить свою службу и проверить статус, журнал и запрос."
+    }
+  ],
+  "practice": [
+    {
+      "id": "unit-status",
+      "task": "Выбери уже установленную службу на своей учебной машине. Прочитай, какой командой она запускается и что видит systemd.",
+      "hint": "Замени имя на юнит из systemctl list-units --type=service.",
+      "solution": "systemctl list-units --type=service\nsystemctl cat ИМЯ.service\nsystemctl status ИМЯ.service --no-pager\njournalctl -u ИМЯ.service -b -n 20 --no-pager",
+      "language": "bash",
+      "check": {
+        "prompt": "Какая команда читает журнал systemd?",
+        "accepted": [
+          "journalctl"
+        ]
+      }
+    },
+    {
+      "id": "package",
+      "task": "В Ubuntu или Debian узнай, установлен ли пакет curl, и посмотри версии, которые видит APT. Установку не выполняй.",
+      "hint": "dpkg-query читает локальную базу пакетов, apt-cache policy показывает версию и кандидата.",
+      "solution": "cat /etc/os-release\ndpkg-query -W curl\napt-cache policy curl",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Какая подкоманда systemctl настраивает запуск службы при загрузке?",
+      "options": [
+        "enable",
+        "start",
+        "status"
+      ],
+      "correctIndex": 0,
+      "explanation": "enable меняет настройку запуска, а start действует сразу."
+    }
+  ]
+}
