@@ -1,0 +1,51 @@
+{
+  "id": "10-git-ci",
+  "theoryFile": "10-git-ci.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Что произойдёт с деплоем при красных тестах?",
+      "answer": "Стадия выкладки должна зависеть от успешных проверок. Исключения задаются явно, например для сбора диагностических артефактов."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему тег latest неудобен для отката?",
+      "answer": "Он изменяемый. По нему нельзя гарантированно восстановить тот же артефакт."
+    }
+  ],
+  "practice": [
+    {
+      "id": "branch",
+      "task": "В учебном Git-репозитории сделай рабочий коммит, ветку и исправление. Влей ветку и отмени исправление, сохранив историю.",
+      "hint": "Для одношагового слияния используй fast-forward.",
+      "solution": "git switch -c training-change\n# Измени файл и создай коммит.\ngit switch -\ngit merge --ff-only training-change\ngit revert --no-edit HEAD\ngit log --oneline -4",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши подкоманду Git, создающую обратный коммит.",
+        "accepted": [
+          "revert"
+        ]
+      }
+    },
+    {
+      "id": "pipeline",
+      "task": "В черновике .gitlab-ci.yml сделай две стадии: проверка и сборка. Имитируй ошибку проверки командой exit 1. Объясни, почему сборка не должна начаться.",
+      "hint": "Обычная задача следующей стадии ожидает успешного завершения предыдущей.",
+      "solution": "stages: [test, build]\ncheck:\n  stage: test\n  script: ['exit 1']\nbuild:\n  stage: build\n  script: ['echo building']",
+      "language": "yaml"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что лучше использовать для продвижения одной сборки?",
+      "options": [
+        "Неизменяемый digest",
+        "Пересборку из ветки на каждой среде",
+        "Плавающий latest"
+      ],
+      "correctIndex": 0,
+      "explanation": "Digest идентифицирует конкретное содержимое."
+    }
+  ]
+}

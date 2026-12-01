@@ -1,0 +1,51 @@
+{
+  "id": "02-cloud",
+  "theoryFile": "02-cloud.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Кто отвечает за пользователя БД с избыточными правами в managed PostgreSQL?",
+      "answer": "Команда, управляющая ролями и доступом к своим данным."
+    },
+    {
+      "id": "written-2",
+      "question": "Зачем читать terraform plan перед apply?",
+      "answer": "Чтобы увидеть добавление, обновление, удаление или пересоздание ресурсов до выполнения."
+    }
+  ],
+  "practice": [
+    {
+      "id": "tf-plan",
+      "task": "Сделай локальный Terraform-план без облачного аккаунта. Добавь встроенный ресурс terraform_data и измени его input. После init сравни два плана до и после изменения, без apply.",
+      "hint": "Без сохранённого состояния оба плана покажут создание, но значение input изменится.",
+      "solution": "resource \"terraform_data\" \"training\" {\n  input = \"version-1\"\n}",
+      "language": "hcl",
+      "check": {
+        "prompt": "Впиши подкоманду Terraform для просмотра ожидаемых действий.",
+        "accepted": [
+          "plan"
+        ]
+      }
+    },
+    {
+      "id": "ansible",
+      "task": "Опиши создание файла в /tmp локальным Ansible-playbook. Запусти дважды на учебной машине и сравни changed.",
+      "hint": "Модуль copy сравнивает содержимое с целевым.",
+      "solution": "- hosts: localhost\n  connection: local\n  tasks:\n    - name: Write training marker\n      ansible.builtin.copy:\n        dest: /tmp/devops-interview-marker.txt\n        content: 'managed by Ansible'\n        mode: '0600'",
+      "language": "yaml"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Где проверить, требует ли изменение пересоздания ресурса?",
+      "options": [
+        "В плане Terraform",
+        "В выводе ping",
+        "В README приложения"
+      ],
+      "correctIndex": 0,
+      "explanation": "План отражает тип действий провайдера."
+    }
+  ]
+}

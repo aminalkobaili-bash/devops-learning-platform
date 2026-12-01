@@ -1,16 +1,202 @@
 {
   "id": "devops-interview",
   "title": "Подготовка к DevOps-собеседованию",
-  "description": "Короткие конспекты для чтения с телефона, домашние задания и вопросы для самопроверки. Сейчас доступно первое занятие.",
-  "stack": ["Linux", "Сети", "Облако", "PostgreSQL"],
+  "description": "Подготовка к собеседованию на Junior DevOps. В каждом уроке есть текстовая теория, вопросы и практика. В конце — учебный стенд и пробное собеседование.",
+  "stack": [
+    "Linux",
+    "Сети",
+    "Git и CI/CD",
+    "Docker и Kubernetes",
+    "PostgreSQL",
+    "SRE"
+  ],
   "modules": [
-    { "id": "01-devops-engineer", "order": 1, "title": "Кто такой DevOps-инженер", "level": "beginner", "topics": ["автоматизация", "эксплуатация", "диагностика"] },
-    { "id": "02-cloud", "order": 2, "title": "Облако. Кто виноват и что делать?", "level": "intermediate", "topics": ["облако", "надёжность"] },
-    { "id": "03-linux-processes", "order": 3, "title": "Процессы Linux", "level": "intermediate", "topics": ["потоки", "cgroups", "namespaces"] },
-    { "id": "04-networks", "order": 4, "title": "Сети. Часть 1", "level": "intermediate", "topics": ["сетевой стек", "диагностика"] },
-    { "id": "05-linux-cli", "order": 5, "title": "Linux: инструменты командной строки", "level": "intermediate", "topics": ["CLI", "анализ производительности"] },
-    { "id": "06-databases", "order": 6, "title": "Базы данных", "level": "intermediate", "topics": ["PostgreSQL", "архитектура"] },
-    { "id": "07-networks", "order": 7, "title": "Сети. Часть 2", "level": "intermediate", "topics": ["протоколы", "передача данных"] },
-    { "id": "08-cloud-platform", "order": 8, "title": "Как запустить облако", "level": "advanced", "topics": ["облачная платформа", "отказоустойчивость"] }
+    {
+      "id": "01-devops-engineer",
+      "title": "Кто такой DevOps-инженер",
+      "level": "beginner",
+      "topics": [
+        "автоматизация",
+        "эксплуатация",
+        "диагностика"
+      ],
+      "order": 1
+    },
+    {
+      "id": "05-linux-cli",
+      "title": "Linux и Bash: диагностика и автоматизация",
+      "level": "beginner",
+      "topics": [
+        "права",
+        "логи",
+        "Bash"
+      ],
+      "order": 2
+    },
+    {
+      "id": "03-linux-processes",
+      "title": "Процессы, память и службы Linux",
+      "level": "beginner",
+      "topics": [
+        "PID",
+        "systemd",
+        "cgroups"
+      ],
+      "order": 3
+    },
+    {
+      "id": "09-storage-boot",
+      "title": "Диски, файловые системы и загрузка Linux",
+      "level": "beginner",
+      "topics": [
+        "UEFI",
+        "LVM",
+        "inode"
+      ],
+      "order": 4
+    },
+    {
+      "id": "04-networks",
+      "title": "Сети: адресация, маршруты и диагностика",
+      "level": "beginner",
+      "topics": [
+        "Ethernet",
+        "IP",
+        "CIDR"
+      ],
+      "order": 5
+    },
+    {
+      "id": "07-networks",
+      "title": "Сети: DNS, TCP, TLS и HTTP",
+      "level": "intermediate",
+      "topics": [
+        "DNS",
+        "TCP",
+        "HTTP"
+      ],
+      "order": 6
+    },
+    {
+      "id": "10-git-ci",
+      "title": "Git, CI/CD и жизненный цикл релиза",
+      "level": "beginner",
+      "topics": [
+        "Git",
+        "CI/CD",
+        "артефакты"
+      ],
+      "order": 7
+    },
+    {
+      "id": "17-access",
+      "title": "Доступы, SSH и секреты",
+      "level": "beginner",
+      "topics": [
+        "SSH",
+        "IAM",
+        "минимальные права"
+      ],
+      "order": 8
+    },
+    {
+      "id": "14-python-sre",
+      "title": "Прикладной Python для DevOps и SRE",
+      "level": "intermediate",
+      "topics": [
+        "Python",
+        "JSON",
+        "коды выхода"
+      ],
+      "order": 9
+    },
+    {
+      "id": "11-containers",
+      "title": "Docker и Compose для одного сервиса",
+      "level": "intermediate",
+      "topics": [
+        "образы",
+        "контейнеры",
+        "тома"
+      ],
+      "order": 10
+    },
+    {
+      "id": "02-cloud",
+      "title": "Облако, виртуальные машины и инфраструктура как код",
+      "level": "intermediate",
+      "topics": [
+        "IaaS",
+        "Terraform",
+        "Ansible"
+      ],
+      "order": 11
+    },
+    {
+      "id": "12-kubernetes",
+      "title": "Kubernetes: запуск и сопровождение приложения",
+      "level": "intermediate",
+      "topics": [
+        "Pod",
+        "Deployment",
+        "Service"
+      ],
+      "order": 12
+    },
+    {
+      "id": "06-databases",
+      "title": "PostgreSQL, OLTP и OLAP в эксплуатации",
+      "level": "intermediate",
+      "topics": [
+        "WAL",
+        "индексы",
+        "backup"
+      ],
+      "order": 13
+    },
+    {
+      "id": "08-cloud-platform",
+      "title": "Масштабирование и отказоустойчивость сервиса",
+      "level": "intermediate",
+      "topics": [
+        "L4/L7",
+        "реплики",
+        "control plane"
+      ],
+      "order": 14
+    },
+    {
+      "id": "13-observability",
+      "title": "Наблюдаемость: метрики, логи, трассировки и SLO",
+      "level": "intermediate",
+      "topics": [
+        "Prometheus",
+        "SLI",
+        "SLO"
+      ],
+      "order": 15
+    },
+    {
+      "id": "15-incidents",
+      "title": "Траблшутинг и разбор инцидентов",
+      "level": "intermediate",
+      "topics": [
+        "гипотезы",
+        "откат",
+        "postmortem"
+      ],
+      "order": 16
+    },
+    {
+      "id": "16-capstone",
+      "title": "Итоговый стенд и пробное собеседование",
+      "level": "intermediate",
+      "topics": [
+        "проект",
+        "проверки",
+        "восстановление"
+      ],
+      "order": 17
+    }
   ]
 }

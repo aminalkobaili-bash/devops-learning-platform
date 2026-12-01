@@ -1,0 +1,45 @@
+{
+  "id": "12-kubernetes",
+  "theoryFile": "12-kubernetes.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Что происходит при неуспешной readiness probe?",
+      "answer": "Pod перестаёт считаться готовым для обычного трафика Service. Это само по себе не требует рестарта."
+    },
+    {
+      "id": "written-2",
+      "question": "Чем Service отличается от Deployment?",
+      "answer": "Deployment управляет экземплярами приложения, Service даёт им стабильную точку доступа."
+    }
+  ],
+  "practice": [
+    {
+      "id": "deploy",
+      "task": "В локальном Minikube создай отдельный namespace, запусти nginx через Deployment, создай Service и проверь его через port-forward.",
+      "hint": "Используй одну и ту же опцию -n во всех командах.",
+      "solution": "kubectl create namespace interview\nkubectl -n interview create deployment web --image=nginx\nkubectl -n interview expose deployment web --port=80\nkubectl -n interview rollout status deployment/web\nkubectl -n interview port-forward service/web 8080:80\n# В другом терминале: curl -i http://127.0.0.1:8080/",
+      "language": "bash"
+    },
+    {
+      "id": "selector",
+      "task": "В своём namespace сравни selector Service с метками Pod и посмотри EndpointSlice. Объясни, что произойдёт, если selector станет указывать на отсутствующую метку.",
+      "hint": "Service с selector без совпадений не найдет готовых Pod.",
+      "solution": "kubectl -n interview describe service web\nkubectl -n interview get pods --show-labels\nkubectl -n interview get endpointslice -l kubernetes.io/service-name=web",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Какой объект задаёт стабильное имя группы Pod?",
+      "options": [
+        "Service",
+        "Один Pod",
+        "Container image"
+      ],
+      "correctIndex": 0,
+      "explanation": "Service остаётся доступной точкой обращения при замене экземпляров."
+    }
+  ]
+}

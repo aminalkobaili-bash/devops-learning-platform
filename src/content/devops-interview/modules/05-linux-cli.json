@@ -1,0 +1,51 @@
+{
+  "id": "05-linux-cli",
+  "theoryFile": "05-linux-cli.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему df и du могут расходиться?",
+      "answer": "Удалённый файл может оставаться открытым процессом. df учитывает занятые блоки, а du обходит видимые имена."
+    },
+    {
+      "id": "written-2",
+      "question": "Как проверить отказ раннего этапа конвейера?",
+      "answer": "В Bash включить set -o pipefail и проверить итоговый код."
+    }
+  ],
+  "practice": [
+    {
+      "id": "logs",
+      "task": "Создай журнал из строк «200 /health», «503 /api», «500 /api», «503 /health». Посчитай 5xx по пути.",
+      "hint": "Группируй по второму полю.",
+      "solution": "awk '$1 ~ /^5[0-9][0-9]$/ {errors[$2]++} END {for (path in errors) print path, errors[path]}' access.log",
+      "language": "bash"
+    },
+    {
+      "id": "pipe",
+      "task": "Сравни код завершения false | true до и после включения режима Bash, учитывающего ошибку в конвейере.",
+      "hint": "Проверь $? сразу после команды.",
+      "solution": "false | true; echo $?\nset -o pipefail\nfalse | true; echo $?",
+      "language": "bash",
+      "check": {
+        "prompt": "Как называется опция Bash?",
+        "accepted": [
+          "pipefail"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что проверять при ошибке записи и свободных гигабайтах?",
+      "options": [
+        "Свободные inode и права",
+        "Только число ядер",
+        "Только DNS"
+      ],
+      "correctIndex": 0,
+      "explanation": "Файлу нужны доступный inode и право записи в каталог."
+    }
+  ]
+}

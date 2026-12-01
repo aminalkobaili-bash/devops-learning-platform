@@ -1,0 +1,45 @@
+{
+  "id": "14-python-sre",
+  "theoryFile": "14-python-sre.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему полезно отделить подсчёт от вывода в терминал?",
+      "answer": "Функцию подсчёта можно тестировать на фиксированном вводе, формат вывода менять отдельно."
+    },
+    {
+      "id": "written-2",
+      "question": "Как сообщить CI о превышении порога?",
+      "answer": "Вернуть ненулевой статус процесса и записать диагностическое сообщение."
+    }
+  ],
+  "practice": [
+    {
+      "id": "jsonlines",
+      "task": "Напиши скрипт, который читает по одному JSON-объекту в строке из stdin. Для строк со status от 500 до 599 выведи число ошибок. Проверь на 200, 503 и 500.",
+      "hint": "Разбери каждую непустую строку через json.loads.",
+      "solution": "import json\nimport sys\n\nerrors = 0\nfor line in sys.stdin:\n    if line.strip():\n        status = json.loads(line)['status']\n        errors += 500 <= status < 600\nprint(errors)",
+      "language": "python"
+    },
+    {
+      "id": "status",
+      "task": "Дополни предыдущий скрипт: верни 1 при наличии 5xx, 2 для некорректной строки и 0 при отсутствии ошибок. Проверь три случая.",
+      "hint": "Обработай JSONDecodeError, KeyError, TypeError и неверный тип статуса отдельно от результата проверки.",
+      "solution": "# Вокруг чтения и разбора добавь обработку ошибок входа.\n# В ветке ошибки входа: print(..., file=sys.stderr); raise SystemExit(2)\n# После успешного чтения:\nraise SystemExit(1 if errors else 0)",
+      "language": "python"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Куда выводить диагностику, если stdout предназначен для JSON?",
+      "options": [
+        "В stderr",
+        "В середину JSON",
+        "В случайный файл"
+      ],
+      "correctIndex": 0,
+      "explanation": "Так stdout сохраняет формат, ожидаемый автоматизацией."
+    }
+  ]
+}

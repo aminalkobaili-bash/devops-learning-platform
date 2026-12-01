@@ -1,0 +1,45 @@
+{
+  "id": "07-networks",
+  "theoryFile": "07-networks.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Чем HTTP 503 отличается от Connection refused?",
+      "answer": "При 503 получен HTTP-ответ от некоторого компонента. При отказе подключения HTTP-обмен не начался."
+    },
+    {
+      "id": "written-2",
+      "question": "Зачем TLS проверяет имя?",
+      "answer": "Доверенная цепочка сертификатов должна подтверждать именно запрошенный хост."
+    }
+  ],
+  "practice": [
+    {
+      "id": "loopback",
+      "task": "На локальном HTTP-сервисе из первого урока сравни вывод curl -v для рабочего адреса, отсутствующего файла и после остановки сервера.",
+      "hint": "Найди строки о подключении и HTTP-статусе.",
+      "solution": "curl -v --max-time 3 http://127.0.0.1:8000/\ncurl -v --max-time 3 http://127.0.0.1:8000/missing",
+      "language": "bash"
+    },
+    {
+      "id": "resolver",
+      "task": "На своей машине сравни локальное разрешение имени localhost и запрос DNS для example.com. Объясни роль /etc/hosts.",
+      "hint": "getent использует механизм разрешения имён ОС, dig запрашивает DNS.",
+      "solution": "getent hosts localhost\ndig +noall +answer example.com",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что показывает HTTP 504 от прокси?",
+      "options": [
+        "Прокси не дождался upstream",
+        "Локальный DNS точно сломан",
+        "Клиент не установил TCP к прокси"
+      ],
+      "correctIndex": 0,
+      "explanation": "HTTP-ответ приходит от уже доступного прокси."
+    }
+  ]
+}

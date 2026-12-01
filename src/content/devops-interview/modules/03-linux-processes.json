@@ -1,0 +1,52 @@
+{
+  "id": "03-linux-processes",
+  "theoryFile": "03-linux-processes.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Чем namespace отличается от cgroup?",
+      "answer": "Namespace меняет представление о ресурсах, cgroup ограничивает и измеряет их использование."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему SIGTERM обычно идёт первым?",
+      "answer": "Обработчик может завершить запросы и освободить ресурсы. SIGKILL перехватить невозможно."
+    }
+  ],
+  "practice": [
+    {
+      "id": "pid",
+      "task": "Запусти свой фоновый sleep, найди PID и PPID, затем штатно останови его.",
+      "hint": "$! содержит PID последнего фонового процесса.",
+      "solution": "sleep 120 &\npid=$!\nps -o pid,ppid,stat,comm -p \"$pid\"\nkill -TERM \"$pid\"\nwait \"$pid\"",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши имя сигнала штатного завершения.",
+        "accepted": [
+          "SIGTERM",
+          "TERM"
+        ]
+      }
+    },
+    {
+      "id": "unit",
+      "task": "На учебной машине с systemd выбери существующую службу. Найди команду запуска, состояние, PID и последние 20 строк журнала.",
+      "hint": "Сначала посмотри имена через systemctl list-units --type=service.",
+      "solution": "systemctl cat <unit>\nsystemctl status <unit> --no-pager\njournalctl -u <unit> -n 20 --no-pager",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что ограничивает объём памяти группы процессов?",
+      "options": [
+        "cgroup",
+        "PID namespace",
+        "DNS"
+      ],
+      "correctIndex": 0,
+      "explanation": "Лимит памяти задаётся контроллером памяти cgroups."
+    }
+  ]
+}

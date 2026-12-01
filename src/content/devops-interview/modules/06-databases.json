@@ -1,0 +1,51 @@
+{
+  "id": "06-databases",
+  "theoryFile": "06-databases.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Зачем PostgreSQL WAL?",
+      "answer": "Он фиксирует изменения до записи соответствующих страниц и помогает восстановить согласованное состояние, а также передаёт изменения физической реплике."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему индекс может не использоваться?",
+      "answer": "Планировщик может оценить последовательное чтение как более дешёвое, особенно при выборе большой доли таблицы."
+    }
+  ],
+  "practice": [
+    {
+      "id": "explain",
+      "task": "В учебной базе PostgreSQL создай таблицу из 100000 строк, сравни план выборки одной строки до и после индекса. Обнови статистику.",
+      "hint": "EXPLAIN показывает оценку, EXPLAIN ANALYZE выполняет запрос.",
+      "solution": "CREATE TEMP TABLE training_items AS SELECT i AS id FROM generate_series(1, 100000) AS i;\nANALYZE training_items;\nEXPLAIN ANALYZE SELECT * FROM training_items WHERE id = 54321;\nCREATE INDEX ON training_items (id);\nEXPLAIN ANALYZE SELECT * FROM training_items WHERE id = 54321;",
+      "language": "sql"
+    },
+    {
+      "id": "restore",
+      "task": "Сделай дамп отдельной учебной базы и восстанови его в новую пустую базу. Сравни количество строк в постоянной таблице.",
+      "hint": "Создай interview_db с постоянной тестовой таблицей. Временные таблицы предыдущего задания в дамп не попадут.",
+      "solution": "createdb interview_db\npsql -v ON_ERROR_STOP=1 -d interview_db -c 'CREATE TABLE training_orders AS SELECT generate_series(1, 5) AS id;'\npg_dump -Fc interview_db -f interview.dump\ncreatedb interview_restore\npg_restore --exit-on-error -d interview_restore interview.dump\npsql -d interview_db -c 'SELECT count(*) FROM training_orders;'\npsql -d interview_restore -c 'SELECT count(*) FROM training_orders;'",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши утилиту для восстановления custom-format дампа.",
+        "accepted": [
+          "pg_restore"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Какой показатель описывает допустимую потерю последних данных?",
+      "options": [
+        "RPO",
+        "RTO",
+        "TTL"
+      ],
+      "correctIndex": 0,
+      "explanation": "RPO определяет целевую точку восстановления во времени."
+    }
+  ]
+}

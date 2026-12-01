@@ -1,0 +1,45 @@
+{
+  "id": "09-storage-boot",
+  "theoryFile": "09-storage-boot.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему увеличение логического тома не обязательно увеличивает место, видимое приложению?",
+      "answer": "Размер файловой системы меняется отдельно. Некоторые инструменты выполняют оба шага по явному параметру."
+    },
+    {
+      "id": "written-2",
+      "question": "Что проверишь при загрузке в emergency mode?",
+      "answer": "Журнал текущей загрузки, доступность дисков и UUID, настройки монтирования и обязательные зависимости."
+    }
+  ],
+  "practice": [
+    {
+      "id": "disk-map",
+      "task": "Построй карту корневой файловой системы своей Linux VM без изменения дисков.",
+      "hint": "Сопоставь источник в findmnt с деревом в lsblk.",
+      "solution": "findmnt -no SOURCE,FSTYPE,TARGET /\nlsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS\ndf -h /\ndf -i /",
+      "language": "bash"
+    },
+    {
+      "id": "boot",
+      "task": "На VM с systemd изучи текущую загрузку. Найди службы с ошибками и одну медленную службу. Объясни, почему долгий запуск службы не всегда задерживает готовность всей системы.",
+      "hint": "Часть юнитов стартует параллельно.",
+      "solution": "systemctl --failed\njournalctl -b -p warning --no-pager\nsystemd-analyze blame\nsystemd-analyze critical-chain",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что нужно для восстановления удалённого файла за вчера?",
+      "options": [
+        "Независимая копия или сохранённый снимок",
+        "RAID сам по себе",
+        "Перезагрузка"
+      ],
+      "correctIndex": 0,
+      "explanation": "Избыточность дисков не хранит историю удалений."
+    }
+  ]
+}

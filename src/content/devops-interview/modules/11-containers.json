@@ -1,0 +1,51 @@
+{
+  "id": "11-containers",
+  "theoryFile": "11-containers.md",
+  "writtenQuestions": [
+    {
+      "id": "written-1",
+      "question": "Почему данные пропадают после пересоздания контейнера?",
+      "answer": "Они могли находиться в записываемом слое старого контейнера. Нужен том или внешнее хранилище."
+    },
+    {
+      "id": "written-2",
+      "question": "Почему localhost из контейнера не ведёт на соседний сервис?",
+      "answer": "Он указывает на собственное пространство сети контейнера. В общей сети используй имя сервиса."
+    }
+  ],
+  "practice": [
+    {
+      "id": "docker-http",
+      "task": "Запусти nginx локально и опубликуй его только на loopback. Проверь ответ, статус контейнера и логи.",
+      "hint": "Порт хоста 8080 перенаправь на порт контейнера 80.",
+      "solution": "docker run --rm -d --name interview-web -p 127.0.0.1:8080:80 nginx\ncurl -i http://127.0.0.1:8080/\ndocker logs interview-web\ndocker stop interview-web",
+      "language": "bash"
+    },
+    {
+      "id": "compose",
+      "task": "Собери Compose-конфигурацию одного nginx. Проверь её, запусти, посмотри логи и останови стенд.",
+      "hint": "Подготовь compose.yaml, затем используй docker compose config и docker compose up -d.",
+      "solution": "services:\n  web:\n    image: nginx\n    ports:\n      - '127.0.0.1:8080:80'",
+      "language": "yaml",
+      "check": {
+        "prompt": "Какая подкоманда после docker compose проверяет и выводит итоговую конфигурацию?",
+        "accepted": [
+          "config"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Что остаётся при пересоздании контейнера с тем же именованным томом?",
+      "options": [
+        "Данные тома",
+        "PID процесса",
+        "Временный записываемый слой"
+      ],
+      "correctIndex": 0,
+      "explanation": "Том имеет собственный жизненный цикл."
+    }
+  ]
+}
