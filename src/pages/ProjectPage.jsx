@@ -52,11 +52,6 @@ export default function ProjectPage({ interview = false }) {
             Репозиторий на GitHub ↗
           </a>
         )}
-        {project.source && (
-          <a href={project.source} target="_blank" rel="noreferrer">
-            Программа тренировок Яндекса ↗
-          </a>
-        )}
       </header>
 
       <h2 className={styles.sectionTitle}>Модули</h2>

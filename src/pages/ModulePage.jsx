@@ -50,7 +50,7 @@ export default function ModulePage({ interview = false }) {
     : SECTIONS
   const practice = data && (
     <Section id="practice" title="Практика">
-      {data.homework && <p><a href={data.homework}>Оригинал домашнего задания Яндекса</a></p>}
+      {data.practiceIntro && <p>{data.practiceIntro}</p>}
       <PracticeBlock tasks={data.practice} storageKey={`practice:${project.id}/${meta.id}`} />
     </Section>
   )

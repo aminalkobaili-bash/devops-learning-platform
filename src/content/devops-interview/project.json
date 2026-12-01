@@ -3,7 +3,6 @@
   "title": "Подготовка к DevOps-собеседованию",
   "description": "Короткие конспекты для чтения с телефона, домашние задания и вопросы для самопроверки. Сейчас доступно первое занятие.",
   "stack": ["Linux", "Сети", "Облако", "PostgreSQL"],
-  "source": "https://yandex.ru/yaintern/training/devops-training",
   "modules": [
     { "id": "01-devops-engineer", "order": 1, "title": "Кто такой DevOps-инженер", "level": "beginner", "topics": ["автоматизация", "эксплуатация", "диагностика"] },
     { "id": "02-cloud", "order": 2, "title": "Облако. Кто виноват и что делать?", "level": "intermediate", "topics": ["облако", "надёжность"] },
