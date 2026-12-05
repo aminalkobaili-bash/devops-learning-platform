@@ -173,6 +173,18 @@
       "order": 14
     },
     {
+      "id": "db-models",
+      "title": "SQL и NoSQL: как выбрать модель данных",
+      "topics": [
+        "реляционные",
+        "документные",
+        "ключ–значение",
+        "граф"
+      ],
+      "level": "intermediate",
+      "order": 15
+    },
+    {
       "id": "postgres-start",
       "title": "PostgreSQL: сервер, psql и учебная база",
       "level": "beginner",
@@ -181,7 +193,7 @@
         "psql",
         "схема"
       ],
-      "order": 15
+      "order": 16
     },
     {
       "id": "sql-start",
@@ -192,7 +204,7 @@
         "SELECT",
         "WHERE"
       ],
-      "order": 16
+      "order": 17
     },
     {
       "id": "sql-joins",
@@ -203,7 +215,7 @@
         "ключи",
         "ROLLBACK"
       ],
-      "order": 17
+      "order": 18
     },
     {
       "id": "sql-reporting",
@@ -215,7 +227,7 @@
         "оконные функции",
         "JSONB"
       ],
-      "order": 18
+      "order": 19
     },
     {
       "id": "sql-transactions",
@@ -226,7 +238,7 @@
         "ограничения",
         "ACID"
       ],
-      "order": 19
+      "order": 20
     },
     {
       "id": "postgres-diagnostics",
@@ -237,7 +249,7 @@
         "B-tree",
         "pg_stat_activity"
       ],
-      "order": 20
+      "order": 21
     },
     {
       "id": "postgres-recovery",
@@ -249,7 +261,7 @@
         "pg_restore",
         "RPO и RTO"
       ],
-      "order": 21
+      "order": 22
     },
     {
       "id": "networking",
@@ -261,7 +273,7 @@
         "TCP",
         "HTTP"
       ],
-      "order": 22
+      "order": 23
     },
     {
       "id": "network-dns-tls",
@@ -272,7 +284,7 @@
         "TTL",
         "сертификат"
       ],
-      "order": 23
+      "order": 24
     },
     {
       "id": "network-proxy-lab",
@@ -283,7 +295,7 @@
         "reverse proxy",
         "диагностика"
       ],
-      "order": 24
+      "order": 25
     },
     {
       "id": "python-start",
@@ -294,7 +306,7 @@
         "функции",
         "коды выхода"
       ],
-      "order": 25
+      "order": 26
     },
     {
       "id": "python-oop",
@@ -305,7 +317,7 @@
         "инкапсуляция",
         "dataclass"
       ],
-      "order": 26
+      "order": 27
     },
     {
       "id": "python-design",
@@ -316,7 +328,7 @@
         "super",
         "тестируемость"
       ],
-      "order": 27
+      "order": 28
     },
     {
       "id": "python-auth",
@@ -327,7 +339,7 @@
         "сессии",
         "OAuth и OIDC"
       ],
-      "order": 28
+      "order": 29
     },
     {
       "id": "python-rest-api",
@@ -338,7 +350,18 @@
         "JSON",
         "идемпотентность"
       ],
-      "order": 29
+      "order": 30
+    },
+    {
+      "id": "python-graphql",
+      "title": "GraphQL: запросы, схема и отличие от REST",
+      "topics": [
+        "query",
+        "mutation",
+        "data и errors"
+      ],
+      "level": "intermediate",
+      "order": 31
     },
     {
       "id": "python-abi",
@@ -349,7 +372,7 @@
         "ABI",
         "архитектура"
       ],
-      "order": 30
+      "order": 32
     },
     {
       "id": "docker",
@@ -361,7 +384,7 @@
         "тома",
         "Compose"
       ],
-      "order": 31
+      "order": 33
     },
     {
       "id": "delivery",
@@ -372,7 +395,7 @@
         "registry",
         "smoke test"
       ],
-      "order": 32
+      "order": 34
     },
     {
       "id": "gitlab-pipeline",
@@ -384,7 +407,7 @@
         "artifacts",
         "variables"
       ],
-      "order": 33
+      "order": 35
     },
     {
       "id": "operations",
@@ -396,7 +419,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 34
+      "order": 36
     }
   ]
 }

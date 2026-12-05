@@ -5,6 +5,7 @@ import ProjectPage from './pages/ProjectPage.jsx'
 import ModulePage from './pages/ModulePage.jsx'
 import NotFound from './pages/NotFound.jsx'
 import StudyPage, { StudyIndex } from './pages/StudyPage.jsx'
+import StudyPlanPage from './pages/StudyPlanPage.jsx'
 
 const studySections = [
   { path: 'general-interview', projectId: 'general-interview' },
@@ -17,6 +18,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="roadmap" element={<StudyIndex />} />
+        <Route path="study-plan" element={<StudyPlanPage />} />
         <Route path="roadmap/:moduleId" element={<ModulePage sectionId="junior-roadmap" basePath="/roadmap" />} />
         <Route path="learn/:courseId/:moduleId?" element={<StudyPage />} />
         {studySections.map(({ path, projectId }) => (

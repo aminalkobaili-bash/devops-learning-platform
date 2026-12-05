@@ -11,6 +11,7 @@ export function StudyIndex() {
       <header className={styles.hero}>
         <h1>Маршрут Junior DevOps</h1>
         <p>Изучай навыки по порядку. В каждом уроке сначала теория, затем вопросы и практическая проверка.</p>
+        <Link to="/study-plan">План на 90 дней для графика 2/2 →</Link>
       </header>
       <ol className={styles.grid}>
         {courses.map((course) => (

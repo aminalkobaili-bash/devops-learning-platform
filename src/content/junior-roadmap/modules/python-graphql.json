@@ -1,0 +1,45 @@
+{
+  "id": "python-graphql",
+  "theoryFile": "python-graphql.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Где указывается форма результата?",
+      "answer": "Клиент перечисляет нужные поля в операции, сервер проверяет их по схеме."
+    },
+    {
+      "id": "q1",
+      "question": "Почему HTTP 200 не обязательно означает успех GraphQL-операции?",
+      "answer": "Ответ может содержать errors и частичные data. Обоим полям нужна проверка."
+    }
+  ],
+  "practice": [
+    {
+      "id": "query",
+      "task": "Перепиши запрос Deployment так, чтобы ответ содержал только status, а id передавался переменной.",
+      "hint": "ID остаётся аргументом, даже если его не надо возвращать как поле.",
+      "solution": "query Deployment($id: ID!) {\n  deployment(id: $id) { status }\n}",
+      "language": "graphql"
+    },
+    {
+      "id": "partial",
+      "task": "Проверь read_deployment на ответе с data и errors. Объясни, когда можно показать частичные данные.",
+      "hint": "Пример клиента требует полный ответ.",
+      "solution": "try:\n    read_deployment({'data': {'deployment': None}, 'errors': [{'message': 'missing'}]})\nexcept ValueError as error:\n    assert str(error) == 'GraphQL returned errors'\nelse:\n    raise AssertionError('Expected an error')",
+      "language": "python"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что определяет, какие поля разрешено запросить?",
+      "options": [
+        "Схема GraphQL",
+        "Только HTTP-метод",
+        "Сетевой порт"
+      ],
+      "correctIndex": 0,
+      "explanation": "Схема определяет типы, поля и операции."
+    }
+  ]
+}

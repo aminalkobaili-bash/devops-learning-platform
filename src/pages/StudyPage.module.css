@@ -66,3 +66,12 @@
   gap: 12px 24px;
   margin-top: 24px;
 }
+.planDays li {
+  padding: 8px 0;
+}
+
+.planDays small {
+  display: block;
+  margin-inline-start: 24px;
+  color: var(--muted);
+}
