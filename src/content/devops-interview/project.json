@@ -12,6 +12,40 @@
   ],
   "modules": [
     {
+      "id": "linux-screen-files",
+      "title": "Linux на собеседовании: права и диски",
+      "topics": [
+        "Permission denied",
+        "inode",
+        "df и du"
+      ],
+      "level": "beginner",
+      "order": 1
+    },
+    {
+      "id": "linux-screen-process",
+      "title": "Linux на собеседовании: процессы, нагрузка и порты",
+      "topics": [
+        "load average",
+        "ps",
+        "ss"
+      ],
+      "level": "beginner",
+      "order": 2
+    },
+    {
+      "id": "linux-screen-bash",
+      "title": "Bash на собеседовании: команды и автоматизация",
+      "topics": [
+        "tail",
+        "sed",
+        "shebang",
+        "live coding"
+      ],
+      "level": "beginner",
+      "order": 3
+    },
+    {
       "id": "01-devops-engineer",
       "title": "Кто такой DevOps-инженер",
       "level": "beginner",
@@ -20,7 +54,7 @@
         "эксплуатация",
         "диагностика"
       ],
-      "order": 1
+      "order": 4
     },
     {
       "id": "05-linux-cli",
@@ -31,7 +65,7 @@
         "логи",
         "Bash"
       ],
-      "order": 2
+      "order": 5
     },
     {
       "id": "03-linux-processes",
@@ -42,7 +76,7 @@
         "systemd",
         "cgroups"
       ],
-      "order": 3
+      "order": 6
     },
     {
       "id": "09-storage-boot",
@@ -53,7 +87,7 @@
         "LVM",
         "inode"
       ],
-      "order": 4
+      "order": 7
     },
     {
       "id": "04-networks",
@@ -64,7 +98,7 @@
         "IP",
         "CIDR"
       ],
-      "order": 5
+      "order": 8
     },
     {
       "id": "07-networks",
@@ -75,7 +109,7 @@
         "TCP",
         "HTTP"
       ],
-      "order": 6
+      "order": 9
     },
     {
       "id": "10-git-ci",
@@ -86,7 +120,7 @@
         "CI/CD",
         "артефакты"
       ],
-      "order": 7
+      "order": 10
     },
     {
       "id": "17-access",
@@ -97,7 +131,7 @@
         "IAM",
         "минимальные права"
       ],
-      "order": 8
+      "order": 11
     },
     {
       "id": "14-python-sre",
@@ -108,7 +142,7 @@
         "JSON",
         "коды выхода"
       ],
-      "order": 9
+      "order": 12
     },
     {
       "id": "11-containers",
@@ -119,7 +153,7 @@
         "контейнеры",
         "тома"
       ],
-      "order": 10
+      "order": 13
     },
     {
       "id": "02-cloud",
@@ -130,7 +164,7 @@
         "Terraform",
         "Ansible"
       ],
-      "order": 11
+      "order": 14
     },
     {
       "id": "12-kubernetes",
@@ -141,7 +175,7 @@
         "Deployment",
         "Service"
       ],
-      "order": 12
+      "order": 15
     },
     {
       "id": "06-databases",
@@ -152,7 +186,7 @@
         "индексы",
         "backup"
       ],
-      "order": 13
+      "order": 16
     },
     {
       "id": "08-cloud-platform",
@@ -163,7 +197,7 @@
         "реплики",
         "control plane"
       ],
-      "order": 14
+      "order": 17
     },
     {
       "id": "13-observability",
@@ -174,7 +208,7 @@
         "SLI",
         "SLO"
       ],
-      "order": 15
+      "order": 18
     },
     {
       "id": "15-incidents",
@@ -185,7 +219,7 @@
         "откат",
         "postmortem"
       ],
-      "order": 16
+      "order": 19
     },
     {
       "id": "16-capstone",
@@ -196,7 +230,13 @@
         "проверки",
         "восстановление"
       ],
-      "order": 17
+      "order": 20
     }
+  ],
+  "featuredTitle": "Linux и Bash · вопросы и задачи 2025–2026",
+  "featuredModules": [
+    "linux-screen-files",
+    "linux-screen-process",
+    "linux-screen-bash"
   ]
 }

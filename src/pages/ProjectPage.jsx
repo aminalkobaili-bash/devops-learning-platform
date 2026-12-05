@@ -33,6 +33,10 @@ export default function ProjectPage({ sectionId, basePath }) {
 
   if (!project) return <NotFound />
 
+  const path = basePath ?? `/p/${project.id}`
+  const featured = project.modules.filter((module) => project.featuredModules?.includes(module.id))
+  const remaining = project.modules.filter((module) => !project.featuredModules?.includes(module.id))
+
   return (
     <>
       {!sectionId && <Link to="/" className={styles.back}>
@@ -54,10 +58,18 @@ export default function ProjectPage({ sectionId, basePath }) {
         )}
       </header>
 
-      <h2 className={styles.sectionTitle}>Модули</h2>
+      {featured.length > 0 && (
+        <>
+          <h2 className={styles.sectionTitle}>{project.featuredTitle}</h2>
+          <div className={styles.list}>
+            {featured.map((module) => <ModuleRow key={module.id} basePath={path} module={module} />)}
+          </div>
+        </>
+      )}
+      <h2 className={styles.sectionTitle}>{featured.length ? 'Остальные темы' : 'Модули'}</h2>
       <div className={styles.list}>
-        {project.modules.map((module) => (
-          <ModuleRow key={module.id} basePath={basePath ?? `/p/${project.id}`} module={module} />
+        {remaining.map((module) => (
+          <ModuleRow key={module.id} basePath={path} module={module} />
         ))}
       </div>
     </>
