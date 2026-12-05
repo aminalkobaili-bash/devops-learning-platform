@@ -1,0 +1,45 @@
+{
+  "id": "ci-release",
+  "theoryFile": "ci-release.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Как доказать, что production запускает проверенную сборку?",
+      "answer": "Сравнить digest с подтверждённым на staging и проверить версию через HTTP."
+    },
+    {
+      "id": "q1",
+      "question": "Почему masked и protected решают разные задачи?",
+      "answer": "Masked влияет на отображение значения в логе, protected ограничивает его доступность."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k1",
+      "question": "Что помогает избежать параллельных выкладок на одну среду?",
+      "options": [
+        "resource_group",
+        "cache:key",
+        "artifacts:expire_in"
+      ],
+      "correctIndex": 0,
+      "explanation": "Один resource_group сериализует задания по указанному ключу."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Спроектируй gate для production.",
+      "hint": "Укажи ref, подтверждение, сериализацию и среду.",
+      "solution": "environment: production\nresource_group: production\nrules:\n  - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'\n    when: manual\n    allow_failure: false",
+      "language": "yaml"
+    },
+    {
+      "id": "task-2",
+      "task": "Опиши откат после неудачного smoke.",
+      "hint": "Назови версию и условия совместимости.",
+      "solution": "Остановить выпуск, проверить миграции и восстановить предыдущий проверенный digest. Повторить HTTP-проверки и сравнить версию.",
+      "language": "text"
+    }
+  ]
+}

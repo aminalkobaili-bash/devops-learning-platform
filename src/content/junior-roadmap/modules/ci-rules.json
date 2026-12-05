@@ -1,0 +1,45 @@
+{
+  "id": "ci-rules",
+  "theoryFile": "ci-rules.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Почему от одного push могут появиться два pipeline?",
+      "answer": "Одновременно разрешены branch и MR pipeline для ветки с открытым MR."
+    },
+    {
+      "id": "q1",
+      "question": "Как оставить job только на тегах?",
+      "answer": "Разрешить тег в workflow и задать условие CI_COMMIT_TAG на job."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k1",
+      "question": "Два правила совпали. Какое применяется?",
+      "options": [
+        "Первое",
+        "Последнее",
+        "Оба"
+      ],
+      "correctIndex": 0,
+      "explanation": "GitLab останавливается на первом совпадении."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Ограничь дорогой тест изменениями app в MR.",
+      "hint": "Совмести if и changes. ",
+      "solution": "rules:\n  - if: '$CI_PIPELINE_SOURCE == \"merge_request_event\"'\n    changes:\n      - app/**/*",
+      "language": "yaml"
+    },
+    {
+      "id": "task-2",
+      "task": "Проверь комбинации push, MR и tag.",
+      "hint": "Запиши тип pipeline и список jobs.",
+      "solution": "Без MR: push и verify. С MR: merge_request_event и verify. Тег: verify и release_candidate.",
+      "language": "text"
+    }
+  ]
+}

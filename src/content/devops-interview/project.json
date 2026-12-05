@@ -254,6 +254,13 @@
         "восстановление"
       ],
       "order": 22
+    },
+    {
+      "id": "ci-troubleshooting",
+      "title": "GitLab CI/CD: шесть задач на техническом собеседовании",
+      "level": "intermediate",
+      "topics": ["runner", "rules", "artifacts", "секреты", "релиз"],
+      "order": 23
     }
   ],
   "featuredTitle": "Linux и Bash · вопросы и задачи 2025–2026",

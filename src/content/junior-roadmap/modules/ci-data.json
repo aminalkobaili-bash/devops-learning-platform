@@ -1,0 +1,45 @@
+{
+  "id": "ci-data",
+  "theoryFile": "ci-data.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Куда отправить dist и локальный кеш npm?",
+      "answer": "dist в artifacts, .npm в cache."
+    },
+    {
+      "id": "q1",
+      "question": "Что нужно проверить у needs при пропавшем файле?",
+      "answer": "В списке должен быть producer, загрузка artifacts должна быть включена."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k1",
+      "question": "Что произойдёт после сброса кеша в исправной сборке?",
+      "options": [
+        "Зависимости скачаются повторно",
+        "Пропадут artifacts",
+        "Job обязана завершиться с ошибкой"
+      ],
+      "correctIndex": 0,
+      "explanation": "Кеш ускоряет повторный запуск, но не должен быть обязательным."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Выключи доставку dist и воспроизведи ошибку.",
+      "hint": "Переключи artifacts на false.",
+      "solution": "needs:\n  - job: package\n    artifacts: false",
+      "language": "yaml"
+    },
+    {
+      "id": "task-2",
+      "task": "Проверь версию полученной сборки.",
+      "hint": "Прочитай version.txt и сравни с SHA.",
+      "solution": "test \"$(cat dist/version.txt)\" = \"$CI_COMMIT_SHA\"",
+      "language": "bash"
+    }
+  ]
+}

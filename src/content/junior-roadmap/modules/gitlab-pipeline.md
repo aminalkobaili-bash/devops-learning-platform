@@ -9,7 +9,8 @@ Git хранит версии. GitLab даёт репозиторий, ревь�
 Закоммить учебную страницу index.html и файл .gitlab-ci.yml. Пример рассчитан на runner с контейнерным исполнителем.
 
 ~~~yaml
-image: alpine:3
+default:
+  image: alpine:3
 stages: [test, build]
 
 verify:

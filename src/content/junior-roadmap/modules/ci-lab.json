@@ -1,0 +1,52 @@
+{
+  "id": "ci-lab",
+  "theoryFile": "ci-lab.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Что произойдёт при неудачном smoke?",
+      "answer": "Ручной gate не сможет продвигать артефакт по этому пути, поскольку зависит от успешного smoke."
+    },
+    {
+      "id": "q1",
+      "question": "Где работает HTTP-сервер в примере?",
+      "answer": "Внутри job smoke, на её loopback. Это учебная проверка файлов через HTTP."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k1",
+      "question": "Как доказать, что smoke и gate проверяют одну версию?",
+      "options": [
+        "Сравнить version.txt из artifacts с CI_COMMIT_SHA",
+        "Проверить одинаковый runner",
+        "Сравнить имя стадии"
+      ],
+      "correctIndex": 0,
+      "explanation": "Обе jobs получают результат package и сравнивают версию с SHA."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Вызови сбой теста и HTTP-сбой отдельно.",
+      "hint": "Сначала измени страницу, затем восстанови её и измени URL.",
+      "solution": "Без Junior CI падает test; при /missing падает smoke, хотя package успешна.",
+      "language": "text"
+    },
+    {
+      "id": "task-2",
+      "task": "Покажи, когда появляется кнопка Play.",
+      "hint": "Сравни feature-ветку и основную.",
+      "solution": "На основной ветке rule добавляет обязательную manual job, после успешного smoke её можно запустить.",
+      "language": "text"
+    },
+    {
+      "id": "task-3",
+      "task": "Добавь короткое описание отката к будущему production deploy.",
+      "hint": "Используй идентификатор предыдущего артефакта.",
+      "solution": "Восстановить предыдущий digest, учесть миграции, проверить HTTP и версию.",
+      "language": "text"
+    }
+  ]
+}

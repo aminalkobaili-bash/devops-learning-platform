@@ -1,0 +1,52 @@
+{
+  "id": "ci-troubleshooting",
+  "theoryFile": "ci-troubleshooting.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Какие данные попросишь, если говорят «CI сломан»?",
+      "answer": "Ссылка на pipeline, ref и SHA, источник события, имя job, её статус и первая ошибка в логе."
+    },
+    {
+      "id": "q1",
+      "question": "Как доказать исправление отсутствующего dist?",
+      "answer": "В новом прогоне увидеть загрузку artifact из package и сравнить версию с ожидаемым SHA."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k1",
+      "question": "Деплой завершился успешно, HTTP вернул 503. Что добавить?",
+      "options": [
+        "Smoke-тест по пользовательскому пути с проверкой HTTP и версии",
+        "Увеличить срок кеша",
+        "Убрать тест из pipeline"
+      ],
+      "correctIndex": 0,
+      "explanation": "Код выхода команды запуска не подтверждает доступность нужной версии для пользователя."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Исправь needs у deploy, сохрани проверку lint.",
+      "hint": "package отдаёт dist, lint должен завершиться успешно.",
+      "solution": "needs:\n  - job: lint\n    artifacts: false\n  - job: package\n    artifacts: true",
+      "language": "yaml"
+    },
+    {
+      "id": "task-2",
+      "task": "Объясни двойной pipeline и опиши три проверки после исправления.",
+      "hint": "Сравни CI_PIPELINE_SOURCE.",
+      "solution": "Оставить push для веток без MR, MR pipeline для открытого MR и отдельное правило для тегов. Проверить все три события.",
+      "language": "text"
+    },
+    {
+      "id": "task-3",
+      "task": "Разбери пустую protected variable в MR.",
+      "hint": "Отдели условия доступа от отображения значения.",
+      "solution": "Проверить ref, политику MR и environment scope. Для тестов использовать отдельные права. Не выводить секрет.",
+      "language": "text"
+    }
+  ]
+}

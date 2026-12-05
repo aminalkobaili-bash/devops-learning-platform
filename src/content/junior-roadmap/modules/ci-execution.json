@@ -1,0 +1,45 @@
+{
+  "id": "ci-execution",
+  "theoryFile": "ci-execution.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем runner отличается от executor?",
+      "answer": "Runner забирает задание, executor создаёт или выбирает среду для его выполнения."
+    },
+    {
+      "id": "q1",
+      "question": "Как отличить Pending от отсутствующей job?",
+      "answer": "Pending видна в pipeline. Отсутствующую job GitLab исключил при разборе конфигурации."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k1",
+      "question": "Какой runner выполнит job с тегами linux и docker?",
+      "options": [
+        "Доступный проекту runner с обоими тегами",
+        "Любой runner с Docker executor",
+        "Runner только с linux"
+      ],
+      "correctIndex": 0,
+      "explanation": "Runner должен удовлетворить всем тегам и ограничениям проекта."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Выведи источник события и SHA без дампа окружения.",
+      "hint": "Используй предопределённые переменные.",
+      "solution": "printf \"%s %s\\n\" \"$CI_PIPELINE_SOURCE\" \"$CI_COMMIT_SHORT_SHA\"",
+      "language": "bash"
+    },
+    {
+      "id": "task-2",
+      "task": "Сравни Pending и failed в учебной ветке.",
+      "hint": "Сначала неподходящий тег, затем ненулевой код.",
+      "solution": "Проверь очередь, убери неправильный тег и запусти job со строкой exit 1. Во втором прогоне найди ненулевой код в логе.",
+      "language": "text"
+    }
+  ]
+}

@@ -494,6 +494,61 @@
       "order": 42
     },
     {
+      "id": "ci-execution",
+      "title": "GitLab Runner: выполнение и очередь",
+      "level": "beginner",
+      "topics": [
+        "runner",
+        "executor",
+        "pending"
+      ],
+      "order": 43
+    },
+    {
+      "id": "ci-rules",
+      "title": "GitLab Rules: ветки, merge requests и теги",
+      "level": "intermediate",
+      "topics": [
+        "workflow",
+        "rules",
+        "merge request"
+      ],
+      "order": 44
+    },
+    {
+      "id": "ci-data",
+      "title": "Порядок jobs, артефакты и кеш",
+      "level": "intermediate",
+      "topics": [
+        "needs",
+        "artifacts",
+        "cache"
+      ],
+      "order": 45
+    },
+    {
+      "id": "ci-release",
+      "title": "От сборки к релизу: registry, секреты и откат",
+      "level": "intermediate",
+      "topics": [
+        "digest",
+        "variables",
+        "rollback"
+      ],
+      "order": 46
+    },
+    {
+      "id": "ci-lab",
+      "title": "Практикум: pipeline с HTTP-проверкой и ручным выпуском",
+      "level": "intermediate",
+      "topics": [
+        "CI Lint",
+        "smoke test",
+        "manual job"
+      ],
+      "order": 47
+    },
+    {
       "id": "operations",
       "title": "Эксплуатация: доступы, мониторинг и восстановление",
       "level": "intermediate",
@@ -503,7 +558,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 43
+      "order": 48
     }
   ]
 }
