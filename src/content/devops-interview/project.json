@@ -321,6 +321,94 @@
         "диагностика"
       ],
       "order": 29
+    },
+    {
+      "id": "bank-linux",
+      "title": "Банк вопросов: Linux и Bash",
+      "level": "beginner",
+      "topics": [
+        "состояние процессов",
+        "systemd",
+        "диски"
+      ],
+      "order": 30
+    },
+    {
+      "id": "bank-git",
+      "title": "Банк вопросов: Git",
+      "level": "beginner",
+      "topics": [
+        "история",
+        "ветки",
+        "откат"
+      ],
+      "order": 31
+    },
+    {
+      "id": "bank-sql",
+      "title": "Банк вопросов: SQL и PostgreSQL",
+      "level": "beginner",
+      "topics": [
+        "JOIN",
+        "планы",
+        "транзакции"
+      ],
+      "order": 32
+    },
+    {
+      "id": "bank-networks",
+      "title": "Банк вопросов: Сети",
+      "level": "beginner",
+      "topics": [
+        "TCP",
+        "DNS",
+        "NAT"
+      ],
+      "order": 33
+    },
+    {
+      "id": "bank-python",
+      "title": "Банк вопросов: Python и API",
+      "level": "beginner",
+      "topics": [
+        "CLI",
+        "HTTP",
+        "обработка ошибок"
+      ],
+      "order": 34
+    },
+    {
+      "id": "bank-docker",
+      "title": "Банк вопросов: Docker, Compose и Swarm",
+      "level": "beginner",
+      "topics": [
+        "слои",
+        "FastCGI",
+        "диагностика"
+      ],
+      "order": 35
+    },
+    {
+      "id": "bank-cicd",
+      "title": "Банк вопросов: GitLab CI/CD",
+      "level": "beginner",
+      "topics": [
+        "runner",
+        "артефакты",
+        "релиз"
+      ],
+      "order": 36
+    },
+    {
+      "id": "bank-operations",
+      "title": "Банк вопросов: Мониторинг и SRE",
+      "level": "beginner",
+      "topics": [
+        "Prometheus",
+        "Grafana",
+        "экспортер"
+      ],
+      "order": 37
     }
   ],
   "topicGroups": [
@@ -328,6 +416,7 @@
       "id": "linux",
       "title": "Linux и Bash",
       "moduleIds": [
+        "bank-linux",
         "linux-screen-files",
         "linux-screen-process",
         "linux-screen-bash",
@@ -341,6 +430,7 @@
       "id": "git",
       "title": "Git",
       "moduleIds": [
+        "bank-git",
         "git-screen",
         "git-delivery-screen"
       ]
@@ -349,6 +439,7 @@
       "id": "sql",
       "title": "SQL и PostgreSQL",
       "moduleIds": [
+        "bank-sql",
         "sql-screen",
         "06-databases"
       ]
@@ -357,6 +448,7 @@
       "id": "networks",
       "title": "Сети",
       "moduleIds": [
+        "bank-networks",
         "networks-screen",
         "04-networks",
         "07-networks"
@@ -366,6 +458,7 @@
       "id": "python",
       "title": "Python и API",
       "moduleIds": [
+        "bank-python",
         "python-api-screen",
         "python-ops-screen",
         "14-python-sre"
@@ -375,6 +468,7 @@
       "id": "docker",
       "title": "Docker, Compose и Swarm",
       "moduleIds": [
+        "bank-docker",
         "docker-platform-screen",
         "11-containers"
       ]
@@ -383,6 +477,7 @@
       "id": "cicd",
       "title": "GitLab CI/CD",
       "moduleIds": [
+        "bank-cicd",
         "ci-troubleshooting",
         "10-git-ci"
       ]
@@ -391,6 +486,7 @@
       "id": "operations",
       "title": "DevOps, доступы и SRE",
       "moduleIds": [
+        "bank-operations",
         "01-devops-engineer",
         "17-access",
         "13-observability",

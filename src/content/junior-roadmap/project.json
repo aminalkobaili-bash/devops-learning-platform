@@ -592,6 +592,76 @@
       ],
       "level": "intermediate",
       "order": 51
+    },
+    {
+      "id": "review-exams",
+      "title": "Повторение перед экзаменом и собеседованием",
+      "level": "intermediate",
+      "topics": [
+        "повторение",
+        "экзамен"
+      ],
+      "order": 52
+    },
+    {
+      "id": "cv-monitoring",
+      "title": "Метрики Linux: как проверить Bash-экспортер",
+      "level": "intermediate",
+      "topics": [
+        "учебный проект",
+        "теория"
+      ],
+      "order": 53
+    },
+    {
+      "id": "cv-fastcgi",
+      "title": "nginx и FastCGI: запрос, размер образа и запуск без root",
+      "level": "intermediate",
+      "topics": [
+        "учебный проект",
+        "теория"
+      ],
+      "order": 54
+    },
+    {
+      "id": "cv-swarm-checks",
+      "title": "Многоузловой стенд: Vagrant, Swarm и Newman",
+      "level": "intermediate",
+      "topics": [
+        "учебный проект",
+        "теория"
+      ],
+      "order": 55
+    },
+    {
+      "id": "cv-ssh-release",
+      "title": "Развёртывание по SSH из GitLab и GitHub Actions",
+      "level": "intermediate",
+      "topics": [
+        "учебный проект",
+        "теория"
+      ],
+      "order": 56
+    },
+    {
+      "id": "cv-routing-lab",
+      "title": "Пять узлов: DHCP, маршруты и NAT",
+      "level": "intermediate",
+      "topics": [
+        "учебный проект",
+        "теория"
+      ],
+      "order": 57
+    },
+    {
+      "id": "cv-postgres-evidence",
+      "title": "PostgreSQL: как защитить вывод об индексе и изоляции",
+      "level": "intermediate",
+      "topics": [
+        "учебный проект",
+        "теория"
+      ],
+      "order": 58
     }
   ]
 }

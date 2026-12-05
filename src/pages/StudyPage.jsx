@@ -21,6 +21,7 @@ export function StudyIndex() {
           <div className={styles.actions}>
             <Link className={styles.primary} to="/learn/linux">Начать с Linux <span aria-hidden="true">→</span></Link>
             <Link to="/study-plan">План на 90 дней</Link>
+            <Link to="/roadmap/review-exams">Повторить перед экзаменом</Link>
           </div>
         </div>
         <ol className={styles.routeMap} aria-label="Этапы маршрута">

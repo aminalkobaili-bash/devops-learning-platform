@@ -95,6 +95,7 @@ export default function ProjectPage({ sectionId, basePath }) {
       <header className={styles.header}>
         <h1>{project.title}</h1>
         <p className={styles.lead}>{project.description}</p>
+        {project.topicGroups && <p><Link to="/roadmap/review-exams">Быстрое повторение перед экзаменом</Link></p>}
         <ul className={styles.stack}>
           {project.stack.map((item) => (
             <li key={item}>{item}</li>
