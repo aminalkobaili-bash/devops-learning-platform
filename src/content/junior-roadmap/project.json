@@ -264,6 +264,28 @@
       "order": 22
     },
     {
+      "id": "network-dns-tls",
+      "title": "DNS и TLS: почему сайт открывается по имени",
+      "level": "beginner",
+      "topics": [
+        "A и AAAA",
+        "TTL",
+        "сертификат"
+      ],
+      "order": 23
+    },
+    {
+      "id": "network-proxy-lab",
+      "title": "Сайт за прокси: разбор 200, 404 и 502",
+      "level": "beginner",
+      "topics": [
+        "nginx",
+        "reverse proxy",
+        "диагностика"
+      ],
+      "order": 24
+    },
+    {
       "id": "python-start",
       "title": "Python: первый скрипт для журнала",
       "level": "beginner",
@@ -272,7 +294,7 @@
         "функции",
         "коды выхода"
       ],
-      "order": 23
+      "order": 25
     },
     {
       "id": "docker",
@@ -284,7 +306,7 @@
         "тома",
         "Compose"
       ],
-      "order": 24
+      "order": 26
     },
     {
       "id": "delivery",
@@ -295,7 +317,7 @@
         "registry",
         "smoke test"
       ],
-      "order": 25
+      "order": 27
     },
     {
       "id": "gitlab-pipeline",
@@ -307,7 +329,7 @@
         "artifacts",
         "variables"
       ],
-      "order": 26
+      "order": 28
     },
     {
       "id": "operations",
@@ -319,7 +341,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 27
+      "order": 29
     }
   ]
 }

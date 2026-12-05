@@ -1,0 +1,51 @@
+{
+  "id": "network-dns-tls",
+  "theoryFile": "network-dns-tls.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Почему dig и приложение могут получить разные ответы?",
+      "answer": "Приложение использует системный механизм, который может учитывать hosts, локальный кеш или другой резолвер."
+    },
+    {
+      "id": "q1",
+      "question": "Что доказывает доступный TCP-порт 443?",
+      "answer": "Соединение до порта установилось. Отдельно нужно проверить TLS и HTTP-запрос."
+    }
+  ],
+  "practice": [
+    {
+      "id": "dns",
+      "task": "Сравни IPv4 и IPv6 для example.com, затем прочитай результат системного разрешения. Отметь, если какой-то записи нет.",
+      "hint": "Используй dig для запроса A и AAAA и getent для системного результата.",
+      "solution": "dig +noall +answer example.com A\ndig +noall +answer example.com AAAA\ngetent ahosts example.com",
+      "language": "bash"
+    },
+    {
+      "id": "resolve",
+      "task": "Подними сервер из первого урока на 8000. Обратись к demo.test без изменения hosts и проверь ожидаемое тело страницы.",
+      "hint": "Укажи имя, порт и адрес в одной опции curl.",
+      "solution": "curl --noproxy '*' -fsS --max-time 3 --resolve demo.test:8000:127.0.0.1 http://demo.test:8000/",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши флаг curl для задания адреса по имени и порту.",
+        "accepted": [
+          "--resolve"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что стоит проверить при ошибке имени сертификата?",
+      "options": [
+        "Совпадает ли имя URL с именами сертификата",
+        "Есть ли свободные inode",
+        "Какой файл находится в Git index"
+      ],
+      "correctIndex": 0,
+      "explanation": "Клиент проверяет сертификат для имени, к которому обращается."
+    }
+  ]
+}
