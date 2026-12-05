@@ -24,7 +24,7 @@
     },
     {
       "id": "break",
-      "task": "Вызови 502, найди причину в логах и верни 200.",
+      "task": "Вызови 502 или 504, найди причину в логах и верни 200.",
       "hint": "Останови только app.",
       "solution": "docker compose stop app\ncurl -i http://127.0.0.1:18080/\ndocker compose logs --tail 20 web\ndocker compose start app",
       "language": "bash"
