@@ -1,0 +1,45 @@
+{
+  "id": "docker-engine",
+  "theoryFile": "docker-engine.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Что происходит, когда docker run не находит образ локально?",
+      "answer": "Docker по обычным настройкам получает указанный образ из registry, затем создаёт и запускает контейнер."
+    },
+    {
+      "id": "q1",
+      "question": "Зачем разделять образ, конфигурацию и данные?",
+      "answer": "Одна версия образа может работать в разных средах, а данные переживают замену контейнера."
+    }
+  ],
+  "practice": [
+    {
+      "id": "engine",
+      "task": "Запусти docker version и укажи версии Client и Server. Если Server недоступен, проверь контекст и состояние Engine.",
+      "hint": "docker compose version проверяет наличие Compose, а не работающий Engine.",
+      "solution": "docker version\ndocker context show\ndocker compose version",
+      "language": "bash"
+    },
+    {
+      "id": "hello",
+      "task": "Выполни hello-world, затем найди соответствующий образ в списке.",
+      "hint": "Контейнер удалится по --rm, образ останется для повторного запуска.",
+      "solution": "docker run --rm hello-world\ndocker image ls hello-world",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что общего у Linux-контейнеров на одном Docker-хосте?",
+      "options": [
+        "Ядро Linux",
+        "Одна общая файловая система пользователя",
+        "Один PID приложения"
+      ],
+      "correctIndex": 0,
+      "explanation": "Изоляция контейнеров опирается на общее ядро."
+    }
+  ]
+}

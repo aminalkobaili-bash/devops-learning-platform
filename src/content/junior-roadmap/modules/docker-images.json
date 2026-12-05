@@ -1,0 +1,45 @@
+{
+  "id": "docker-images",
+  "theoryFile": "docker-images.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем отличается RUN от CMD?",
+      "answer": "RUN выполняется при сборке, CMD задаёт команду или аргументы при запуске контейнера."
+    },
+    {
+      "id": "q1",
+      "question": "Зачем multi-stage в CI?",
+      "answer": "В runtime попадают нужные файлы из стадии сборки, поэтому образ обычно меньше и содержит меньше лишних инструментов."
+    }
+  ],
+  "practice": [
+    {
+      "id": "cache",
+      "task": "Собери образ дважды, затем измени index.html и собери снова. Найди, какие шаги перезапустились.",
+      "hint": "Смотри вывод docker build --progress=plain.",
+      "solution": "docker build --progress=plain -t junior-web:2 .\ndocker build --progress=plain -t junior-web:2 .\n# Измени index.html и повтори сборку.",
+      "language": "bash"
+    },
+    {
+      "id": "stages",
+      "task": "Докажи, что в итоговом образе доступен index.html из первой стадии.",
+      "hint": "Посмотри содержимое файла внутри нового контейнера.",
+      "solution": "docker run --rm junior-web:2 cat /usr/share/nginx/html/index.html",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что публикация EXPOSE делает с портом хоста?",
+      "options": [
+        "Ничего сама по себе",
+        "Автоматически открывает на всех интерфейсах",
+        "Выбирает свободный порт браузера"
+      ],
+      "correctIndex": 0,
+      "explanation": "Опубликовать порт можно при запуске или через ports в Compose."
+    }
+  ]
+}

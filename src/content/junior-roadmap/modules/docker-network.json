@@ -1,0 +1,51 @@
+{
+  "id": "docker-network",
+  "theoryFile": "docker-network.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "На какой порт обращается контейнер-сосед при публикации 18080:80?",
+      "answer": "На внутренний порт 80 по имени контейнера или сервиса."
+    },
+    {
+      "id": "q1",
+      "question": "Почему localhost:8000 в nginx не находит app?",
+      "answer": "Loopback nginx ведёт к самому nginx. К соседу обращаемся как app:8000."
+    }
+  ],
+  "practice": [
+    {
+      "id": "two-clients",
+      "task": "Запроси nginx с хоста и из второго контейнера. Сравни адреса.",
+      "hint": "Используй curl на хосте и wget внутри одной сети.",
+      "solution": "docker run --rm --network junior-net alpine wget -qO- http://junior-web:80/",
+      "language": "bash"
+    },
+    {
+      "id": "inspect",
+      "task": "Проверь, какой порт опубликовал контейнер.",
+      "hint": "Используй docker port.",
+      "solution": "docker port junior-web",
+      "language": "bash",
+      "check": {
+        "prompt": "Введи команду, которая выводит опубликованные порты контейнера junior-web.",
+        "accepted": [
+          "docker port junior-web"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что использует web для обращения к app внутри Compose?",
+      "options": [
+        "http://app:8000",
+        "http://127.0.0.1:8000",
+        "IP разработчика"
+      ],
+      "correctIndex": 0,
+      "explanation": "Compose разрешает имя сервиса в сети проекта."
+    }
+  ]
+}

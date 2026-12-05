@@ -375,6 +375,30 @@
       "order": 32
     },
     {
+      "id": "docker-engine",
+      "title": "Docker: зачем нужен и что происходит внутри",
+      "level": "beginner",
+      "topics": [
+        "Engine",
+        "BuildKit",
+        "образ",
+        "ядро"
+      ],
+      "order": 33
+    },
+    {
+      "id": "docker-runtime",
+      "title": "Контейнер руками: запуск, процессы и логи",
+      "level": "beginner",
+      "topics": [
+        "run",
+        "ps",
+        "logs",
+        "exec"
+      ],
+      "order": 34
+    },
+    {
       "id": "docker",
       "title": "Docker: сборка и запуск приложения",
       "level": "beginner",
@@ -384,7 +408,67 @@
         "тома",
         "Compose"
       ],
-      "order": 33
+      "order": 35
+    },
+    {
+      "id": "docker-images",
+      "title": "Dockerfile: слои, кеш и multi-stage",
+      "level": "beginner",
+      "topics": [
+        "CMD",
+        "ENTRYPOINT",
+        "BuildKit",
+        "digest"
+      ],
+      "order": 36
+    },
+    {
+      "id": "docker-storage",
+      "title": "Хранение данных: тома и bind mounts",
+      "level": "beginner",
+      "topics": [
+        "volume",
+        "bind mount",
+        "персистентность"
+      ],
+      "order": 37
+    },
+    {
+      "id": "docker-network",
+      "title": "Сеть: DNS сервисов и публикация портов",
+      "level": "beginner",
+      "topics": [
+        "bridge",
+        "DNS",
+        "localhost",
+        "-p"
+      ],
+      "order": 38
+    },
+    {
+      "id": "docker-compose",
+      "title": "Compose: манифест, запуск и готовность",
+      "level": "beginner",
+      "topics": [
+        "compose.yaml",
+        "config",
+        "healthcheck",
+        "depends_on"
+      ],
+      "order": 39
+    },
+    {
+      "id": "docker-compose-lab",
+      "title": "Практикум: nginx, Python и восстановление после сбоя",
+      "level": "beginner",
+      "topics": [
+        "reverse proxy",
+        "Compose",
+        "502",
+        "логи",
+        "том"
+      ],
+      "order": 40
     },
     {
       "id": "delivery",
@@ -395,7 +479,7 @@
         "registry",
         "smoke test"
       ],
-      "order": 34
+      "order": 41
     },
     {
       "id": "gitlab-pipeline",
@@ -407,7 +491,7 @@
         "artifacts",
         "variables"
       ],
-      "order": 35
+      "order": 42
     },
     {
       "id": "operations",
@@ -419,7 +503,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 36
+      "order": 43
     }
   ]
 }

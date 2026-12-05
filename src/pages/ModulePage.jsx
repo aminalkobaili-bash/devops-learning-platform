@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
 import { getModule } from '../content/content.js'
 import LevelBadge from '../components/LevelBadge.jsx'
@@ -8,6 +8,8 @@ import QuizBlock from '../components/blocks/QuizBlock.jsx'
 import WrittenQuestions from '../components/blocks/WrittenQuestions.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './ModulePage.module.css'
+
+const DockerTopology = lazy(() => import('../components/DockerTopology.jsx'))
 
 const SECTIONS = [
   { id: 'theory', title: 'Теория' },
@@ -89,6 +91,11 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
         // открытые ответы, а прогресс читается из своего ключа localStorage
         <Fragment key={`${project.id}/${meta.id}`}>
           <Section id="theory" title="Теория">
+            {data.diagram === 'docker-compose' && (
+              <Suspense fallback={<p>Загружается 3D-схема…</p>}>
+                <DockerTopology />
+              </Suspense>
+            )}
             <TheoryBlock markdown={theory} />
           </Section>
           {!sectionId && practice}

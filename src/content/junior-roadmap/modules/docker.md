@@ -2,6 +2,15 @@
 
 ## 1. Собери образ
 
+~~~mermaid
+graph LR
+  F["Dockerfile и контекст"] --> B["docker build"]
+  B --> I["Образ junior-web"]
+  I --> R["docker run"]
+  R --> C["Контейнер nginx"]
+  C --> H["Проверка curl с хоста"]
+~~~
+
 Положи в учебную папку index.html с текстом version=1 и файл Dockerfile:
 
 ~~~dockerfile

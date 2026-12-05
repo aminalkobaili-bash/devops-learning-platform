@@ -1,0 +1,52 @@
+{
+  "id": "docker-compose",
+  "theoryFile": "docker-compose.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем running отличается от healthy?",
+      "answer": "Running означает, что запущен основной процесс. Healthy означает, что проверка готовности прошла."
+    },
+    {
+      "id": "q1",
+      "question": "Почему значение из .env может отсутствовать внутри контейнера?",
+      "answer": ".env используется для подстановки в YAML. Переменную передают процессу через environment или env_file."
+    }
+  ],
+  "practice": [
+    {
+      "id": "change-port",
+      "task": "Поставь 18081 через .env и проверь опубликованный порт.",
+      "hint": "Посмотри docker compose ps и ответ curl.",
+      "solution": "docker compose config --quiet && docker compose up -d && curl -i http://127.0.0.1:18081/",
+      "language": "bash"
+    },
+    {
+      "id": "syntax",
+      "task": "Проверь YAML без запуска окружения.",
+      "hint": "Используй config.",
+      "solution": "docker compose config --quiet",
+      "language": "bash",
+      "check": {
+        "prompt": "Введи команду тихой проверки Compose.",
+        "accepted": [
+          "docker compose config --quiet",
+          "docker compose config -q"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что ожидает готовности app по healthcheck?",
+      "options": [
+        "depends_on с condition: service_healthy",
+        "EXPOSE 8000",
+        "Короткая запись depends_on: [app]"
+      ],
+      "correctIndex": 0,
+      "explanation": "Условие service_healthy связывает запуск с результатом проверки."
+    }
+  ]
+}

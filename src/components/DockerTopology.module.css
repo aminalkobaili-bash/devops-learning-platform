@@ -1,0 +1,61 @@
+.figure {
+  margin: 0 0 1.5rem;
+  padding: clamp(.75rem, 2.5vw, 1.25rem);
+  border: 1px solid #c6d7e7;
+  border-radius: 1rem;
+  background: #f8fbfe;
+  color: #17314d;
+}
+
+.figure figcaption {
+  margin-bottom: .75rem;
+  font-weight: 750;
+}
+
+.figure p,
+.figure ul {
+  margin: .75rem 0 0;
+}
+
+.viewport {
+  height: clamp(18rem, 40vw, 26rem);
+  overflow: hidden;
+  border-radius: .75rem;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.viewport canvas:active {
+  cursor: grabbing;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.controls button {
+  padding: .4rem .7rem;
+  border: 1px solid #abc2d7;
+  border-radius: .45rem;
+  background: #fff;
+  color: #17314d;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #e5f0fa;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

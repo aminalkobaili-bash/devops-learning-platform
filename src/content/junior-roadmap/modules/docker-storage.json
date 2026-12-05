@@ -1,0 +1,45 @@
+{
+  "id": "docker-storage",
+  "theoryFile": "docker-storage.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Что случится с файлом в слое контейнера после stop и после rm?",
+      "answer": "Stop сохраняет слой, rm удаляет его."
+    },
+    {
+      "id": "q1",
+      "question": "Когда пригодится bind mount?",
+      "answer": "Когда контейнеру нужен конкретный файл или каталог с хоста, например конфигурация."
+    }
+  ],
+  "practice": [
+    {
+      "id": "persist",
+      "task": "Запиши маркер из одного контейнера и прочитай его из второго.",
+      "hint": "Оба монтируют один том в /data.",
+      "solution": "docker run --rm -v junior-data:/data alpine cat /data/status.txt",
+      "language": "bash"
+    },
+    {
+      "id": "config",
+      "task": "Смонтируй файл конфигурации и попробуй изменить его из контейнера.",
+      "hint": "Добавь readonly и используй временный файл.",
+      "solution": "docker run --rm --mount \"type=bind,source=$PWD/settings.conf,target=/app.conf,readonly\" alpine sh -c \"echo x >> /app.conf\"",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что сохранит данные между docker compose down и следующим up?",
+      "options": [
+        "Именованный том проекта",
+        "Память процесса",
+        "Слой удалённого контейнера"
+      ],
+      "correctIndex": 0,
+      "explanation": "down без -v оставляет именованный том."
+    }
+  ]
+}

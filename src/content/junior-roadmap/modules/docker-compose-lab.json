@@ -1,0 +1,53 @@
+{
+  "id": "docker-compose-lab",
+  "theoryFile": "docker-compose-lab.md",
+  "diagram": "docker-compose",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем отличаются источники 404 и 502 на стенде?",
+      "answer": "404 выдаёт Python для отсутствующего ресурса. 502 выдаёт nginx, если upstream недоступен."
+    },
+    {
+      "id": "q1",
+      "question": "Что надо проверить, если web отвечает, а app недоступен?",
+      "answer": "Проверить app через ps и logs, затем запрос из web по имени app и порту 8000."
+    }
+  ],
+  "practice": [
+    {
+      "id": "start",
+      "task": "Запусти стенд и получи 200 с хоста.",
+      "hint": "Сначала проверь манифест и дождись готовности.",
+      "solution": "docker compose config --quiet && docker compose up -d --wait && curl -i http://127.0.0.1:18080/",
+      "language": "bash"
+    },
+    {
+      "id": "break",
+      "task": "Вызови 502, найди причину в логах и верни 200.",
+      "hint": "Останови только app.",
+      "solution": "docker compose stop app\ncurl -i http://127.0.0.1:18080/\ndocker compose logs --tail 20 web\ndocker compose start app",
+      "language": "bash"
+    },
+    {
+      "id": "persist",
+      "task": "Измени страницу и докажи, что изменение сохранилось после down и нового up.",
+      "hint": "Замени содержимое /srv/index.html.",
+      "solution": "docker compose exec -T app sh -c 'echo version=2 > /srv/index.html'\ndocker compose down\ndocker compose up -d --wait\ncurl -fsS http://127.0.0.1:18080/",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что проверишь первым при 502 и запущенном web?",
+      "options": [
+        "Доступность app из web и логи upstream",
+        "Опубликован ли второй порт app на хосте",
+        "Существует ли файлик missing"
+      ],
+      "correctIndex": 0,
+      "explanation": "nginx уже отвечает, значит следующий участок запроса проходит от web к app."
+    }
+  ]
+}

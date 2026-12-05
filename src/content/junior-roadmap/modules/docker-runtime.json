@@ -1,0 +1,45 @@
+{
+  "id": "docker-runtime",
+  "theoryFile": "docker-runtime.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем docker exec отличается от docker run?",
+      "answer": "Exec запускает дополнительный процесс в существующем контейнере, run создаёт новый контейнер."
+    },
+    {
+      "id": "q1",
+      "question": "Где увидеть контейнер, который сразу завершился?",
+      "answer": "В docker ps -a, затем посмотри docker logs и статус завершения."
+    }
+  ],
+  "practice": [
+    {
+      "id": "curl",
+      "task": "Запусти учебный nginx, проверь HTTP и прочитай запись о запросе в логе.",
+      "hint": "Порт на Windows-хосте и порт внутри контейнера могут отличаться.",
+      "solution": "curl -i http://127.0.0.1:18080/\ndocker logs --tail 20 docker-course-web",
+      "language": "bash"
+    },
+    {
+      "id": "failure",
+      "task": "Запусти контейнер, который печатает сообщение и выходит с кодом 7. Найди его среди остановленных.",
+      "hint": "На этом шаге не добавляй --rm, чтобы сохранить статус.",
+      "solution": "docker run --name docker-course-exit alpine sh -c 'echo stopped; exit 7'\ndocker ps -a --filter name=docker-course-exit\ndocker logs docker-course-exit\ndocker rm docker-course-exit",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Какая команда показывает остановленные контейнеры?",
+      "options": [
+        "docker ps -a",
+        "docker image ls",
+        "docker compose version"
+      ],
+      "correctIndex": 0,
+      "explanation": "Параметр -a включает завершившиеся контейнеры."
+    }
+  ]
+}
