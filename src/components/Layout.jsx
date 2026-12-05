@@ -23,7 +23,7 @@ export default function Layout() {
             {pathname.startsWith('/learn/') || pathname === '/study-plan'
               ? <Link to="/roadmap" aria-current="location">Маршрут Junior DevOps</Link>
               : <NavLink to="/roadmap">Маршрут Junior DevOps</NavLink>}
-            <NavLink to="/general-interview">Общее собеседование</NavLink>
+            <NavLink to="/hr-screening">HR-скрининг</NavLink>
             <NavLink to="/interview">Техническое собеседование</NavLink>
           </nav>
         </div>

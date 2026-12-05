@@ -409,6 +409,116 @@
         "экспортер"
       ],
       "order": 37
+    },
+    {
+      "id": "drill-linux",
+      "title": "Linux и Bash: файловые системы, systemd и скрипты",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 38
+    },
+    {
+      "id": "drill-git",
+      "title": "Git: история, конфликты и командная работа",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 39
+    },
+    {
+      "id": "drill-sql",
+      "title": "SQL: агрегация, индексы и конкурентные запросы",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 40
+    },
+    {
+      "id": "drill-networks",
+      "title": "Сети: диагностика DNS, TCP, HTTPS и прокси",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 41
+    },
+    {
+      "id": "drill-python",
+      "title": "Python и API: исключения, JSON и надёжная автоматизация",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 42
+    },
+    {
+      "id": "drill-docker",
+      "title": "Контейнеры: сборка, сигналы, сеть и оркестрация",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 43
+    },
+    {
+      "id": "drill-cicd",
+      "title": "GitLab CI/CD: условия, исполнители и контроль выпуска",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 44
+    },
+    {
+      "id": "drill-operations",
+      "title": "Наблюдаемость и SRE: от сигнала до восстановления",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 45
+    },
+    {
+      "id": "drill-cloud",
+      "title": "Облако и IaC: виртуальные машины, Terraform и Ansible",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 46
+    },
+    {
+      "id": "drill-kubernetes",
+      "title": "Kubernetes: Pod, Service и диагностика деплоя",
+      "topics": [
+        "вопросы и разбор",
+        "практические сценарии"
+      ],
+      "level": "beginner",
+      "order": 47
+    },
+    {
+      "id": "drill-mock",
+      "title": "Пробные интервью: несколько раундов на время",
+      "topics": [
+        "пробное интервью",
+        "практические сценарии"
+      ],
+      "level": "intermediate",
+      "order": 48
     }
   ],
   "topicGroups": [
@@ -416,6 +526,7 @@
       "id": "linux",
       "title": "Linux и Bash",
       "moduleIds": [
+        "drill-linux",
         "bank-linux",
         "linux-screen-files",
         "linux-screen-process",
@@ -430,6 +541,7 @@
       "id": "git",
       "title": "Git",
       "moduleIds": [
+        "drill-git",
         "bank-git",
         "git-screen",
         "git-delivery-screen"
@@ -439,6 +551,7 @@
       "id": "sql",
       "title": "SQL и PostgreSQL",
       "moduleIds": [
+        "drill-sql",
         "bank-sql",
         "sql-screen",
         "06-databases"
@@ -448,6 +561,7 @@
       "id": "networks",
       "title": "Сети",
       "moduleIds": [
+        "drill-networks",
         "bank-networks",
         "networks-screen",
         "04-networks",
@@ -458,6 +572,7 @@
       "id": "python",
       "title": "Python и API",
       "moduleIds": [
+        "drill-python",
         "bank-python",
         "python-api-screen",
         "python-ops-screen",
@@ -468,6 +583,7 @@
       "id": "docker",
       "title": "Docker, Compose и Swarm",
       "moduleIds": [
+        "drill-docker",
         "bank-docker",
         "docker-platform-screen",
         "11-containers"
@@ -477,6 +593,7 @@
       "id": "cicd",
       "title": "GitLab CI/CD",
       "moduleIds": [
+        "drill-cicd",
         "bank-cicd",
         "ci-troubleshooting",
         "10-git-ci"
@@ -486,6 +603,7 @@
       "id": "operations",
       "title": "DevOps, доступы и SRE",
       "moduleIds": [
+        "drill-operations",
         "bank-operations",
         "01-devops-engineer",
         "17-access",
@@ -497,6 +615,7 @@
       "id": "cloud",
       "title": "Облако и IaC",
       "moduleIds": [
+        "drill-cloud",
         "02-cloud",
         "08-cloud-platform"
       ]
@@ -505,6 +624,7 @@
       "id": "kubernetes",
       "title": "Kubernetes",
       "moduleIds": [
+        "drill-kubernetes",
         "12-kubernetes"
       ]
     },
@@ -512,6 +632,7 @@
       "id": "mock",
       "title": "Пробное собеседование",
       "moduleIds": [
+        "drill-mock",
         "16-capstone"
       ]
     }

@@ -35,6 +35,6 @@ const modes = ['Рабочий · 15–25 мин', 'Рабочий · 15–25 м
 export const planDays = cycles.flatMap(([topic, to, ...tasks]) =>
   tasks.map((task, index) => ({ topic, to, task, mode: modes[index] })),
 ).concat([
-  { topic: 'Собеседование', to: '/general-interview', task: 'Отрепетируй рассказ о своём стенде за 90 секунд и подготовь три вопроса к команде.', mode: modes[0] },
+  { topic: 'HR-скрининг', to: '/hr-screening', task: 'Отрепетируй рассказ о своём стенде за 90 секунд и подготовь три вопроса к рекрутеру.', mode: modes[0] },
   { topic: 'Следующий цикл', to: '/roadmap', task: 'Посмотри на результаты проекта и пробного интервью. Выбери три навыка на следующий цикл, укажи конкретную проверку для каждого.', mode: modes[1] },
 ])

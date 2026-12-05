@@ -54,7 +54,7 @@ export function StudyIndex() {
         </section>
       ))}
       <footer className={styles.next}>
-        <Link to="/general-interview">Общее собеседование</Link>
+        <Link to="/hr-screening">HR-скрининг</Link>
         <Link to="/interview">Техническое собеседование →</Link>
       </footer>
     </>

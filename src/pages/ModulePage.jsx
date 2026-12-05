@@ -1,6 +1,6 @@
 import { Fragment, lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
-import { getModule } from '../content/content.js'
+import { formatInterviewCounts, getModule } from '../content/content.js'
 import LevelBadge from '../components/LevelBadge.jsx'
 import TheoryBlock from '../components/blocks/TheoryBlock.jsx'
 import PracticeBlock from '../components/blocks/PracticeBlock.jsx'
@@ -72,7 +72,9 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
 
       <header className={styles.header}>
         <div className={styles.meta}>
-          <span className={styles.num}>Модуль {String(course?.order ?? meta.order).padStart(2, '0')}</span>
+          <span className={styles.num}>{topic
+            ? formatInterviewCounts(meta)
+            : `Модуль ${String(course?.order ?? meta.order).padStart(2, '0')}`}</span>
           <LevelBadge level={meta.level} />
         </div>
         <h1>{meta.title}</h1>
@@ -107,7 +109,9 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
           {!sectionId && practice}
           <Section id="quiz" title={quizTitle}>
             {data.writtenQuestions && <WrittenQuestions questions={data.writtenQuestions} storageKey={`written:${project.id}/${meta.id}`} />}
-            <QuizBlock questions={data.quiz} storageKey={`quiz:${project.id}/${meta.id}`} />
+            {(data.quiz?.length > 0 || !data.writtenQuestions?.length) && (
+              <QuizBlock questions={data.quiz ?? []} storageKey={`quiz:${project.id}/${meta.id}`} />
+            )}
           </Section>
           {sectionId && practice}
         </Fragment>

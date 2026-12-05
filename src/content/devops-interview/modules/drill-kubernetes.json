@@ -1,0 +1,83 @@
+{
+  "id": "drill-kubernetes",
+  "theoryFile": "drill-kubernetes.md",
+  "writtenQuestions": [
+    {
+      "id": "q1",
+      "question": "Что делает Deployment?",
+      "answer": "Управляет ReplicaSet и обновлением, поддерживая желаемое число Pod."
+    },
+    {
+      "id": "q2",
+      "question": "Зачем Service при наличии Pod IP?",
+      "answer": "Pod могут пересоздаваться и получать новые IP. Service даёт стабильное имя/адрес для набора подходящих Pod."
+    },
+    {
+      "id": "q3",
+      "question": "Чем port и targetPort отличаются в Service?",
+      "answer": "Port — порт самого Service, targetPort — порт приложения в Pod, числом или по имени."
+    },
+    {
+      "id": "q4",
+      "question": "Чем readiness отличается от liveness?",
+      "answer": "Readiness отвечает за допуск к трафику. Провал liveness перезапускает контейнер по политике kubelet."
+    },
+    {
+      "id": "q5",
+      "question": "Для чего startup probe?",
+      "answer": "Она даёт новому процессу время стартовать. Liveness и readiness начинают работу после успеха startup probe."
+    },
+    {
+      "id": "q6",
+      "question": "Что означает CrashLoopBackOff?",
+      "answer": "Контейнер неоднократно завершается, kubelet увеличивает паузу между попытками. Посмотри события, код выхода и предыдущий лог."
+    },
+    {
+      "id": "q7",
+      "question": "Когда видишь ImagePullBackOff?",
+      "answer": "Образ не удалось скачать, повтор выполняется с задержкой. Проверь имя, тег или digest, доступ к registry и события."
+    },
+    {
+      "id": "q8",
+      "question": "В чём разница requests и limits?",
+      "answer": "Requests влияют на планирование. Limits задают ограничения CPU или памяти; превышение лимита памяти может привести к OOMKill."
+    },
+    {
+      "id": "q9",
+      "question": "Почему Service может не получать endpoints?",
+      "answer": "Не совпали selector и labels, Pod не готовы или Service настроен иначе. Проверь labels, readiness и EndpointSlice."
+    },
+    {
+      "id": "q10",
+      "question": "Чем ConfigMap и Secret различаются?",
+      "answer": "ConfigMap хранит общую конфигурацию. Secret предназначен для чувствительных данных; Base64 не шифрование, важны RBAC и настройки хранения."
+    },
+    {
+      "id": "q11",
+      "question": "Что смотреть первым у Pending Pod?",
+      "answer": "События через kubectl describe pod. Планировщик указывает причины вроде нехватки ресурсов, taint или проблем с PVC."
+    },
+    {
+      "id": "q12",
+      "question": "Как подтвердить успешный rollout?",
+      "answer": "Проверь kubectl rollout status, готовность и версию Pod, затем запрос через пользовательский маршрут."
+    }
+  ],
+  "practice": [
+    {
+      "id": "p1",
+      "task": "После выкладки Pod в Running, но через Service запросы не проходят.",
+      "hint": "Отдельно проверь наличие endpoints и работу приложения.",
+      "solution": "Проверь matching labels, EndpointSlice и readiness, затем targetPort и порт процесса. Повтори запрос через Service.",
+      "language": "text"
+    },
+    {
+      "id": "p2",
+      "task": "Новая версия постоянно падает, предыдущая уверенно работает.",
+      "hint": "Сравни rollout, события и предыдущий лог.",
+      "solution": "Проверь kubectl describe и kubectl logs --previous, сравни image, конфигурацию и probes. При подтверждённой деградации используй согласованный откат и проверь HTTP.",
+      "language": "text"
+    }
+  ],
+  "quiz": []
+}

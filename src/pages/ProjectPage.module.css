@@ -45,6 +45,27 @@
   gap: 8px;
 }
 
+.countSummary {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 16px;
+}
+
+.countSummary span,
+.rowCounts,
+.topicCounts {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.topicCounts {
+  margin: -6px 0 12px;
+}
+
+.rowCounts {
+  margin-top: 4px;
+}
+
 .topicsNav a {
   padding: 6px 12px;
   border: 1px solid var(--border);

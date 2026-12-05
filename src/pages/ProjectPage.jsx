@@ -1,16 +1,17 @@
 import { Link, useParams, useSearchParams } from 'react-router'
-import { getProject } from '../content/content.js'
+import { formatInterviewCounts, getProject } from '../content/content.js'
 import LevelBadge from '../components/LevelBadge.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './ProjectPage.module.css'
 
-function ModuleRow({ basePath, module }) {
+function ModuleRow({ basePath, module, showCounts = false }) {
   const body = (
     <>
-      <span className={styles.num}>{String(module.order).padStart(2, '0')}</span>
+      {!showCounts && <span className={styles.num}>{String(module.order).padStart(2, '0')}</span>}
       <div className={styles.info}>
         <span className={styles.title}>{module.title}</span>
         <span className={styles.topics}>{module.topics.join(' · ')}</span>
+        {showCounts && <span className={styles.rowCounts}>{formatInterviewCounts(module)}</span>}
       </div>
       <LevelBadge level={module.level} />
     </>
@@ -27,14 +28,28 @@ function ModuleRow({ basePath, module }) {
   )
 }
 
+function sumCounts(modules) {
+  return modules.reduce(({ questionCount, practiceCount }, module) => ({
+    questionCount: questionCount + module.questionCount,
+    practiceCount: practiceCount + module.practiceCount,
+  }), { questionCount: 0, practiceCount: 0 })
+}
+
 function InterviewTopics({ project, path }) {
   const [params] = useSearchParams()
-  const selected = project.topicGroups.find(({ id }) => id === params.get('topic'))
-  const topics = selected ? [selected] : project.topicGroups
   const modules = new Map(project.modules.map((module) => [module.id, module]))
+  const groups = project.topicGroups.map((group) => ({
+    ...group,
+    modules: group.moduleIds.map((id) => modules.get(id)),
+  }))
+  const selected = groups.find(({ id }) => id === params.get('topic'))
+  const topics = selected ? [selected] : groups
 
   return (
     <>
+      <p className={styles.countSummary}><strong>{formatInterviewCounts(sumCounts(project.modules))}</strong>
+        <span>Во всём разделе. Вопросы включают открытые ответы и квизы.</span>
+      </p>
       <nav className={styles.topicsNav} aria-label="Темы технического собеседования">
         <Link to={path} aria-current={!selected ? 'page' : undefined}>Все темы</Link>
         {project.topicGroups.map(({ id, title }) => (
@@ -42,12 +57,13 @@ function InterviewTopics({ project, path }) {
             aria-current={selected?.id === id ? 'page' : undefined}>{title}</Link>
         ))}
       </nav>
-      {topics.map(({ id, title, moduleIds }) => (
+      {topics.map(({ id, title, modules: topicModules }) => (
         <section key={id} aria-labelledby={`topic-${id}`}>
           <h2 id={`topic-${id}`} className={styles.sectionTitle}>{title}</h2>
+          <p className={styles.topicCounts}>{formatInterviewCounts(sumCounts(topicModules))}</p>
           <div className={styles.list}>
-            {moduleIds.map((moduleId) => (
-              <ModuleRow key={moduleId} basePath={path} module={modules.get(moduleId)} />
+            {topicModules.map((module) => (
+              <ModuleRow key={module.id} basePath={path} module={module} showCounts />
             ))}
           </div>
         </section>

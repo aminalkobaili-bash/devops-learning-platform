@@ -13,13 +13,29 @@ export const LEVEL_LABELS = {
   advanced: 'продвинутый',
 }
 
+const plurals = new Intl.PluralRules('ru')
+
+export function formatInterviewCounts({ questionCount, practiceCount }) {
+  const question = { one: 'вопрос', few: 'вопроса', many: 'вопросов' }[plurals.select(questionCount)]
+  const practice = { one: 'задача', few: 'задачи', many: 'задач' }[plurals.select(practiceCount)]
+  return `${questionCount} ${question} · ${practiceCount} ${practice}`
+}
+
 export function getProject(projectId) {
   const project = projectFiles[`./${projectId}/project.json`]
   if (!project) return null
 
   const modules = [...project.modules]
     .sort((a, b) => a.order - b.order)
-    .map((m) => ({ ...m, ready: Boolean(moduleFiles[`./${projectId}/modules/${m.id}.json`]) }))
+    .map((m) => {
+      const data = moduleFiles[`./${projectId}/modules/${m.id}.json`]
+      return {
+        ...m,
+        ready: Boolean(data),
+        questionCount: (data?.writtenQuestions?.length ?? 0) + (data?.quiz?.length ?? 0),
+        practiceCount: data?.practice?.length ?? 0,
+      }
+    })
 
   return { ...project, modules }
 }

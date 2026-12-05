@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router'
+import { Navigate, Routes, Route, useParams } from 'react-router'
 import Layout from './components/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ProjectPage from './pages/ProjectPage.jsx'
@@ -8,9 +8,15 @@ import StudyPage, { StudyIndex } from './pages/StudyPage.jsx'
 import StudyPlanPage from './pages/StudyPlanPage.jsx'
 
 const studySections = [
-  { path: 'general-interview', projectId: 'general-interview' },
+  { path: 'hr-screening', projectId: 'general-interview' },
   { path: 'interview', projectId: 'devops-interview' },
 ]
+
+function LegacyInterviewRedirect() {
+  const { moduleId } = useParams()
+  const lesson = moduleId === 'intro' ? 'first-call' : moduleId === 'behavior' ? 'strengths' : ''
+  return <Navigate to={lesson ? `/hr-screening/${lesson}` : '/hr-screening'} replace />
+}
 
 export default function App() {
   return (
@@ -21,6 +27,7 @@ export default function App() {
         <Route path="study-plan" element={<StudyPlanPage />} />
         <Route path="roadmap/:moduleId" element={<ModulePage sectionId="junior-roadmap" basePath="/roadmap" />} />
         <Route path="learn/:courseId/:moduleId?" element={<StudyPage />} />
+        <Route path="general-interview/:moduleId?" element={<LegacyInterviewRedirect />} />
         {studySections.map(({ path, projectId }) => (
           <Route key={path} path={path}>
             <Route index element={<ProjectPage sectionId={projectId} basePath={`/${path}`} />} />
