@@ -5,6 +5,7 @@
 
 .header {
   margin: 16px 0 32px;
+  max-width: 76ch;
 }
 
 .header h1 {
@@ -34,8 +35,8 @@
 }
 
 .sectionTitle {
-  font-size: 1.1rem;
-  margin: 0 0 12px;
+  font-size: 1.25rem;
+  margin: 32px 0 12px;
 }
 
 .list {
@@ -44,7 +45,6 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  overflow: hidden;
 }
 
 .row {
@@ -62,6 +62,10 @@
 
 a.row:hover {
   background: var(--accent-soft);
+}
+
+a.row:focus-visible {
+  outline-offset: -3px;
 }
 
 .disabled {

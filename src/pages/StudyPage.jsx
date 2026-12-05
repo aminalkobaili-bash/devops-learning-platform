@@ -5,25 +5,53 @@ import ModulePage from './ModulePage.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './StudyPage.module.css'
 
+const stages = [
+  { title: 'Основы', from: 0, to: 4 },
+  { title: 'Автоматизация и доставка', from: 4, to: 7 },
+  { title: 'Эксплуатация и инфраструктура', from: 7, to: courses.length },
+]
+
 export function StudyIndex() {
   return (
     <>
-      <header className={styles.hero}>
-        <h1>Маршрут Junior DevOps</h1>
-        <p>Изучай навыки по порядку. В каждом уроке сначала теория, затем вопросы и практическая проверка.</p>
-        <Link to="/study-plan">План на 90 дней для графика 2/2 →</Link>
+      <header className={styles.routeHero}>
+        <div>
+          <h1>Маршрут Junior DevOps</h1>
+          <p>От Linux и сетей до доставки и эксплуатации сервиса. В каждом уроке — теория, вопросы и практика.</p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} to="/learn/linux">Начать с Linux <span aria-hidden="true">→</span></Link>
+            <Link to="/study-plan">План на 90 дней</Link>
+          </div>
+        </div>
+        <ol className={styles.routeMap} aria-label="Этапы маршрута">
+          {stages.map((stage, index) => (
+            <li key={stage.title}>
+              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <strong>{stage.title}</strong>
+            </li>
+          ))}
+        </ol>
       </header>
-      <ol className={styles.grid}>
-        {courses.map((course) => (
-          <li key={course.id}>
-            <Link className={styles.card} to={`/learn/${course.id}`}>
-              <h2>{course.title}</h2>
-              <p>{course.outcome}</p>
-              <span>Уроков: {course.lessons.length}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {stages.map((stage) => (
+        <section key={stage.title} className={styles.stage}>
+          <h2>{stage.title}</h2>
+          <ol className={styles.courseList} start={stage.from + 1}>
+            {courses.slice(stage.from, stage.to).map((course, index) => (
+              <li key={course.id}>
+                <Link className={styles.courseRow} to={`/learn/${course.id}`}>
+                  <span className={styles.stepNumber} aria-hidden="true">{String(stage.from + index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{course.title}</h3>
+                    <p>{course.outcome}</p>
+                  </div>
+                  <span className={styles.lessonCount}>Уроков: {course.lessons.length}</span>
+                  <span className={styles.forward} aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
       <footer className={styles.next}>
         <Link to="/general-interview">Общее собеседование</Link>
         <Link to="/interview">Техническое собеседование →</Link>
@@ -65,11 +93,12 @@ export default function StudyPage() {
         <p>{course.outcome}</p>
       </header>
       <ol className={styles.lessons}>
-        {lessons.map(({ id, title, topics }) => (
+        {lessons.map(({ id, title, topics }, index) => (
           <li key={id}>
             <Link to={`${basePath}/${id}`}>
-              <strong>{title}</strong>
-              <span>{topics?.join(' · ')}</span>
+              <span className={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div><strong>{title}</strong><span>{topics?.join(' · ')}</span></div>
+              <span className={styles.forward} aria-hidden="true">→</span>
             </Link>
           </li>
         ))}

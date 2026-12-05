@@ -7,10 +7,7 @@ const sorted = [...projects].sort((a, b) => a.order - b.order)
 function ProjectCard({ project }) {
   const body = (
     <>
-      <div className={styles.cardHead}>
-        <span className={styles.order}>{String(project.order).padStart(2, '0')}</span>
-        {!project.ready && <span className={styles.badge}>скоро</span>}
-      </div>
+      {!project.ready && <span className={styles.badge}>Скоро</span>}
       <h2 className={styles.cardTitle}>{project.title}</h2>
       <p className={styles.cardText}>{project.description}</p>
       <ul className={styles.tags}>
@@ -42,11 +39,13 @@ export default function HomePage() {
         <p className={styles.lead}>
           Теория, практика со скрытыми решениями и квиз. Порядок — от простого к сложному.
         </p>
-        <p className={styles.meta}>
-          Готово {readyCount} из {sorted.length}
-        </p>
+        <Link to="/roadmap" className={styles.primary}>Открыть маршрут Junior DevOps <span aria-hidden="true">→</span></Link>
       </section>
 
+      <div className={styles.catalogHeader}>
+        <h2>Проекты для практики</h2>
+        <span>{readyCount} доступно</span>
+      </div>
       <div className={styles.grid}>
         {sorted.map((project) => (
           <ProjectCard key={project.id} project={project} />

@@ -10,7 +10,7 @@
 }
 
 .header h1 {
-  margin: 6px 0 14px;
+  margin: 12px 0 20px;
 }
 
 .meta {
@@ -32,10 +32,11 @@
 }
 
 .toc button {
-  padding: 4px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: 8px;
+  background: var(--surface);
   font: inherit;
   font-size: 0.85rem;
   color: var(--text);
@@ -44,16 +45,18 @@
 
 .toc button:hover {
   border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .section {
   margin-bottom: 40px;
-  scroll-margin-top: 72px;
+  scroll-margin-top: 88px;
 }
 
 .sectionTitle {
   margin: 0 0 14px;
-  font-size: 1.3rem;
+  font-size: 1.55rem;
+  font-weight: 600;
 }
 
 .empty {
@@ -72,4 +75,13 @@
 
 .pager a {
   text-decoration: none;
+}
+.page {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+}
+
+
+@media (max-width: 760px) {
+  .section { scroll-margin-top: 16px; }
 }

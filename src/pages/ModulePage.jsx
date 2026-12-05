@@ -57,7 +57,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
   )
 
   return (
-    <>
+    <article className={styles.page}>
       <Link to={basePath} className={styles.back}>
         ← {course?.title ?? project.title}
       </Link>
@@ -75,7 +75,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
               <button
                 key={s.id}
                 type="button"
-                onClick={() => document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => document.getElementById(s.id)?.scrollIntoView()}
               >
                 {s.title}
               </button>
@@ -103,6 +103,6 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
       )}
 
       <ModuleNav basePath={basePath} prev={course ? course.prev : prev?.ready && prev} next={course ? course.next : next?.ready && next} />
-    </>
+    </article>
   )
 }
