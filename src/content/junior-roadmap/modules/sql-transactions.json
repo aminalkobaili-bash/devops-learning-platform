@@ -1,0 +1,54 @@
+{
+  "id": "sql-transactions",
+  "theoryFile": "sql-transactions.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Почему UPDATE без WHERE опасен?",
+      "answer": "Команда изменит все доступные строки. Сначала проверь фильтр через SELECT."
+    },
+    {
+      "id": "q1",
+      "question": "Что делать с ошибкой transaction is aborted?",
+      "answer": "Выполнить ROLLBACK или откатиться к заранее созданной подходящей точке сохранения."
+    }
+  ],
+  "practice": [
+    {
+      "id": "rollback",
+      "task": "Отметь api v2 как failed, проверь RETURNING и откати. Покажи исходный pending.",
+      "hint": "Открой транзакцию перед UPDATE.",
+      "solution": "BEGIN;\nUPDATE deploy_training SET status = 'failed' WHERE version = 'v2' RETURNING status;\nROLLBACK;\nSELECT status FROM deploy_training WHERE version = 'v2';",
+      "language": "sql",
+      "check": {
+        "prompt": "Впиши команду отмены.",
+        "accepted": [
+          "ROLLBACK",
+          "rollback",
+          "ROLLBACK;",
+          "rollback;"
+        ]
+      }
+    },
+    {
+      "id": "constraint",
+      "task": "Вставь запись со статусом broken. Объясни отказ и проверь, что строки нет. Выполни вне явной транзакции.",
+      "hint": "Сработает CHECK.",
+      "solution": "INSERT INTO deploy_training (service, version, status) VALUES ('api', 'v3', 'broken');\nSELECT COUNT(*) FROM deploy_training WHERE version = 'v3';",
+      "language": "sql"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что возвращает затронутые строки команды UPDATE?",
+      "options": [
+        "RETURNING",
+        "ORDER BY",
+        "ROLLBACK"
+      ],
+      "correctIndex": 0,
+      "explanation": "RETURNING показывает результат для затронутых строк."
+    }
+  ]
+}

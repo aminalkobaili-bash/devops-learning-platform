@@ -1,0 +1,51 @@
+{
+  "id": "sql-reporting",
+  "theoryFile": "sql-reporting.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем оконная функция отличается от GROUP BY?",
+      "answer": "Оконная функция вычисляет значение для каждой строки, а GROUP BY сворачивает строки в группы."
+    },
+    {
+      "id": "q1",
+      "question": "Когда EXISTS лучше отражает задачу?",
+      "answer": "Когда достаточно выяснить, есть ли совпадение, и данные совпавших строк не нужны."
+    }
+  ],
+  "practice": [
+    {
+      "id": "having",
+      "task": "Выведи только сервисы с хотя бы одной ошибкой 5xx и покажи число ошибок.",
+      "hint": "Фильтруй исходные строки, затем отбирай группы через HAVING.",
+      "solution": "SELECT service, COUNT(*) AS errors FROM checks\nWHERE status BETWEEN 500 AND 599\nGROUP BY service HAVING COUNT(*) >= 1 ORDER BY service;",
+      "language": "sql"
+    },
+    {
+      "id": "json",
+      "task": "Извлеки имя сервиса из JSONB в виде текста. Проверь результат api.",
+      "hint": "Используй ->> для текста.",
+      "solution": "SELECT '{\"service\":\"api\"}'::jsonb ->> 'service';",
+      "language": "sql",
+      "check": {
+        "prompt": "Впиши оператор извлечения текста из JSONB.",
+        "accepted": [
+          "->>"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что сохраняет исходные строки при вычислении ранга?",
+      "options": [
+        "Оконная функция",
+        "GROUP BY без окна",
+        "DISTINCT"
+      ],
+      "correctIndex": 0,
+      "explanation": "Окно добавляет значение каждой строке."
+    }
+  ]
+}

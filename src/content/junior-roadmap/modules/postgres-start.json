@@ -1,0 +1,45 @@
+{
+  "id": "postgres-start",
+  "theoryFile": "postgres-start.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем SQL отличается от PostgreSQL?",
+      "answer": "SQL — язык запросов, PostgreSQL — система, которая хранит данные и выполняет запросы."
+    },
+    {
+      "id": "q1",
+      "question": "Зачем перед изменениями проверить current_database() и current_user?",
+      "answer": "Чтобы убедиться, что ты в учебной базе и работаешь от имени нужной роли."
+    }
+  ],
+  "practice": [
+    {
+      "id": "connect",
+      "task": "Подключись к учебной базе. Покажи имя базы, роль, схему и список таблиц.",
+      "hint": "Начни с команды psql для информации о соединении.",
+      "solution": "\\conninfo\nSELECT current_database(), current_user, current_schema();\n\\dt",
+      "language": "psql"
+    },
+    {
+      "id": "ready",
+      "task": "Проверь, отвечает ли сервер, затем выполни SELECT 1. Объясни, почему нужны две проверки.",
+      "hint": "Подставь свой порт, роль и имя базы.",
+      "solution": "pg_isready -h 127.0.0.1 -p 5432\npsql -h 127.0.0.1 -U postgres -d devops_sql_lab -c 'SELECT 1'",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Какая команда psql показывает текущее подключение?",
+      "options": [
+        "\\conninfo",
+        "\\dt",
+        "CREATE DATABASE"
+      ],
+      "correctIndex": 0,
+      "explanation": "Она показывает базу, роль и параметры подключения."
+    }
+  ]
+}

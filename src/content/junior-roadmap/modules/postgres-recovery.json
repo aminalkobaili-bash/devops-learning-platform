@@ -1,0 +1,51 @@
+{
+  "id": "postgres-recovery",
+  "theoryFile": "postgres-recovery.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Почему CONNECT к базе не даёт доступ на чтение всех таблиц?",
+      "answer": "Подключение, доступ к схеме и разрешение SELECT на таблицу проверяются отдельно."
+    },
+    {
+      "id": "q1",
+      "question": "Чем RPO отличается от RTO?",
+      "answer": "RPO про допустимую потерю данных во времени, RTO про время на восстановление сервиса."
+    }
+  ],
+  "practice": [
+    {
+      "id": "privileges",
+      "task": "Проверь, что учебная роль умеет читать таблицу, но не может менять её строки.",
+      "hint": "Используй has_table_privilege с SELECT и UPDATE.",
+      "solution": "SELECT has_table_privilege('devops_lab_reader', 'public.recovery_checks', 'SELECT'),\n       has_table_privilege('devops_lab_reader', 'public.recovery_checks', 'UPDATE');",
+      "language": "sql"
+    },
+    {
+      "id": "restore",
+      "task": "Сделай дамп учебной базы, восстанови в новую базу и сверь строки по id. Зафиксируй время восстановления.",
+      "hint": "Восстанавливай в отдельную базу и используй --exit-on-error.",
+      "solution": "pg_dump -Fc -d devops_sql_lab -f devops_sql_lab.dump\ncreatedb devops_sql_restore\npg_restore --exit-on-error --no-owner --no-acl -d devops_sql_restore devops_sql_lab.dump\npsql -d devops_sql_restore -c 'SELECT id, status FROM public.recovery_checks ORDER BY id'",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши утилиту для восстановления архива.",
+        "accepted": [
+          "pg_restore"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что подтверждает пригодность дампа?",
+      "options": [
+        "Восстановление и сверка данных",
+        "Ненулевой размер файла",
+        "Наличие реплики"
+      ],
+      "correctIndex": 0,
+      "explanation": "Проверяются данные и работоспособность восстановления."
+    }
+  ]
+}

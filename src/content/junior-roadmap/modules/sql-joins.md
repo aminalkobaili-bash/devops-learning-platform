@@ -13,6 +13,14 @@ INSERT INTO services VALUES
 
 INNER JOIN оставит только совпадения. LEFT JOIN сохранит каждый сервис, включая worker без проверок. COUNT(c.service) считает совпавшие записи, а COUNT(*) посчитает и строку worker с пустой правой частью.
 
+~~~history
+Как LEFT JOIN связывает справочник с проверками
+services        checks                    Результат до GROUP BY
+web  ─────────▶ web / 200, web / 503       web  / 200, web / 503
+api  ─────────▶ api / 200, api / 500       api  / 200, api / 500
+worker ───────▶ совпадений нет              worker / NULL
+~~~
+
 ~~~sql
 SELECT s.name, COUNT(c.service) AS total
 FROM services AS s

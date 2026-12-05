@@ -1,0 +1,45 @@
+{
+  "id": "postgres-diagnostics",
+  "theoryFile": "postgres-diagnostics.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Зачем PostgreSQL может выбрать Seq Scan при наличии индекса?",
+      "answer": "Когда подходит много строк, последовательное чтение может быть дешевле обращений через индекс."
+    },
+    {
+      "id": "q1",
+      "question": "Что показывает pg_blocking_pids?",
+      "answer": "PID сессий, которые блокируют указанную сессию. Это отправная точка для проверки транзакций."
+    }
+  ],
+  "practice": [
+    {
+      "id": "plan",
+      "task": "Сравни план поиска одного id и выборки почти всех id после индекса. Запиши, какие узлы выбрал сервер и почему.",
+      "hint": "После создания индекса используй ту же таблицу и тот же сеанс psql.",
+      "solution": "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM response_times WHERE id = 54321;\nEXPLAIN (ANALYZE, BUFFERS) SELECT * FROM response_times WHERE id <= 99000;",
+      "language": "sql"
+    },
+    {
+      "id": "wait",
+      "task": "Посмотри собственные соединения с учебной базой. Объясни различие между состоянием и причиной ожидания.",
+      "hint": "Открой вторую сессию psql, чтобы увидеть её в первой.",
+      "solution": "SELECT pid, state, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = current_database();",
+      "language": "sql"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Какая команда реально выполняет SELECT и показывает его фактическое время?",
+      "options": [
+        "EXPLAIN ANALYZE",
+        "EXPLAIN",
+        "CREATE INDEX"
+      ],
+      "correctIndex": 0,
+      "explanation": "EXPLAIN ANALYZE собирает фактические данные выполнения."
+    }
+  ]
+}
