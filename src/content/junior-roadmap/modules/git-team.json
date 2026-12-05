@@ -11,6 +11,11 @@
       "id": "written-2",
       "question": "Почему origin/main и main могут различаться?",
       "answer": "origin/main — последнее известное состояние удалённой ветки, main — локальная ссылка."
+    },
+    {
+      "id": "pull-vs-merge",
+      "question": "Чем git pull отличается от git merge? Что покажет git pull --ff-only при разошедшихся ветках?",
+      "answer": "Pull сначала выполняет fetch и затем интеграцию. Merge работает с уже доступной историей. При расхождении ff-only не будет интегрировать ветку."
     }
   ],
   "practice": [

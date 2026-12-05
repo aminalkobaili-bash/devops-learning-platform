@@ -29,6 +29,16 @@ function Pre({ node }) {
     )
   }
 
+  if (language === 'history') {
+    const [caption, ...lines] = code.split('\n')
+    return (
+      <figure className={styles.history}>
+        <figcaption>{caption}</figcaption>
+        <pre>{lines.join('\n')}</pre>
+      </figure>
+    )
+  }
+
   return <CodeBlock code={code} language={language} />
 }
 

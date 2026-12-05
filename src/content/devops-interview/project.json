@@ -112,6 +112,17 @@
       "order": 9
     },
     {
+      "id": "git-screen",
+      "title": "Git на собеседовании: pull, merge и откат",
+      "level": "beginner",
+      "topics": [
+        "staging",
+        "fetch",
+        "revert"
+      ],
+      "order": 10
+    },
+    {
       "id": "10-git-ci",
       "title": "Git, CI/CD и жизненный цикл релиза",
       "level": "beginner",
@@ -120,7 +131,7 @@
         "CI/CD",
         "артефакты"
       ],
-      "order": 10
+      "order": 11
     },
     {
       "id": "17-access",
@@ -131,7 +142,7 @@
         "IAM",
         "минимальные права"
       ],
-      "order": 11
+      "order": 12
     },
     {
       "id": "14-python-sre",
@@ -142,7 +153,7 @@
         "JSON",
         "коды выхода"
       ],
-      "order": 12
+      "order": 13
     },
     {
       "id": "11-containers",
@@ -153,7 +164,7 @@
         "контейнеры",
         "тома"
       ],
-      "order": 13
+      "order": 14
     },
     {
       "id": "02-cloud",
@@ -164,7 +175,7 @@
         "Terraform",
         "Ansible"
       ],
-      "order": 14
+      "order": 15
     },
     {
       "id": "12-kubernetes",
@@ -175,7 +186,7 @@
         "Deployment",
         "Service"
       ],
-      "order": 15
+      "order": 16
     },
     {
       "id": "06-databases",
@@ -186,7 +197,7 @@
         "индексы",
         "backup"
       ],
-      "order": 16
+      "order": 17
     },
     {
       "id": "08-cloud-platform",
@@ -197,7 +208,7 @@
         "реплики",
         "control plane"
       ],
-      "order": 17
+      "order": 18
     },
     {
       "id": "13-observability",
@@ -208,7 +219,7 @@
         "SLI",
         "SLO"
       ],
-      "order": 18
+      "order": 19
     },
     {
       "id": "15-incidents",
@@ -219,7 +230,7 @@
         "откат",
         "postmortem"
       ],
-      "order": 19
+      "order": 20
     },
     {
       "id": "16-capstone",
@@ -230,7 +241,7 @@
         "проверки",
         "восстановление"
       ],
-      "order": 20
+      "order": 21
     }
   ],
   "featuredTitle": "Linux и Bash · вопросы и задачи 2025–2026",
