@@ -1,7 +1,53 @@
+import { useEffect, useId, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import CodeBlock from '../CodeBlock.jsx'
 import styles from './TheoryBlock.module.css'
+
+let mermaidLoader
+
+function loadMermaid() {
+  mermaidLoader ??= import('mermaid').then(({ default: mermaid }) => {
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'neutral',
+      flowchart: { htmlLabels: false, useMaxWidth: false },
+    })
+    return mermaid
+  })
+  return mermaidLoader
+}
+
+function MermaidDiagram({ source }) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const caption = source.match(/^\s*accTitle:\s*(.+)$/m)?.[1] ?? 'Диаграмма'
+  const [result, setResult] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    loadMermaid()
+      .then((mermaid) => mermaid.render(`diagram-${id}`, source))
+      .then(({ svg }) => {
+        if (active) setResult(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
+      })
+      .catch(() => {
+        if (active) setResult(false)
+      })
+    return () => { active = false }
+  }, [id, source])
+
+  return (
+    <figure className={styles.diagram}>
+      <figcaption>{caption}</figcaption>
+      {result
+        ? <div className={styles.diagramViewport} tabIndex={0} role="region" aria-label={caption}>
+            <img src={result} alt={caption} />
+          </div>
+        : <p role="status">{result === false ? 'Диаграмму не удалось отобразить.' : 'Загружается диаграмма…'}</p>}
+    </figure>
+  )
+}
 
 // Блок кода в Markdown приходит как <pre><code class="language-sql">…</code></pre>.
 // Перехватываем <pre> и рендерим свой CodeBlock с кнопкой копирования.
@@ -14,30 +60,7 @@ function Pre({ node }) {
     .join('')
     .replace(/\n$/, '')
 
-  if (language === 'flow') {
-    const [caption, ...steps] = code.split('\n').filter((line) => line.trim())
-    return (
-      <figure className={styles.flow}>
-        <figcaption>{caption}</figcaption>
-        <ol>
-          {steps.map((step, index) => {
-            const [label, description] = step.split(' | ')
-            return <li key={index}><strong>{label}</strong>{description && <span>{description}</span>}</li>
-          })}
-        </ol>
-      </figure>
-    )
-  }
-
-  if (language === 'history') {
-    const [caption, ...lines] = code.split('\n')
-    return (
-      <figure className={styles.history}>
-        <figcaption>{caption}</figcaption>
-        <pre>{lines.join('\n')}</pre>
-      </figure>
-    )
-  }
+  if (language === 'mermaid') return <MermaidDiagram key={code} source={code} />
 
   return <CodeBlock code={code} language={language} />
 }
