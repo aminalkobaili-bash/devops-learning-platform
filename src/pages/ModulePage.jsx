@@ -47,7 +47,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
 
   const { project, meta, data, theory, prev, next } = result
   const basePath = sectionPath ?? `/p/${project.id}`
-  const topic = !course && project.topicGroups?.find(({ moduleIds }) => moduleIds.includes(meta.id))
+  const topic = course ? undefined : project.topicGroups?.find(({ moduleIds }) => moduleIds.includes(meta.id))
   const topicIndex = topic?.moduleIds.indexOf(meta.id)
   const topicModules = topic && topic.moduleIds.map((id) => project.modules.find((module) => module.id === id))
   const backPath = topic ? { pathname: basePath, search: `?topic=${topic.id}` } : basePath
