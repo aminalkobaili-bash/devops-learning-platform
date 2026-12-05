@@ -559,6 +559,39 @@
         "инциденты"
       ],
       "order": 48
+    },
+    {
+      "id": "docker-vagrant",
+      "title": "Vagrant: окружение на виртуальных машинах",
+      "topics": [
+        "Vagrantfile",
+        "VirtualBox",
+        "SSH"
+      ],
+      "level": "intermediate",
+      "order": 49
+    },
+    {
+      "id": "docker-swarm",
+      "title": "Docker Swarm: реплики, узлы и stack",
+      "topics": [
+        "Swarm",
+        "реплики",
+        "stack"
+      ],
+      "level": "intermediate",
+      "order": 50
+    },
+    {
+      "id": "python-ops",
+      "title": "Python для эксплуатации: HTTP-проверка и код выхода",
+      "topics": [
+        "CLI",
+        "timeout",
+        "stderr"
+      ],
+      "level": "intermediate",
+      "order": 51
     }
   ]
 }

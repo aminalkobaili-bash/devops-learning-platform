@@ -1,0 +1,45 @@
+{
+  "id": "docker-swarm",
+  "theoryFile": "docker-swarm.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем сервис Swarm отличается от task?",
+      "answer": "Сервис задаёт желаемое состояние. Task — экземпляр работы на узле."
+    },
+    {
+      "id": "q1",
+      "question": "Почему Dockerfile в stack сам не соберётся?",
+      "answer": "Stack разворачивает готовый образ, build выполняется раньше, обычно в CI."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что гарантируют три реплики на одном узле?",
+      "options": [
+        "Защиту от падения всего узла",
+        "Возможность восстановления отдельных задач при живом узле",
+        "Общее постоянное хранилище"
+      ],
+      "correctIndex": 1,
+      "explanation": "Отказ единственного узла остановит все реплики."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Увеличь число реплик и посмотри, где они запущены.",
+      "hint": "Сравни service ls и NODE в service ps.",
+      "solution": "docker service scale junior-web=3\ndocker service ps junior-web",
+      "language": "bash"
+    },
+    {
+      "id": "task-2",
+      "task": "Разбери причину 0/2 реплик у сервиса.",
+      "hint": "Посмотри полную ошибку задачи.",
+      "solution": "docker service ps --no-trunc junior-web",
+      "language": "bash"
+    }
+  ]
+}

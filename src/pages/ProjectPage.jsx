@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { getProject } from '../content/content.js'
 import LevelBadge from '../components/LevelBadge.jsx'
 import NotFound from './NotFound.jsx'
@@ -27,6 +27,57 @@ function ModuleRow({ basePath, module }) {
   )
 }
 
+function InterviewTopics({ project, path }) {
+  const [params] = useSearchParams()
+  const selected = project.topicGroups.find(({ id }) => id === params.get('topic'))
+  const topics = selected ? [selected] : project.topicGroups
+  const modules = new Map(project.modules.map((module) => [module.id, module]))
+
+  return (
+    <>
+      <nav className={styles.topicsNav} aria-label="Темы технического собеседования">
+        <Link to={path} aria-current={!selected ? 'page' : undefined}>Все темы</Link>
+        {project.topicGroups.map(({ id, title }) => (
+          <Link key={id} to={{ pathname: path, search: `?topic=${id}` }}
+            aria-current={selected?.id === id ? 'page' : undefined}>{title}</Link>
+        ))}
+      </nav>
+      {topics.map(({ id, title, moduleIds }) => (
+        <section key={id} aria-labelledby={`topic-${id}`}>
+          <h2 id={`topic-${id}`} className={styles.sectionTitle}>{title}</h2>
+          <div className={styles.list}>
+            {moduleIds.map((moduleId) => (
+              <ModuleRow key={moduleId} basePath={path} module={modules.get(moduleId)} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </>
+  )
+}
+
+function ProjectModules({ project, path }) {
+  const featured = project.modules.filter((module) => project.featuredModules?.includes(module.id))
+  const remaining = project.modules.filter((module) => !project.featuredModules?.includes(module.id))
+
+  return (
+    <>
+      {featured.length > 0 && (
+        <>
+          <h2 className={styles.sectionTitle}>{project.featuredTitle}</h2>
+          <div className={styles.list}>
+            {featured.map((module) => <ModuleRow key={module.id} basePath={path} module={module} />)}
+          </div>
+        </>
+      )}
+      <h2 className={styles.sectionTitle}>{featured.length ? 'Остальные темы' : 'Модули'}</h2>
+      <div className={styles.list}>
+        {remaining.map((module) => <ModuleRow key={module.id} basePath={path} module={module} />)}
+      </div>
+    </>
+  )
+}
+
 export default function ProjectPage({ sectionId, basePath }) {
   const { projectId } = useParams()
   const project = getProject(sectionId ?? projectId)
@@ -34,8 +85,6 @@ export default function ProjectPage({ sectionId, basePath }) {
   if (!project) return <NotFound />
 
   const path = basePath ?? `/p/${project.id}`
-  const featured = project.modules.filter((module) => project.featuredModules?.includes(module.id))
-  const remaining = project.modules.filter((module) => !project.featuredModules?.includes(module.id))
 
   return (
     <>
@@ -58,20 +107,9 @@ export default function ProjectPage({ sectionId, basePath }) {
         )}
       </header>
 
-      {featured.length > 0 && (
-        <>
-          <h2 className={styles.sectionTitle}>{project.featuredTitle}</h2>
-          <div className={styles.list}>
-            {featured.map((module) => <ModuleRow key={module.id} basePath={path} module={module} />)}
-          </div>
-        </>
-      )}
-      <h2 className={styles.sectionTitle}>{featured.length ? 'Остальные темы' : 'Модули'}</h2>
-      <div className={styles.list}>
-        {remaining.map((module) => (
-          <ModuleRow key={module.id} basePath={path} module={module} />
-        ))}
-      </div>
+      {project.topicGroups
+        ? <InterviewTopics project={project} path={path} />
+        : <ProjectModules project={project} path={path} />}
     </>
   )
 }

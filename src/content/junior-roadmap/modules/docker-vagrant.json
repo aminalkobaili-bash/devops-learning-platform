@@ -1,0 +1,45 @@
+{
+  "id": "docker-vagrant",
+  "theoryFile": "docker-vagrant.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Где находится ядро, которое используют контейнеры внутри ВМ?",
+      "answer": "В гостевой Linux-системе."
+    },
+    {
+      "id": "q1",
+      "question": "Зачем хранить Vagrantfile в репозитории?",
+      "answer": "Чтобы повторять конфигурацию ВМ и провайдера для всех участников."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Кто непосредственно исполняет виртуальную машину в примере?",
+      "options": [
+        "Vagrantfile",
+        "VirtualBox",
+        "Compose"
+      ],
+      "correctIndex": 1,
+      "explanation": "VirtualBox — провайдер. Vagrant управляет созданием и параметрами машины."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-1",
+      "task": "Создай ВМ, зайди по SSH и запиши имя хоста и интерфейсы.",
+      "hint": "Сначала проверь vagrant status.",
+      "solution": "vagrant up --provider=virtualbox\nvagrant ssh\nhostname\nip -br a",
+      "language": "bash"
+    },
+    {
+      "id": "task-2",
+      "task": "Объясни, почему curl на хосте не видит порт, опубликованный на 127.0.0.1 внутри ВМ.",
+      "hint": "У двух ОС разные loopback.",
+      "solution": "Запроси сервис внутри ВМ или явно настрой проброс между хостом и гостем.",
+      "language": "text"
+    }
+  ]
+}

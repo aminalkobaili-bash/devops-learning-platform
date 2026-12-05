@@ -261,12 +261,163 @@
       "level": "intermediate",
       "topics": ["runner", "rules", "artifacts", "секреты", "релиз"],
       "order": 23
+    },
+    {
+      "id": "linux-service-screen",
+      "title": "Сервис перезапускается после обновления",
+      "level": "intermediate",
+      "topics": [
+        "Linux и Bash",
+        "диагностика"
+      ],
+      "order": 24
+    },
+    {
+      "id": "git-delivery-screen",
+      "title": "Git: изменения, конфликты и восстановление",
+      "level": "intermediate",
+      "topics": [
+        "Git",
+        "диагностика"
+      ],
+      "order": 25
+    },
+    {
+      "id": "sql-screen",
+      "title": "PostgreSQL: запросы и диагностика",
+      "level": "intermediate",
+      "topics": [
+        "SQL и PostgreSQL",
+        "диагностика"
+      ],
+      "order": 26
+    },
+    {
+      "id": "networks-screen",
+      "title": "Сети: DNS, TLS и путь запроса",
+      "level": "intermediate",
+      "topics": [
+        "Сети",
+        "диагностика"
+      ],
+      "order": 27
+    },
+    {
+      "id": "python-ops-screen",
+      "title": "Python: небольшие скрипты эксплуатации",
+      "level": "intermediate",
+      "topics": [
+        "Python и API",
+        "диагностика"
+      ],
+      "order": 28
+    },
+    {
+      "id": "docker-platform-screen",
+      "title": "Docker: сборка, Compose и кластеры",
+      "level": "intermediate",
+      "topics": [
+        "Docker, Compose и Swarm",
+        "диагностика"
+      ],
+      "order": 29
     }
   ],
-  "featuredTitle": "Linux и Bash · вопросы и задачи 2025–2026",
-  "featuredModules": [
-    "linux-screen-files",
-    "linux-screen-process",
-    "linux-screen-bash"
+  "topicGroups": [
+    {
+      "id": "linux",
+      "title": "Linux и Bash",
+      "moduleIds": [
+        "linux-screen-files",
+        "linux-screen-process",
+        "linux-screen-bash",
+        "linux-service-screen",
+        "05-linux-cli",
+        "03-linux-processes",
+        "09-storage-boot"
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "moduleIds": [
+        "git-screen",
+        "git-delivery-screen"
+      ]
+    },
+    {
+      "id": "sql",
+      "title": "SQL и PostgreSQL",
+      "moduleIds": [
+        "sql-screen",
+        "06-databases"
+      ]
+    },
+    {
+      "id": "networks",
+      "title": "Сети",
+      "moduleIds": [
+        "networks-screen",
+        "04-networks",
+        "07-networks"
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python и API",
+      "moduleIds": [
+        "python-api-screen",
+        "python-ops-screen",
+        "14-python-sre"
+      ]
+    },
+    {
+      "id": "docker",
+      "title": "Docker, Compose и Swarm",
+      "moduleIds": [
+        "docker-platform-screen",
+        "11-containers"
+      ]
+    },
+    {
+      "id": "cicd",
+      "title": "GitLab CI/CD",
+      "moduleIds": [
+        "ci-troubleshooting",
+        "10-git-ci"
+      ]
+    },
+    {
+      "id": "operations",
+      "title": "DevOps, доступы и SRE",
+      "moduleIds": [
+        "01-devops-engineer",
+        "17-access",
+        "13-observability",
+        "15-incidents"
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Облако и IaC",
+      "moduleIds": [
+        "02-cloud",
+        "08-cloud-platform"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "moduleIds": [
+        "12-kubernetes"
+      ]
+    },
+    {
+      "id": "mock",
+      "title": "Пробное собеседование",
+      "moduleIds": [
+        "16-capstone"
+      ]
+    }
   ]
 }

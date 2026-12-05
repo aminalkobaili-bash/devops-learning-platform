@@ -47,6 +47,12 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
 
   const { project, meta, data, theory, prev, next } = result
   const basePath = sectionPath ?? `/p/${project.id}`
+  const topic = !course && project.topicGroups?.find(({ moduleIds }) => moduleIds.includes(meta.id))
+  const topicIndex = topic?.moduleIds.indexOf(meta.id)
+  const topicModules = topic && topic.moduleIds.map((id) => project.modules.find((module) => module.id === id))
+  const backPath = topic ? { pathname: basePath, search: `?topic=${topic.id}` } : basePath
+  const previousModule = course ? course.prev : topicModules ? topicModules[topicIndex - 1] : prev
+  const nextModule = course ? course.next : topicModules ? topicModules[topicIndex + 1] : next
   const quizTitle = sectionId ? 'Вопросы для самопроверки' : 'Квиз'
   const sections = sectionId
     ? [SECTIONS[0], { id: 'quiz', title: quizTitle }, SECTIONS[1]]
@@ -60,8 +66,8 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
 
   return (
     <article className={styles.page}>
-      <Link to={basePath} className={styles.back}>
-        ← {course?.title ?? project.title}
+      <Link to={backPath} className={styles.back}>
+        ← {course?.title ?? topic?.title ?? project.title}
       </Link>
 
       <header className={styles.header}>
@@ -109,7 +115,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
         <p className={styles.empty}>Модуль ещё не заполнен.</p>
       )}
 
-      <ModuleNav basePath={basePath} prev={course ? course.prev : prev?.ready && prev} next={course ? course.next : next?.ready && next} />
+      <ModuleNav basePath={basePath} prev={course || previousModule?.ready ? previousModule : null} next={course || nextModule?.ready ? nextModule : null} />
     </article>
   )
 }

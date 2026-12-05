@@ -43,6 +43,17 @@ EXPLAIN строит план и показывает оценки. ANALYZE в �
 
 ## 3. Проверь ожидание
 
+Если CPU свободен, а запрос стоит, выведи активные сессии и их блокирующие PID. Пустой список блокировщиков означает, что нужно проверить другие ожидания и план запроса.
+
+~~~sql
+SELECT pid, state, wait_event_type, wait_event,
+       pg_blocking_pids(pid) AS blockers
+FROM pg_stat_activity
+WHERE datname = current_database() AND pid <> pg_backend_pid();
+~~~
+
+Повтори в двух учебных сессиях: в первой обнови строку внутри открытой транзакции, во второй попробуй обновить ту же строку. Проверь ожидание из третьей сессии, затем сделай `ROLLBACK` в первой. Убедись, что вторая продолжила работу.
+
 ~~~sql
 SELECT pid, state, wait_event_type, wait_event,
        pg_blocking_pids(pid) AS blocked_by

@@ -39,6 +39,27 @@
   margin: 32px 0 12px;
 }
 
+.topicsNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topicsNav a {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.topicsNav a:hover,
+.topicsNav a[aria-current='page'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
 .list {
   display: flex;
   flex-direction: column;
