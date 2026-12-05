@@ -297,6 +297,61 @@
       "order": 25
     },
     {
+      "id": "python-oop",
+      "title": "ООП в Python: классы, объекты и состояние",
+      "level": "intermediate",
+      "topics": [
+        "self",
+        "инкапсуляция",
+        "dataclass"
+      ],
+      "order": 26
+    },
+    {
+      "id": "python-design",
+      "title": "ООП: композиция, наследование и полиморфизм",
+      "level": "intermediate",
+      "topics": [
+        "Protocol",
+        "super",
+        "тестируемость"
+      ],
+      "order": 27
+    },
+    {
+      "id": "python-auth",
+      "title": "Аутентификация и авторизация в API",
+      "level": "intermediate",
+      "topics": [
+        "401 и 403",
+        "сессии",
+        "OAuth и OIDC"
+      ],
+      "order": 28
+    },
+    {
+      "id": "python-rest-api",
+      "title": "REST API: запросы, ошибки и клиент на Python",
+      "level": "intermediate",
+      "topics": [
+        "HTTP",
+        "JSON",
+        "идемпотентность"
+      ],
+      "order": 29
+    },
+    {
+      "id": "python-abi",
+      "title": "API и ABI: почему библиотека запускается не на каждой машине",
+      "level": "intermediate",
+      "topics": [
+        "wheel",
+        "ABI",
+        "архитектура"
+      ],
+      "order": 30
+    },
+    {
       "id": "docker",
       "title": "Docker: сборка и запуск приложения",
       "level": "beginner",
@@ -306,7 +361,7 @@
         "тома",
         "Compose"
       ],
-      "order": 26
+      "order": 31
     },
     {
       "id": "delivery",
@@ -317,7 +372,7 @@
         "registry",
         "smoke test"
       ],
-      "order": 27
+      "order": 32
     },
     {
       "id": "gitlab-pipeline",
@@ -329,7 +384,7 @@
         "artifacts",
         "variables"
       ],
-      "order": 28
+      "order": 33
     },
     {
       "id": "operations",
@@ -341,7 +396,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 29
+      "order": 34
     }
   ]
 }

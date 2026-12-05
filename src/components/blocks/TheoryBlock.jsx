@@ -11,9 +11,20 @@ function loadMermaid() {
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: 'strict',
-      theme: 'neutral',
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '15px',
+        primaryColor: '#e4f7f3',
+        primaryTextColor: '#172b29',
+        primaryBorderColor: '#36847a',
+        secondaryColor: '#e9effa',
+        tertiaryColor: '#f7f9fc',
+        lineColor: '#3d5d67',
+        edgeLabelBackground: '#f7f9fc',
+      },
       htmlLabels: false,
-      flowchart: { useMaxWidth: false },
+      flowchart: { useMaxWidth: false, curve: 'monotoneX', padding: 14, nodeSpacing: 28, rankSpacing: 42 },
     })
     return mermaid
   })

@@ -1,0 +1,45 @@
+{
+  "id": "python-abi",
+  "theoryFile": "python-abi.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Может ли API остаться прежним при несовместимом ABI?",
+      "answer": "Да. Сигнатура на уровне исходника может быть прежней, а собранный модуль потребует другую двоичную среду."
+    },
+    {
+      "id": "q1",
+      "question": "Почему abi3 не делает wheel универсальным?",
+      "answer": "Он описывает совместимость с ABI нескольких версий CPython, а требования к ОС, CPU и системным библиотекам остаются."
+    }
+  ],
+  "practice": [
+    {
+      "id": "wheel",
+      "task": "Сравни py3-none-any и cp312-cp312-manylinux_2_28_x86_64. Какой wheel потребует проверки платформы и ABI?",
+      "hint": "Раздели имя на теги Python, ABI и платформы.",
+      "solution": "Второй: CPython 3.12, ABI CPython 3.12, подходящий Linux x86_64. Первый не объявляет платформенный ABI.",
+      "language": "разбор"
+    },
+    {
+      "id": "env",
+      "task": "Выведи версию Python, тип ОС и архитектуру. Сравни их с тегами, поддерживаемыми pip.",
+      "hint": "Запускай pip как модуль того же Python.",
+      "solution": "python -c \"import platform, sys; print(sys.version, platform.system(), platform.machine())\"\npython -m pip debug --verbose",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что проверять при импорте нативного расширения, собранного для другой машины?",
+      "options": [
+        "ABI и платформу",
+        "Только имя Python-функции",
+        "Только URL API"
+      ],
+      "correctIndex": 0,
+      "explanation": "Расширение уже собрано и должно быть совместимо со средой запуска."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "python-oop",
+  "theoryFile": "python-oop.md",
+  "writtenQuestions": [
+    {
+      "id": "q0",
+      "question": "Чем экземпляр отличается от класса?",
+      "answer": "Класс задаёт поведение, а экземпляр хранит конкретное состояние. Метод экземпляра получает это состояние через self."
+    },
+    {
+      "id": "q1",
+      "question": "Зачем здесь default_factory=list?",
+      "answer": "Каждому отчёту нужно создать собственный список. Один общий изменяемый список смешал бы результаты."
+    }
+  ],
+  "practice": [
+    {
+      "id": "independent",
+      "task": "Создай два Report, добавь результат только в первый и проверь, что второй пуст.",
+      "hint": "Сравни длины обоих списков.",
+      "solution": "first = Report()\nsecond = Report()\nfirst.add(CheckResult('api', 200))\nassert len(first.results) == 1\nassert second.results == []",
+      "language": "python"
+    },
+    {
+      "id": "validate",
+      "task": "Проверь статусы 200, 503 и 700. Объясни, где определяется корректность статуса и где определяется здоровье сервиса.",
+      "hint": "Создание 700 должно завершиться ValueError.",
+      "solution": "assert CheckResult('api', 200).healthy\nassert not CheckResult('api', 503).healthy\ntry:\n    CheckResult('api', 700)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('expected ValueError')",
+      "language": "python"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz",
+      "question": "Что Python передаёт обычному методу экземпляра первым аргументом?",
+      "options": [
+        "Сам экземпляр",
+        "Класс всегда",
+        "Только имя метода"
+      ],
+      "correctIndex": 0,
+      "explanation": "При обычном вызове obj.method Python привязывает экземпляр."
+    }
+  ]
+}

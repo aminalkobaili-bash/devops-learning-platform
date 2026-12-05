@@ -156,6 +156,18 @@
       "order": 13
     },
     {
+      "id": "python-api-screen",
+      "title": "Python и API: пять вопросов на собеседовании",
+      "level": "intermediate",
+      "topics": [
+        "ООП",
+        "401 и 403",
+        "REST",
+        "ABI"
+      ],
+      "order": 14
+    },
+    {
       "id": "11-containers",
       "title": "Docker и Compose для одного сервиса",
       "level": "intermediate",
@@ -164,7 +176,7 @@
         "контейнеры",
         "тома"
       ],
-      "order": 14
+      "order": 15
     },
     {
       "id": "02-cloud",
@@ -175,7 +187,7 @@
         "Terraform",
         "Ansible"
       ],
-      "order": 15
+      "order": 16
     },
     {
       "id": "12-kubernetes",
@@ -186,7 +198,7 @@
         "Deployment",
         "Service"
       ],
-      "order": 16
+      "order": 17
     },
     {
       "id": "06-databases",
@@ -197,7 +209,7 @@
         "индексы",
         "backup"
       ],
-      "order": 17
+      "order": 18
     },
     {
       "id": "08-cloud-platform",
@@ -208,7 +220,7 @@
         "реплики",
         "control plane"
       ],
-      "order": 18
+      "order": 19
     },
     {
       "id": "13-observability",
@@ -219,7 +231,7 @@
         "SLI",
         "SLO"
       ],
-      "order": 19
+      "order": 20
     },
     {
       "id": "15-incidents",
@@ -230,7 +242,7 @@
         "откат",
         "postmortem"
       ],
-      "order": 20
+      "order": 21
     },
     {
       "id": "16-capstone",
@@ -241,7 +253,7 @@
         "проверки",
         "восстановление"
       ],
-      "order": 21
+      "order": 22
     }
   ],
   "featuredTitle": "Linux и Bash · вопросы и задачи 2025–2026",
