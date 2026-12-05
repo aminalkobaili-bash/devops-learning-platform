@@ -12,7 +12,8 @@ function loadMermaid() {
       startOnLoad: false,
       securityLevel: 'strict',
       theme: 'neutral',
-      flowchart: { htmlLabels: false, useMaxWidth: false },
+      htmlLabels: false,
+      flowchart: { useMaxWidth: false },
     })
     return mermaid
   })
@@ -29,7 +30,11 @@ function MermaidDiagram({ source }) {
     loadMermaid()
       .then((mermaid) => mermaid.render(`diagram-${id}`, source))
       .then(({ svg }) => {
-        if (active) setResult(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
+        if (!active) return
+        const element = new DOMParser().parseFromString(svg, 'text/html').querySelector('svg')
+        if (!element) throw new Error('Mermaid did not return an SVG')
+        const image = new XMLSerializer().serializeToString(element)
+        setResult(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(image)}`)
       })
       .catch(() => {
         if (active) setResult(false)
