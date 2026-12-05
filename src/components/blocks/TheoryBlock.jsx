@@ -14,6 +14,21 @@ function Pre({ node }) {
     .join('')
     .replace(/\n$/, '')
 
+  if (language === 'flow') {
+    const [caption, ...steps] = code.split('\n').filter((line) => line.trim())
+    return (
+      <figure className={styles.flow}>
+        <figcaption>{caption}</figcaption>
+        <ol>
+          {steps.map((step, index) => {
+            const [label, description] = step.split(' | ')
+            return <li key={index}><strong>{label}</strong>{description && <span>{description}</span>}</li>
+          })}
+        </ol>
+      </figure>
+    )
+  }
+
   return <CodeBlock code={code} language={language} />
 }
 

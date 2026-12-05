@@ -69,6 +69,17 @@
       "order": 5
     },
     {
+      "id": "linux-scripting",
+      "title": "Bash: напиши и проверь свой первый скрипт",
+      "level": "beginner",
+      "topics": [
+        "аргументы",
+        "if",
+        "коды выхода"
+      ],
+      "order": 6
+    },
+    {
       "id": "linux-processes",
       "title": "Linux: процессы, сигналы, CPU и память",
       "level": "beginner",
@@ -78,7 +89,7 @@
         "free",
         "OOM"
       ],
-      "order": 6
+      "order": 7
     },
     {
       "id": "linux-disks",
@@ -90,7 +101,7 @@
         "du",
         "inode"
       ],
-      "order": 7
+      "order": 8
     },
     {
       "id": "linux-services",
@@ -102,7 +113,7 @@
         "journalctl",
         "cron"
       ],
-      "order": 8
+      "order": 9
     },
     {
       "id": "linux-network",
@@ -114,7 +125,7 @@
         "curl",
         "SSH"
       ],
-      "order": 9
+      "order": 10
     },
     {
       "id": "linux-ssh",
@@ -125,7 +136,7 @@
         "ключи",
         "VirtualBox"
       ],
-      "order": 10
+      "order": 11
     },
     {
       "id": "linux-lab",
@@ -136,7 +147,7 @@
         "гипотеза",
         "проверка"
       ],
-      "order": 11
+      "order": 12
     },
     {
       "id": "git-basics",
@@ -147,7 +158,7 @@
         "index",
         "commit"
       ],
-      "order": 12
+      "order": 13
     },
     {
       "id": "git-team",
@@ -159,7 +170,7 @@
         "remote",
         "revert"
       ],
-      "order": 13
+      "order": 14
     },
     {
       "id": "sql-start",
@@ -170,7 +181,7 @@
         "SELECT",
         "WHERE"
       ],
-      "order": 14
+      "order": 15
     },
     {
       "id": "sql-joins",
@@ -181,7 +192,7 @@
         "ключи",
         "ROLLBACK"
       ],
-      "order": 15
+      "order": 16
     },
     {
       "id": "networking",
@@ -193,7 +204,7 @@
         "TCP",
         "HTTP"
       ],
-      "order": 16
+      "order": 17
     },
     {
       "id": "python-start",
@@ -204,7 +215,7 @@
         "функции",
         "коды выхода"
       ],
-      "order": 17
+      "order": 18
     },
     {
       "id": "docker",
@@ -216,7 +227,7 @@
         "тома",
         "Compose"
       ],
-      "order": 18
+      "order": 19
     },
     {
       "id": "delivery",
@@ -227,7 +238,7 @@
         "registry",
         "smoke test"
       ],
-      "order": 19
+      "order": 20
     },
     {
       "id": "gitlab-pipeline",
@@ -239,7 +250,7 @@
         "artifacts",
         "variables"
       ],
-      "order": 20
+      "order": 21
     },
     {
       "id": "operations",
@@ -251,7 +262,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 21
+      "order": 22
     }
   ]
 }
