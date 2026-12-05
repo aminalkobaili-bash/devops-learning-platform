@@ -1,0 +1,51 @@
+{
+  "id": "linux-terminal",
+  "theoryFile": "linux-terminal.md",
+  "writtenQuestions": [
+    {
+      "id": "answer-1",
+      "question": "Чем cd - отличается от cd ..?",
+      "answer": "Первое возвращает в предыдущий рабочий каталог, второе переходит в родительский."
+    },
+    {
+      "id": "answer-2",
+      "question": "Что делает Ctrl+Z и как вернуть задачу?",
+      "answer": "Приостанавливает активное задание. Посмотреть его можно через jobs, вернуть через fg."
+    }
+  ],
+  "practice": [
+    {
+      "id": "navigate",
+      "task": "Перейди в /var/log, поднимись в /var и вернись в /var/log без полного пути. После каждого перехода запиши pwd.",
+      "hint": "Используй .. и -.",
+      "solution": "cd /var/log\npwd\ncd ..\npwd\ncd -\npwd",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши команду возврата в предыдущий каталог.",
+        "accepted": [
+          "cd -"
+        ]
+      }
+    },
+    {
+      "id": "shell-jobs",
+      "task": "Запусти sleep 90. Приостанови через Ctrl+Z, посмотри jobs, верни через fg и останови через Ctrl+C.",
+      "hint": "Каждое действие делай в одной оболочке.",
+      "solution": "sleep 90\n# Нажми Ctrl+Z\njobs\nfg\n# Нажми Ctrl+C",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Как открыть справку по cd внутри Bash?",
+      "options": [
+        "help cd",
+        "history cd",
+        "ls cd"
+      ],
+      "correctIndex": 0,
+      "explanation": "cd — встроенная команда Bash."
+    }
+  ]
+}

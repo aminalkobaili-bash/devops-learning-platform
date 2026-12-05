@@ -18,7 +18,9 @@ export default function Layout() {
         </Link>
         <nav className={styles.nav} aria-label="Разделы сайта">
           <NavLink to="/" end>База проектов</NavLink>
-          <NavLink to="/roadmap">Маршрут Junior DevOps</NavLink>
+          {pathname.startsWith('/learn/')
+            ? <Link to="/roadmap" aria-current="location">Маршрут Junior DevOps</Link>
+            : <NavLink to="/roadmap">Маршрут Junior DevOps</NavLink>}
           <NavLink to="/general-interview">Общее собеседование</NavLink>
           <NavLink to="/interview">Техническое собеседование</NavLink>
         </nav>

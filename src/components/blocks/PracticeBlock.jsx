@@ -29,14 +29,14 @@ function PracticeCheck({ check, markSolved }) {
   )
 }
 
-function TaskCard({ task, index, solved, onToggleSolved }) {
+function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft }) {
   const [showHint, setShowHint] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
 
   return (
     <article className={`${styles.card} ${solved ? styles.solved : ''}`}>
       <header className={styles.head}>
-        <span className={styles.num}>{task.id ?? `#${index + 1}`}</span>
+        <span className={styles.num}>Задание {index + 1}</span>
         <label className={styles.check}>
           <input type="checkbox" checked={solved} onChange={onToggleSolved} />
           решено
@@ -44,6 +44,13 @@ function TaskCard({ task, index, solved, onToggleSolved }) {
       </header>
 
       <p className={styles.task}>{task.task}</p>
+      {onDraft && (
+        <label className={styles.draft}>
+          Твой ход решения
+          <textarea rows={3} value={draft} onChange={(event) => onDraft(event.target.value)}
+            placeholder="Запиши команды, наблюдение или объяснение" />
+        </label>
+      )}
       {task.check && <PracticeCheck check={task.check} markSolved={() => {
         if (!solved) onToggleSolved()
       }} />}
@@ -76,8 +83,9 @@ function TaskCard({ task, index, solved, onToggleSolved }) {
   )
 }
 
-export default function PracticeBlock({ tasks, storageKey }) {
+export default function PracticeBlock({ tasks, storageKey, writeAnswers = false }) {
   const [solvedIds, setSolvedIds] = useLocalStorage(storageKey, [])
+  const [drafts, setDrafts] = useLocalStorage(`${storageKey}:drafts`, {})
 
   if (tasks.length === 0) {
     return <p className={styles.empty}>Задач пока нет.</p>
@@ -102,6 +110,8 @@ export default function PracticeBlock({ tasks, storageKey }) {
             index={i}
             solved={solvedIds.includes(task.id)}
             onToggleSolved={() => toggle(task.id)}
+            draft={drafts[task.id] ?? ''}
+            onDraft={writeAnswers ? (value) => setDrafts((previous) => ({ ...previous, [task.id]: value })) : undefined}
           />
         ))}
       </div>

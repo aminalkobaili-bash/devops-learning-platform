@@ -1,0 +1,54 @@
+{
+  "id": "sql-joins",
+  "theoryFile": "sql-joins.md",
+  "writtenQuestions": [
+    {
+      "id": "answer-1",
+      "question": "Почему worker остаётся при LEFT JOIN?",
+      "answer": "Берутся все строки левой таблицы, а справа у worker будут NULL, если событий нет."
+    },
+    {
+      "id": "answer-2",
+      "question": "Чем COUNT(*) отличается от COUNT(c.service)?",
+      "answer": "Первый считает все строки результата, второй пропускает NULL."
+    }
+  ],
+  "practice": [
+    {
+      "id": "report",
+      "task": "Покажи все сервисы и число ошибок 5xx, включая ноль для worker.",
+      "hint": "Поставь условие 5xx в ON, чтобы сохранить строки без совпадений.",
+      "solution": "SELECT s.name, COUNT(c.service) AS errors\nFROM services s LEFT JOIN checks c\n  ON c.service = s.name AND c.status BETWEEN 500 AND 599\nGROUP BY s.name ORDER BY s.name;",
+      "language": "sql"
+    },
+    {
+      "id": "undo",
+      "task": "Временно измени владельца web и убедись, что после отмены вернулось значение frontend.",
+      "hint": "Начни с BEGIN и проверь итог отдельным SELECT.",
+      "solution": "BEGIN;\nUPDATE services SET owner_name = 'training' WHERE name = 'web';\nROLLBACK;\nSELECT owner_name FROM services WHERE name = 'web';",
+      "language": "sql",
+      "check": {
+        "prompt": "Впиши команду отмены транзакции.",
+        "accepted": [
+          "ROLLBACK",
+          "ROLLBACK;",
+          "rollback",
+          "rollback;"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Какая команда сохраняет транзакцию?",
+      "options": [
+        "COMMIT",
+        "SELECT",
+        "ROLLBACK"
+      ],
+      "correctIndex": 0,
+      "explanation": "COMMIT фиксирует изменения."
+    }
+  ]
+}

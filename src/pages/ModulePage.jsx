@@ -32,12 +32,12 @@ function ModuleNav({ basePath, prev, next }) {
       ) : (
         <span />
       )}
-      {next && <Link to={`${basePath}/${next.id}`}>{next.title} →</Link>}
+      {next && <Link to={next.to ?? `${basePath}/${next.id}`}>{next.title} →</Link>}
     </nav>
   )
 }
 
-export default function ModulePage({ sectionId, basePath: sectionPath }) {
+export default function ModulePage({ sectionId, basePath: sectionPath, course }) {
   const { projectId, moduleId } = useParams()
   const result = getModule(sectionId ?? projectId, moduleId)
 
@@ -52,19 +52,19 @@ export default function ModulePage({ sectionId, basePath: sectionPath }) {
   const practice = data && (
     <Section id="practice" title="Практика">
       {data.practiceIntro && <p>{data.practiceIntro}</p>}
-      <PracticeBlock tasks={data.practice} storageKey={`practice:${project.id}/${meta.id}`} />
+      <PracticeBlock tasks={data.practice} storageKey={`practice:${project.id}/${meta.id}`} writeAnswers={Boolean(sectionId)} />
     </Section>
   )
 
   return (
     <>
       <Link to={basePath} className={styles.back}>
-        ← {project.title}
+        ← {course?.title ?? project.title}
       </Link>
 
       <header className={styles.header}>
         <div className={styles.meta}>
-          <span className={styles.num}>Модуль {String(meta.order).padStart(2, '0')}</span>
+          <span className={styles.num}>Модуль {String(course?.order ?? meta.order).padStart(2, '0')}</span>
           <LevelBadge level={meta.level} />
         </div>
         <h1>{meta.title}</h1>
@@ -102,7 +102,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath }) {
         <p className={styles.empty}>Модуль ещё не заполнен.</p>
       )}
 
-      <ModuleNav basePath={basePath} prev={prev?.ready ? prev : null} next={next?.ready ? next : null} />
+      <ModuleNav basePath={basePath} prev={course ? course.prev : prev?.ready && prev} next={course ? course.next : next?.ready && next} />
     </>
   )
 }

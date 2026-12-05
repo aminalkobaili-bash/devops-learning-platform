@@ -1,0 +1,68 @@
+.hero {
+  margin: 20px 0 26px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+}
+
+.hero p, .card p, .lessons span {
+  margin: 0;
+  color: var(--muted);
+}
+
+.grid, .lessons {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.grid {
+  counter-reset: course;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+
+.grid li {
+  counter-increment: course;
+}
+
+.card, .lessons a {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card::before {
+  content: counter(course, decimal-leading-zero);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .85rem;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.card span, .lessons span {
+  font-size: .875rem;
+}
+
+.card:hover, .lessons a:hover, .card:focus-visible, .lessons a:focus-visible {
+  border-color: var(--accent);
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 24px;
+}

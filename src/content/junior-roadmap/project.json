@@ -1,7 +1,7 @@
 {
   "id": "junior-roadmap",
   "title": "Маршрут Junior DevOps",
-  "description": "Начни с Linux: пройди девять уроков от терминала до диагностики сервиса. Затем переходи к Git, сетям, Docker, CI/CD и эксплуатации.",
+  "description": "Практические уроки от Linux и Git до эксплуатации сервиса.",
   "stack": [
     "Linux",
     "Git",
@@ -23,6 +23,17 @@
       "order": 1
     },
     {
+      "id": "linux-terminal",
+      "title": "Терминал: навигация, история и справка",
+      "level": "beginner",
+      "topics": [
+        "Bash",
+        "пути",
+        "горячие клавиши"
+      ],
+      "order": 2
+    },
+    {
       "id": "linux-files",
       "title": "Linux: файлы, каталоги и поиск",
       "level": "beginner",
@@ -32,7 +43,7 @@
         "ссылки",
         "tar"
       ],
-      "order": 2
+      "order": 3
     },
     {
       "id": "linux-permissions",
@@ -43,7 +54,7 @@
         "chown",
         "sudo"
       ],
-      "order": 3
+      "order": 4
     },
     {
       "id": "linux-bash",
@@ -55,7 +66,7 @@
         "awk",
         "коды выхода"
       ],
-      "order": 4
+      "order": 5
     },
     {
       "id": "linux-processes",
@@ -67,7 +78,7 @@
         "free",
         "OOM"
       ],
-      "order": 5
+      "order": 6
     },
     {
       "id": "linux-disks",
@@ -79,7 +90,7 @@
         "du",
         "inode"
       ],
-      "order": 6
+      "order": 7
     },
     {
       "id": "linux-services",
@@ -91,7 +102,7 @@
         "journalctl",
         "cron"
       ],
-      "order": 7
+      "order": 8
     },
     {
       "id": "linux-network",
@@ -103,7 +114,18 @@
         "curl",
         "SSH"
       ],
-      "order": 8
+      "order": 9
+    },
+    {
+      "id": "linux-ssh",
+      "title": "SSH: подключение Windows → Linux VM",
+      "level": "beginner",
+      "topics": [
+        "OpenSSH",
+        "ключи",
+        "VirtualBox"
+      ],
+      "order": 10
     },
     {
       "id": "linux-lab",
@@ -114,7 +136,7 @@
         "гипотеза",
         "проверка"
       ],
-      "order": 9
+      "order": 11
     },
     {
       "id": "git-basics",
@@ -125,7 +147,7 @@
         "index",
         "commit"
       ],
-      "order": 10
+      "order": 12
     },
     {
       "id": "git-team",
@@ -137,7 +159,29 @@
         "remote",
         "revert"
       ],
-      "order": 11
+      "order": 13
+    },
+    {
+      "id": "sql-start",
+      "title": "SQL: таблицы, фильтры и сортировка",
+      "level": "beginner",
+      "topics": [
+        "psql",
+        "SELECT",
+        "WHERE"
+      ],
+      "order": 14
+    },
+    {
+      "id": "sql-joins",
+      "title": "SQL: JOIN, ключи и транзакции",
+      "level": "beginner",
+      "topics": [
+        "JOIN",
+        "ключи",
+        "ROLLBACK"
+      ],
+      "order": 15
     },
     {
       "id": "networking",
@@ -149,7 +193,18 @@
         "TCP",
         "HTTP"
       ],
-      "order": 12
+      "order": 16
+    },
+    {
+      "id": "python-start",
+      "title": "Python: первый скрипт для журнала",
+      "level": "beginner",
+      "topics": [
+        "файлы",
+        "функции",
+        "коды выхода"
+      ],
+      "order": 17
     },
     {
       "id": "docker",
@@ -161,7 +216,7 @@
         "тома",
         "Compose"
       ],
-      "order": 13
+      "order": 18
     },
     {
       "id": "delivery",
@@ -172,7 +227,19 @@
         "registry",
         "smoke test"
       ],
-      "order": 14
+      "order": 19
+    },
+    {
+      "id": "gitlab-pipeline",
+      "title": "GitLab: от merge request до артефакта",
+      "level": "beginner",
+      "topics": [
+        "runner",
+        "jobs",
+        "artifacts",
+        "variables"
+      ],
+      "order": 20
     },
     {
       "id": "operations",
@@ -184,7 +251,7 @@
         "backup",
         "инциденты"
       ],
-      "order": 15
+      "order": 21
     }
   ]
 }

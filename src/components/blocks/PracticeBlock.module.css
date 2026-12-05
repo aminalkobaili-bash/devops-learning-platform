@@ -123,3 +123,19 @@
   border: 1px solid var(--border);
   font: inherit;
 }
+.draft {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.draft textarea {
+  width: 100%;
+  padding: 8px;
+  resize: vertical;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}

@@ -1,0 +1,51 @@
+{
+  "id": "python-start",
+  "theoryFile": "python-start.md",
+  "writtenQuestions": [
+    {
+      "id": "answer-1",
+      "question": "Зачем отделять функцию подсчёта от чтения файла?",
+      "answer": "Можно проверить логику на коротком списке строк без файловой системы."
+    },
+    {
+      "id": "answer-2",
+      "question": "Зачем выводить ошибку в stderr?",
+      "answer": "Тогда stdout остаётся пригодным для обработки другими командами."
+    }
+  ],
+  "practice": [
+    {
+      "id": "count",
+      "task": "Сделай access.log с 200, 503 и 500, запусти report.py и проверь вывод и код выхода.",
+      "hint": "Ожидаются две ошибки и код 1.",
+      "solution": "printf '%s\\n' '200 /' '503 /api' '500 /api' > access.log\npython3 report.py\necho \"$?\"",
+      "language": "bash"
+    },
+    {
+      "id": "malformed",
+      "task": "Добавь в учебный журнал строку BROKEN /api и проверь, что скрипт сообщает об ошибке входных данных.",
+      "hint": "Преобразование int должно вызвать ValueError.",
+      "solution": "printf '%s\\n' 'BROKEN /api' >> access.log\npython3 report.py\necho \"$?\"",
+      "language": "bash",
+      "check": {
+        "prompt": "Впиши ожидаемый код выхода.",
+        "accepted": [
+          "2"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Какой блок гарантирует закрытие открытого файла?",
+      "options": [
+        "with",
+        "if",
+        "for"
+      ],
+      "correctIndex": 0,
+      "explanation": "Контекстный менеджер закрывает файл при выходе из блока."
+    }
+  ]
+}

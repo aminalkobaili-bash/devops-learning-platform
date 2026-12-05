@@ -1,0 +1,52 @@
+{
+  "id": "sql-start",
+  "theoryFile": "sql-start.md",
+  "writtenQuestions": [
+    {
+      "id": "answer-1",
+      "question": "Чем WHERE отличается от HAVING?",
+      "answer": "WHERE фильтрует строки до группировки, HAVING — группы после неё."
+    },
+    {
+      "id": "answer-2",
+      "question": "Что нужно перед LIMIT, чтобы стабильно получить самые медленные строки?",
+      "answer": "ORDER BY по длительности в убывающем порядке. При совпадении добавь дополнительное поле сортировки."
+    }
+  ],
+  "practice": [
+    {
+      "id": "slow",
+      "task": "Выведи имя сервиса и длительность проверок от 100 мс, начиная с самых медленных.",
+      "hint": "Фильтруй по duration_ms.",
+      "solution": "SELECT service, duration_ms FROM checks\nWHERE duration_ms >= 100\nORDER BY duration_ms DESC, service;",
+      "language": "sql"
+    },
+    {
+      "id": "group",
+      "task": "Для каждого сервиса посчитай все проверки. Объясни, почему ожидание — по две на сервис.",
+      "hint": "Нужно группировать по service и считать строки.",
+      "solution": "SELECT service, COUNT(*) FROM checks GROUP BY service ORDER BY service;",
+      "language": "sql",
+      "check": {
+        "prompt": "Впиши агрегат для подсчёта всех строк, без пробелов.",
+        "accepted": [
+          "COUNT(*)",
+          "count(*)"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-1",
+      "question": "Как проверить отсутствующее значение?",
+      "options": [
+        "IS NULL",
+        "= NULL",
+        "LIKE NULL"
+      ],
+      "correctIndex": 0,
+      "explanation": "IS NULL явно проверяет NULL."
+    }
+  ]
+}
