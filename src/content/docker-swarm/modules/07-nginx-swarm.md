@@ -1,3 +1,5 @@
+Входящий запрос достигает nginx, но часть backend недоступна. Проверь маршрут из сети самого прокси и состояние задач.
+
 ## Роль nginx в стеке
 
 В Compose наружу открыты сами `session-service:8081` и `gateway-service:8087`. В Swarm порты публикует **только nginx** — единая точка входа:
@@ -96,3 +98,7 @@ docker service logs myapp_nginx
 docker exec -it $(docker ps -q -f name=myapp_nginx) nginx -t
 curl -s http://192.168.56.10:8081/api/v1/auth/authorize …   # через Postman / newman
 ```
+
+## Как объяснить на собеседовании
+
+> «Проверяю прокси снаружи, затем имя и порт upstream из overlay-сети. После правки повторяю запрос через входную точку.»
