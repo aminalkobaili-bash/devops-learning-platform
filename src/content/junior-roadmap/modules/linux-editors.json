@@ -1,0 +1,57 @@
+{
+  "id": "linux-editors",
+  "theoryFile": "linux-editors.md",
+  "writtenQuestions": [
+    {
+      "id": "q1",
+      "question": "Зачем в Vim нужен Normal и как перейти к вводу?",
+      "answer": "В Normal клавиши запускают команды. Нажми i или a, чтобы вводить текст, и Esc, чтобы вернуться."
+    },
+    {
+      "id": "q2",
+      "question": "Как сохранить файл и выйти из Nano и Vim?",
+      "answer": "Nano: Ctrl+O, Enter, Ctrl+X. Vim: Esc, :wq, Enter."
+    },
+    {
+      "id": "q3",
+      "question": "Что делают n и N после поиска через ? в Vim?",
+      "answer": "n повторяет поиск назад, N ищет в противоположном направлении, то есть вперёд."
+    }
+  ],
+  "practice": [
+    {
+      "id": "nano",
+      "task": "Сделай учебный файл, замени debug на info через Nano и проверь резервную копию.",
+      "hint": "nano -B включает копию, Ctrl+W ищет текст, Ctrl+O записывает файл.",
+      "solution": "lab=$(mktemp -d)\nprintf \"level=debug\\n\" > \"$lab/app.conf\"\nnano -B \"$lab/app.conf\"\ndiff -u \"$lab/app.conf~\" \"$lab/app.conf\"",
+      "language": "bash"
+    },
+    {
+      "id": "vim",
+      "task": "Создай учебный файл с одной строкой mode=dev. В Vim найди её, скопируй, вставь, отмени вставку и сохрани.",
+      "hint": "Начни с /mode=, затем yy, p и u.",
+      "solution": "Esc → /mode= → Enter → yy → p → u → :wq → Enter",
+      "language": "text",
+      "check": {
+        "prompt": "Как выйти из Vim без сохранения из Normal?",
+        "accepted": [
+          ":q!",
+          "q!"
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k1",
+      "question": "Что нужно сделать после Ctrl+O в Nano при сохранении под тем же именем?",
+      "options": [
+        "Подтвердить имя через Enter",
+        "Нажать Ctrl+K",
+        "Открыть Visual"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ctrl+O открывает приглашение записи и предлагает имя файла."
+    }
+  ]
+}

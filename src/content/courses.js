@@ -2,7 +2,7 @@ const roadmap = (ids) => ids.map((id) => ['junior-roadmap', id])
 const interview = (ids) => ids.map((id) => ['devops-interview', id])
 
 export const courses = [
-  { id: 'linux', title: 'Linux и Bash', outcome: 'Управляй файлами, службами и доступом к серверу. Найди причину сбоя по журналу и состоянию системы.', lessons: roadmap(['linux', 'linux-terminal', 'linux-files', 'linux-permissions', 'linux-bash', 'linux-scripting', 'linux-processes', 'linux-disks', 'linux-services', 'linux-network', 'linux-ssh', 'linux-lab']) },
+  { id: 'linux', title: 'Linux и Bash', outcome: 'Управляй файлами, службами и доступом к серверу. Найди причину сбоя по журналу и состоянию системы.', lessons: roadmap(['linux', 'linux-terminal', 'linux-files', 'linux-editors', 'linux-permissions', 'linux-bash', 'linux-scripting', 'linux-processes', 'linux-disks', 'linux-services', 'linux-network', 'linux-ssh', 'linux-lab']) },
   { id: 'git', title: 'Git', outcome: 'Пройди путь от первого коммита до командной ветки, конфликта и отката.', lessons: roadmap(['git-basics', 'git-team']) },
   { id: 'sql', title: 'SQL и PostgreSQL', outcome: 'Выбери модель данных, пиши запросы, диагностируй задержки и проверь восстановление базы.', lessons: roadmap(['db-models', 'postgres-start', 'sql-start', 'sql-joins', 'sql-reporting', 'sql-transactions', 'postgres-diagnostics', 'postgres-recovery', 'cv-postgres-evidence']), project: ['sql', 'Проект с задачами по PostgreSQL'] },
   { id: 'networks', title: 'Сети', outcome: 'Проследи запрос от DNS до ответа сайта и разберись, где он ломается.', lessons: [...roadmap(['networking']), ...interview(['04-networks']), ...roadmap(['network-dns-tls']), ...interview(['07-networks']), ...roadmap(['network-proxy-lab', 'cv-routing-lab'])] },

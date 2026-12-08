@@ -11,6 +11,16 @@
       "id": "written-2",
       "question": "Почему символьная ссылка может стать битой?",
       "answer": "Она хранит путь. Если цель переместили и по старому пути ничего нет, ссылка уже не ведёт к файлу."
+    },
+    {
+      "id": "find-glob",
+      "question": "Зачем кавычки вокруг '*.txt' в find и как искать без учёта регистра?",
+      "answer": "Кавычки сохраняют шаблон для find, чтобы оболочка не раскрыла его заранее. Ключ -iname сравнивает имена без учёта регистра."
+    },
+    {
+      "id": "archive-restore",
+      "question": "Что проверишь перед распаковкой и как убедишься, что данные восстановились?",
+      "answer": "Посмотрю имена через tar -tf или unzip -l. Извлеку в отдельный каталог и сравню полученные файлы с ожидаемыми, например через diff -r."
     }
   ],
   "practice": [
@@ -26,6 +36,20 @@
       "task": "В каталоге предыдущего задания сделай символьную ссылку на настройки, упакуй config в архив и проверь его содержимое.",
       "hint": "ln -s создаёт ссылку, tar -tzf показывает список.",
       "solution": "ln -s 'config/app settings.conf' app.conf\nreadlink app.conf\ntar -czf config.tar.gz config\ntar -tzf config.tar.gz",
+      "language": "bash"
+    },
+    {
+      "id": "find-size",
+      "task": "Создай Report1.TXT на 1024 байта и report2.txt на 1025 байт во временной папке. Найди файлы вида report?.txt размером строго больше 1024 байт, без учёта регистра и не глубже двух уровней.",
+      "hint": "Сравни -name и -iname. Размер в байтах задаёт суффикс c.",
+      "solution": "lab=$(mktemp -d)\ntruncate -s 1024 \"$lab/Report1.TXT\"\ntruncate -s 1025 \"$lab/report2.txt\"\nfind \"$lab\" -maxdepth 2 -type f -iname 'report?.txt' -size +1024c",
+      "language": "bash"
+    },
+    {
+      "id": "restore",
+      "task": "В каталоге первого задания упакуй config в ZIP, проверь список и восстанови копию в новый каталог. Сравни исходные и восстановленные файлы.",
+      "hint": "Используй zip -r, unzip -l, unzip -d и diff -r.",
+      "solution": "zip -r config.zip config\nunzip -l config.zip\nunzip config.zip -d restored\ndiff -r config restored/config",
       "language": "bash"
     }
   ],

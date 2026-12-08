@@ -662,6 +662,13 @@
         "теория"
       ],
       "order": 58
+    },
+    {
+      "id": "linux-editors",
+      "title": "Текстовые редакторы Linux: Nano и Vim",
+      "level": "beginner",
+      "topics": ["Nano", "Vim", "vimtutor"],
+      "order": 59
     }
   ]
 }
