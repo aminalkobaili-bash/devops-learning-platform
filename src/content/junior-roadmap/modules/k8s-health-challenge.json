@@ -1,0 +1,57 @@
+{
+  "id": "k8s-health-challenge",
+  "theoryFile": "k8s-health-challenge.md",
+  "practiceIntro": "Выполни семь проверок на стенде LabEx и отметь каждую после сверки с ожидаемым выводом.",
+  "practice": [
+    {
+      "id": "step-1",
+      "task": "Определить текущий контекст. Запиши команду и наблюдение на учебном стенде.",
+      "solution": "kubectl config current-context",
+      "language": "bash"
+    },
+    {
+      "id": "step-2",
+      "task": "Посмотреть список доступных контекстов. Запиши команду и наблюдение на учебном стенде.",
+      "solution": "kubectl config get-contexts",
+      "language": "bash"
+    },
+    {
+      "id": "step-3",
+      "task": "Переключиться на правильный контекст. Запиши команду и наблюдение на учебном стенде.",
+      "solution": "kubectl config use-context labex-v135",
+      "language": "bash"
+    },
+    {
+      "id": "step-4",
+      "task": "Подтвердить переключение. Запиши команду и наблюдение на учебном стенде.",
+      "solution": "kubectl config current-context",
+      "language": "bash"
+    },
+    {
+      "id": "step-5",
+      "task": "Проверить подключение к API-серверу. Запиши команду и наблюдение на учебном стенде.",
+      "solution": "kubectl cluster-info\nkubectl version",
+      "language": "bash"
+    },
+    {
+      "id": "step-6",
+      "task": "Проверить готовность узлов. Запиши команду и наблюдение на учебном стенде.",
+      "solution": "kubectl get nodes\nkubectl get nodes -o wide",
+      "language": "bash"
+    },
+    {
+      "id": "step-7",
+      "task": "Подробная диагностика узла. Запиши команду и наблюдение на учебном стенде.",
+      "solution": "kubectl describe node labex-v135",
+      "language": "bash"
+    }
+  ],
+  "writtenQuestions": [
+    {
+      "id": "scope",
+      "question": "Какой вывод можно сделать после успешного cluster-info и Ready=True?",
+      "answer": "API ответил, а узел сообщает о готовности. Для проверки приложения нужен запрос к нему, для проверки DNS — разрешение имени Service из Pod."
+    }
+  ],
+  "quiz": []
+}

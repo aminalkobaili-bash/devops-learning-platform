@@ -714,6 +714,7 @@
       "level": "intermediate",
       "order": 63
     },
-    {"id": "k8s-inspection", "title": "Обзор кластера через kubectl", "topics": ["cluster-info", "Conditions", "get all"], "level": "beginner", "order": 64}
+    {"id": "k8s-inspection", "title": "Обзор кластера через kubectl", "topics": ["cluster-info", "Conditions", "get all"], "level": "beginner", "order": 64},
+    {"id": "k8s-health-challenge", "title": "Практикум · Проверка состояния Kubernetes", "topics": ["LabEx", "kubeconfig", "Ready", "Conditions"], "level": "beginner", "order": 65}
   ]
 }
