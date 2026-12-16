@@ -3,13 +3,16 @@ import CodeBlock from '../CodeBlock.jsx'
 import useLocalStorage from '../../hooks/useLocalStorage.js'
 import styles from './PracticeBlock.module.css'
 
-function PracticeCheck({ check, markSolved }) {
+import { record } from '../../content/training.js'
+
+function PracticeCheck({ check, markSolved, uid }) {
   const [answer, setAnswer] = useState('')
   const [feedback, setFeedback] = useState('')
 
   function verify(event) {
     event.preventDefault()
     const matches = check.accepted.includes(answer.trim())
+    record(uid, matches)
     setFeedback(matches ? 'Верно.' : 'Этот вариант не совпал с образцом. Сверься с решением или проверь в терминале.')
     if (matches) markSolved()
   }
@@ -29,7 +32,7 @@ function PracticeCheck({ check, markSolved }) {
   )
 }
 
-function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft }) {
+function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft, uid }) {
   const [showHint, setShowHint] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
 
@@ -51,7 +54,7 @@ function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft }) {
             placeholder="Запиши команды, наблюдение или объяснение" />
         </label>
       )}
-      {task.check && <PracticeCheck check={task.check} markSolved={() => {
+      {task.check && <PracticeCheck uid={uid} check={task.check} markSolved={() => {
         if (!solved) onToggleSolved()
       }} />}
 
@@ -106,6 +109,7 @@ export default function PracticeBlock({ tasks, storageKey, writeAnswers = false 
         {tasks.map((task, i) => (
           <TaskCard
             key={task.id}
+            uid={storageKey + '/' + task.id}
             task={task}
             index={i}
             solved={solvedIds.includes(task.id)}

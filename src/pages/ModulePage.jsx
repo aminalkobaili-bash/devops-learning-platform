@@ -8,6 +8,7 @@ import QuizBlock from '../components/blocks/QuizBlock.jsx'
 import WrittenQuestions from '../components/blocks/WrittenQuestions.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './ModulePage.module.css'
+import { lessons } from '../content/training.js'
 
 const DockerTopology = lazy(() => import('../components/DockerTopology.jsx'))
 
@@ -47,6 +48,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
 
   const { project, meta, data, theory, prev, next } = result
   const basePath = sectionPath ?? `/p/${project.id}`
+  const lesson = lessons.find(l => l.key === project.id + '/' + meta.id)
   const topic = course ? undefined : project.topicGroups?.find(({ moduleIds }) => moduleIds.includes(meta.id))
   const topicIndex = topic?.moduleIds.indexOf(meta.id)
   const topicModules = topic && topic.moduleIds.map((id) => project.modules.find((module) => module.id === id))
@@ -92,6 +94,11 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
             ))}
           </nav>
         )}
+        {lesson && <nav className={styles.actions} aria-label="Тренировка по уроку">
+          <Link to={'/training/session?lesson=' + lesson.key}>Собеседование по уроку</Link>
+          <Link to={'/training/review?lesson=' + lesson.key}>Мои ошибки</Link>
+          <Link to={'/training/cases?topic=' + lesson.topic}>Инцидент по теме</Link>
+        </nav>}
       </header>
 
       {data ? (

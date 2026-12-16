@@ -9,7 +9,8 @@
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: #fffffffa;
+  box-shadow: 0 4px 24px #174b3606;
 }
 
 .headerInner {
@@ -80,7 +81,7 @@
   padding: clamp(24px, 5vw, 52px) var(--gutter) 64px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1060px) {
   .header {
     position: static;
   }

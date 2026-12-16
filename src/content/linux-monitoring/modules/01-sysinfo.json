@@ -1,4 +1,16 @@
 {
+  "writtenQuestions": [
+    {
+      "id": "extended-1",
+      "question": "Почему мало free не всегда означает нехватку RAM?",
+      "answer": "Часть памяти занимает освобождаемый кэш. Проверю available, swap и признаки давления на память."
+    },
+    {
+      "id": "extended-2",
+      "question": "Почему load average вырос при низком CPU?",
+      "answer": "Проверю задачи в состоянии D и задержки ввода-вывода. В Linux они тоже влияют на нагрузку."
+    }
+  ],
   "id": "01-sysinfo",
   "theoryFile": "01-sysinfo.md",
   "practice": [

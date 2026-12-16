@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import useLocalStorage from '../../hooks/useLocalStorage.js'
 import styles from './QuizBlock.module.css'
+import { record } from '../../content/training.js'
 
 function Question({ q, index, picked, onPick }) {
   const answered = picked !== undefined
@@ -62,6 +63,7 @@ export default function QuizBlock({ questions, storageKey }) {
   }
 
   function pick(questionId, optionIndex) {
+    record(storageKey + '/' + questionId, questions.find(q => q.id === questionId).correctIndex === optionIndex)
     // функциональное обновление: каждый клик видит актуальный state, а не значение из замыкания
     setAnswers((prev) => ({ ...prev, [questionId]: optionIndex }))
   }

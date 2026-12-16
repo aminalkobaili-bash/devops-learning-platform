@@ -1,4 +1,16 @@
 {
+  "writtenQuestions": [
+    {
+      "id": "extended-1",
+      "question": "Что проверить до применения новой конфигурации nginx?",
+      "answer": "Запущу nginx -t в нужной среде и проверю доступность подключённых файлов."
+    },
+    {
+      "id": "extended-2",
+      "question": "Почему nginx показывает стандартную страницу вместо приложения?",
+      "answer": "Проверю Host, server_name, default_server и реально подключённые файлы через nginx -T."
+    }
+  ],
   "id": "02-nginx",
   "theoryFile": "02-nginx.md",
   "practice": [

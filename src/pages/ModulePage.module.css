@@ -1,3 +1,6 @@
+.actions { display:flex; gap:0 18px; flex-wrap:wrap; font-size:.92rem; font-weight:600; margin-top:10px; }
+.actions a { display:inline-flex; align-items:center; min-height:44px; }
+
 .back {
   font-size: 0.9rem;
   text-decoration: none;

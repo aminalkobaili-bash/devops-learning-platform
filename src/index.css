@@ -1,19 +1,19 @@
 :root {
-  --bg: #f7f5ef;
+  --bg: #f3f6f4;
   --surface: #ffffff;
-  --text: #252922;
-  --muted: #535950;
-  --border: #deded3;
-  --accent: #246047;
-  --accent-soft: #e8f1e9;
-  --accent-strong: #174b36;
+  --text: #172e2b;
+  --muted: #50645e;
+  --border: #d6e2dc;
+  --accent: #11664f;
+  --accent-soft: #e2f3ea;
+  --accent-strong: #104d40;
   --success: #21623d;
   --error: #aa3030;
   --code-bg: #f3f4ef;
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
-  --font-display: 'Georgia', 'Cambria', serif;
+  --font-display: var(--font-sans);
   --radius: 12px;
   --gutter: clamp(16px, 4vw, 40px);
   --content-width: 1160px;
@@ -53,7 +53,8 @@ button, textarea, input {
 
 h1 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
+  overflow-wrap: anywhere;
   font-size: clamp(2.1rem, 5vw, 3.4rem);
   letter-spacing: -.045em;
   text-wrap: balance;

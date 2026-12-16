@@ -19,7 +19,8 @@ export default function Layout() {
             DevOps Learning
           </Link>
           <nav className={styles.nav} aria-label="Разделы сайта">
-            <NavLink to="/" end>База проектов</NavLink>
+            <NavLink to="/" end>Главная</NavLink>
+            <NavLink to="/training">Тренировки</NavLink>
             {pathname.startsWith('/learn/') || pathname === '/study-plan'
               ? <Link to="/roadmap" aria-current="location">Маршрут Junior DevOps</Link>
               : <NavLink to="/roadmap">Маршрут Junior DevOps</NavLink>}
