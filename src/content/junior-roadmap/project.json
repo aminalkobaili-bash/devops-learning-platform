@@ -669,6 +669,50 @@
       "level": "beginner",
       "topics": ["Nano", "Vim", "vimtutor"],
       "order": 59
+    },
+    {
+      "id": "k8s-kubectl",
+      "title": "Первое подключение к кластеру",
+      "topics": [
+        "kubectl",
+        "kubeconfig",
+        "узлы"
+      ],
+      "level": "beginner",
+      "order": 60
+    },
+    {
+      "id": "k8s-control",
+      "title": "Как Kubernetes запускает Pod",
+      "topics": [
+        "kube-system",
+        "control plane",
+        "метки"
+      ],
+      "level": "beginner",
+      "order": 61
+    },
+    {
+      "id": "k8s-service",
+      "title": "От localhost до Service",
+      "topics": [
+        "Pod",
+        "ClusterIP",
+        "port и targetPort"
+      ],
+      "level": "intermediate",
+      "order": 62
+    },
+    {
+      "id": "k8s-endpoints",
+      "title": "Pod запущен, но Service не отвечает",
+      "topics": [
+        "EndpointSlice",
+        "selector",
+        "readinessProbe"
+      ],
+      "level": "intermediate",
+      "order": 63
     }
   ]
 }

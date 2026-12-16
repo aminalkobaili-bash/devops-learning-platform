@@ -1,4 +1,5 @@
 .prose {
+  overflow-wrap: anywhere;
   font-size: 1.04rem;
   line-height: 1.72;
 }

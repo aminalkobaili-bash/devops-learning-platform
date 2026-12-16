@@ -1,0 +1,62 @@
+{
+  "id": "k8s-kubectl",
+  "theoryFile": "k8s-kubectl.md",
+  "writtenQuestions": [
+    {
+      "id": "written-0",
+      "question": "Почему current-context работает без сети?",
+      "answer": "Клиент читает сохранённый выбор в kubeconfig."
+    },
+    {
+      "id": "written-1",
+      "question": "Чем отличаются Server Version и VERSION в get nodes?",
+      "answer": "Первая относится к API-серверу, вторая к kubelet конкретного узла."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-0",
+      "task": "Проверь локальную версию без подключения к API.",
+      "hint": "У version есть флаг для клиента.",
+      "solution": "kubectl version --client",
+      "language": "bash",
+      "check": {
+        "prompt": "Какой флаг отключает запрос к серверу?",
+        "accepted": [
+          "--client"
+        ]
+      }
+    },
+    {
+      "id": "task-1",
+      "task": "Посмотри узлы labex-v135, сохранив текущий контекст. Проверь выбор до и после запроса.",
+      "hint": "Передай контекст только одной команде.",
+      "solution": "kubectl config current-context\nkubectl --context labex-v135 get nodes\nkubectl config current-context",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-0",
+      "question": "Что подтверждает ответ Server Version?",
+      "options": [
+        "Все Pod готовы",
+        "API-сервер ответил",
+        "Разрешено создавать Deployment"
+      ],
+      "correctIndex": 1,
+      "explanation": "Запрос версии проверяет связь с API."
+    },
+    {
+      "id": "quiz-1",
+      "question": "Где сохраняется выбор use-context?",
+      "options": [
+        "В kubeconfig",
+        "В etcd",
+        "В Pod"
+      ],
+      "correctIndex": 0,
+      "explanation": "Это настройка клиента."
+    }
+  ]
+}

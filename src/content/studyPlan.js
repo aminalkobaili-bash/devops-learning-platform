@@ -24,8 +24,8 @@ const cycles = [
   ['GitLab: CI/CD', '/learn/gitlab/gitlab-pipeline', 'Разбери job, stage и runner.', 'Сравни cache и artifacts.', 'Сделай зелёный и красный запуск пайплайна.', 'Проверь версию после выкладки и опиши откат.'],
   ['Эксплуатация: доступ и метрики', '/learn/devops/13-observability', 'Повтори минимальные права и секреты.', 'Различи метрики, логи и трассы.', 'Собери запрос доли 5xx и посчитай бюджет ошибок.', 'Разбери инцидент и напиши короткий postmortem.'],
   ['Облако и IaC', '/learn/cloud/02-cloud', 'Объясни зоны доступности и IaaS.', 'Повтори план и state Terraform.', 'Сравни два локальных Terraform-плана.', 'Запусти учебный Ansible-playbook дважды и объясни idempotency.'],
-  ['Kubernetes: основы', '/learn/kubernetes/12-kubernetes', 'Различи Pod, Deployment и Service.', 'Повтори readiness и liveness.', 'Подними локальный кластер и выведи сервис через port-forward.', 'Проверь selector, EndpointSlice и события учебного Pod.'],
-  ['Kubernetes: взгляд внутрь', '/learn/kubernetes/12-kubernetes', 'Нарисуй API server, scheduler, kubelet и etcd.', 'Прочитай вводную Kubernetes The Hard Way.', 'Сопоставь компоненты с наблюдениями в локальном кластере.', 'Проверь выкладку и сформулируй шаги отката.'],
+  ['Kubernetes: основы', ['/learn/kubernetes/k8s-kubectl', '/learn/kubernetes/k8s-control', '/learn/kubernetes/k8s-control', '/learn/kubernetes/k8s-control'], 'Проверь контекст, версии и узлы.', 'Объясни путь от Deployment до контейнера.', 'Найди компоненты в kube-system по меткам.', 'Объясни, кто заменит удалённую реплику.'],
+  ['Kubernetes: сеть и диагностика', ['/learn/kubernetes/k8s-service', '/learn/kubernetes/k8s-service', '/learn/kubernetes/k8s-service', '/learn/kubernetes/k8s-endpoints'], 'Сравни localhost и IP Pod.', 'Различи port и targetPort.', 'Разверни web и проверь запрос из клиентского Pod.', 'Сломай селектор на стенде, проверь EndpointSlice и восстанови доступ.'],
   ['Итоговый проект', '/interview/16-capstone', 'Запиши схему стенда и критерии успеха.', 'Выбери сбой, который будешь демонстрировать.', 'Собери непрерывный сценарий от коммита до HTTP-проверки.', 'Проведи сбой и восстановление, затем повтори запуск из чистого checkout.'],
   ['Подготовка к интервью', '/interview', 'Подготовь самопрезентацию.', 'Проговори пять вопросов про Python и API.', 'Пройди пробный техскрининг по Linux, SQL, сетям и Docker.', 'Оцени слабые темы и повтори сложную лабораторную.'],
 ]
@@ -33,7 +33,7 @@ const cycles = [
 const modes = ['Рабочий · 15–25 мин', 'Рабочий · 15–25 мин', 'Выходной · 60–90 мин', 'Выходной · 60–90 мин']
 
 export const planDays = cycles.flatMap(([topic, to, ...tasks]) =>
-  tasks.map((task, index) => ({ topic, to, task, mode: modes[index] })),
+  tasks.map((task, index) => ({ topic, to: Array.isArray(to) ? to[index] : to, task, mode: modes[index] })),
 ).concat([
   { topic: 'HR-скрининг', to: '/hr-screening', task: 'Отрепетируй рассказ о своём стенде за 90 секунд и подготовь три вопроса к рекрутеру.', mode: modes[0] },
   { topic: 'Следующий цикл', to: '/roadmap', task: 'Посмотри на результаты проекта и пробного интервью. Выбери три навыка на следующий цикл, укажи конкретную проверку для каждого.', mode: modes[1] },

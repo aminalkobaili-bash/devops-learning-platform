@@ -1,0 +1,62 @@
+{
+  "id": "k8s-control",
+  "theoryFile": "k8s-control.md",
+  "writtenQuestions": [
+    {
+      "id": "written-0",
+      "question": "Кто запустит контейнер после назначения узла?",
+      "answer": "kubelet поручит это среде выполнения на выбранном узле."
+    },
+    {
+      "id": "written-1",
+      "question": "Почему scheduler может стартовать до планирования Pod?",
+      "answer": "В лабораторной это статический Pod. Его запускает kubelet из локального манифеста."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-0",
+      "task": "Найди только API-сервер по метке component.",
+      "hint": "Используй -l в системном namespace.",
+      "solution": "kubectl get pods -n kube-system -l component=kube-apiserver",
+      "language": "bash",
+      "check": {
+        "prompt": "Как называется системный namespace?",
+        "accepted": [
+          "kube-system"
+        ]
+      }
+    },
+    {
+      "id": "task-1",
+      "task": "Выбери одной командой Pod Calico и kube-proxy.",
+      "hint": "У метки k8s-app два допустимых значения.",
+      "solution": "kubectl get pods -n kube-system -l 'k8s-app in (kube-proxy,calico-node)'",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-0",
+      "question": "Кто выбирает узел?",
+      "options": [
+        "etcd",
+        "kubelet",
+        "kube-scheduler"
+      ],
+      "correctIndex": 2,
+      "explanation": "Планировщик записывает назначение через API."
+    },
+    {
+      "id": "quiz-1",
+      "question": "Что означает AGE 2d?",
+      "options": [
+        "Объект создан два дня назад",
+        "Контейнер два дня без перезапусков",
+        "До удаления два дня"
+      ],
+      "correctIndex": 0,
+      "explanation": "Перезапуски контейнера не обнуляют возраст Pod."
+    }
+  ]
+}

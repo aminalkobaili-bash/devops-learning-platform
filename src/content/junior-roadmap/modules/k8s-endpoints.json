@@ -1,0 +1,62 @@
+{
+  "id": "k8s-endpoints",
+  "theoryFile": "k8s-endpoints.md",
+  "writtenQuestions": [
+    {
+      "id": "written-0",
+      "question": "Почему get pods показывает Running, а Service не направляет трафик?",
+      "answer": "Проверь Ready. При неуспешной readinessProbe точка может иметь ready: false."
+    },
+    {
+      "id": "written-1",
+      "question": "Чем подтвердить исправление кроме ready: true?",
+      "answer": "Повторить исходный запрос от клиента по имени и порту Service и проверить ответ приложения."
+    }
+  ],
+  "practice": [
+    {
+      "id": "task-0",
+      "task": "У Service selector app=web,tier=frontend. У Pod метки app=web,tier=api. Проверь полное условие.",
+      "hint": "Запятая объединяет требования по И.",
+      "solution": "kubectl get pods -n k8s-lab -l 'app=web,tier=frontend'\n# Указанный Pod не пройдёт фильтр.",
+      "language": "bash",
+      "check": {
+        "prompt": "Сколько из этого одного Pod подошло?",
+        "accepted": [
+          "0"
+        ]
+      }
+    },
+    {
+      "id": "task-1",
+      "task": "У web есть адрес с ready: false. Найди причину и выбери следующую проверку после исправления.",
+      "hint": "Посмотри события Pod, затем условие готовности и ответ клиенту.",
+      "solution": "kubectl describe pods -n k8s-lab -l app=web\nkubectl get endpointslice -n k8s-lab -l kubernetes.io/service-name=web -o yaml\n# Повтори запрос из client к http://web/hostname",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-0",
+      "question": "Метки верны, но Pod в другом namespace. Каков результат?",
+      "options": [
+        "Выбирается по IP",
+        "Выбирается на том же узле",
+        "Не попадает в выборку"
+      ],
+      "correctIndex": 2,
+      "explanation": "Селектор Service ограничен его namespace."
+    },
+    {
+      "id": "quiz-1",
+      "question": "EndpointSlice содержит ready: true, сервис ведёт на 8081, процесс слушает 8080. Что проверить?",
+      "options": [
+        "targetPort",
+        "AGE",
+        "Версию kubectl"
+      ],
+      "correctIndex": 0,
+      "explanation": "Готовность сама по себе не проверяет настройку Service."
+    }
+  ]
+}
