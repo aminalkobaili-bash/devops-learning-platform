@@ -136,6 +136,7 @@ function Round({ round, onClose }) {
       <div className={styles.links}>
         <button className={styles.primary} onClick={onClose}>К выбору заданий</button>
         <Link to="/training/review" onClick={onClose}>Мои ошибки</Link>
+        {round.cards[0]?.report && <Link to={'/learn/kubernetes/' + round.cards[0].report}>Свериться с командами и схемой отчёта →</Link>}
         <Link to="/training">Мой прогресс</Link>
       </div>
     </> : <>
@@ -166,6 +167,7 @@ function Round({ round, onClose }) {
       {!feedback && !revealed && <button className={styles.plain} onClick={() => grade(false)}>Пропустить и повторить</button>}
       {feedback && <div className={styles.feedback} role="status">
         <strong>{feedback.ok ? 'Верно' : (feedback.timeout ? 'Время вышло. ' : '') + 'Добавлено в повторение'}</strong>
+        {card.command && <pre style={{overflowX: "auto"}}><code>{card.command}</code></pre>}
         {card.explanation && <p>{card.explanation}</p>}
         <div className={styles.links}>
           <button className={styles.primary} onClick={next}>{index + 1 === round.cards.length ? 'Итоги' : card.incident ? 'Следующий шаг' : 'Дальше'} →</button>
@@ -199,7 +201,7 @@ function Trainer({ mode, log, params, setParams, start }) {
   return <>
     <section className={styles.panel}>
       <h2>{incident ? 'Дежурство на стенде' : review ? 'Разбор ошибок' : 'Пробное собеседование'}</h2>
-      <p>{incident ? 'Выбери ситуацию. Пройди три шага от симптома до проверки исправления. Все действия происходят в симуляторе.' : review
+      <p>{incident ? 'Выбери ситуацию. Пройди шаги от симптома до проверки исправления. Все действия происходят в симуляторе.' : review
         ? 'Здесь остаются ошибки, пропуски и вопросы с отметкой «Нужно повторить». Верный ответ убирает вопрос из списка.'
         : 'Случайные вопросы без повторов в одном раунде. Для открытых ответов сравни себя с примером. Когда время выходит, вопрос попадает в повторение.'}</p>
       {selected && <p>Урок · {selected.title}</p>}
@@ -234,8 +236,8 @@ function Trainer({ mode, log, params, setParams, start }) {
     </section>
     {incident && <div className={styles.grid}>{list.map(c => {
       const stats = summarize(c.cards, log)
-      return <section key={c.topic} className={styles.panel}>
-        <small>{topics[c.topic]} · Верно {stats.correct} / 3</small>
+      return <section key={c.id} className={styles.panel}>
+        <small>{topics[c.topic]} · Верно {stats.correct} / {c.cards.length}</small>
         <h2>{c.title}</h2>
         <p>{c.symptom}</p>
         <button className={styles.primary} onClick={() => start(c.cards, 0, c.title)}>Разобрать инцидент →</button>

@@ -298,5 +298,63 @@
         "explanation": "Проверка связывает доставку с пользовательским результатом."
       }
     ]
+  },
+  {
+    "id": "kubernetes-context",
+    "topic": "kubernetes",
+    "title": "kubectl смотрит в другой кластер",
+    "symptom": "В стенде LabEx ожидается labex-v135. Клиент настроен на другой контекст.",
+    "report": "k8s-health-challenge",
+    "steps": [
+      {
+        "question": "С чего начать проверку?",
+        "right": "Посмотреть активный контекст",
+        "wrong": "Перезапустить kubelet",
+        "explanation": "Сначала выясни, куда направляет запросы kubectl.",
+        "command": "kubectl config current-context"
+      },
+      {
+        "question": "Активен wrong-context. Как найти профиль лабораторной?",
+        "right": "Посмотреть таблицу доступных контекстов",
+        "wrong": "Принять имя узла за имя контекста",
+        "explanation": "В столбце NAME найди labex-v135. Звёздочка отмечает текущий выбор.",
+        "command": "kubectl config get-contexts"
+      },
+      {
+        "question": "В списке есть labex-v135. Как выбрать его для следующих команд?",
+        "right": "Переключить текущий контекст на labex-v135",
+        "wrong": "Поменять только namespace на labex-v135",
+        "explanation": "Выбор контекста меняет локальную настройку клиента.",
+        "command": "kubectl config use-context labex-v135"
+      },
+      {
+        "question": "Клиент сообщил Switched to context. Как отдельно подтвердить выбор?",
+        "right": "Снова вывести имя активного контекста",
+        "wrong": "Проверить версию локального клиента",
+        "explanation": "Ожидаемое имя — labex-v135.",
+        "command": "kubectl config current-context"
+      },
+      {
+        "question": "Имя подтверждено. Как проверить связь с API?",
+        "right": "Запросить сведения о кластере и версию сервера",
+        "wrong": "Ещё раз вывести список контекстов",
+        "explanation": "Ответ API и строка Server Version подтверждают подключение.",
+        "command": "kubectl cluster-info\nkubectl version"
+      },
+      {
+        "question": "API ответил. Как увидеть готовность всех узлов?",
+        "right": "Получить список узлов и посмотреть STATUS",
+        "wrong": "Проверить только Pod в default",
+        "explanation": "В этой лабораторной ожидается один узел labex-v135 со статусом Ready.",
+        "command": "kubectl get nodes\nkubectl get nodes -o wide"
+      },
+      {
+        "question": "Узел Ready. Где проверить давление ресурсов и события?",
+        "right": "Открыть описание узла и прочитать Conditions и Events",
+        "wrong": "Считать все нагрузки исправными по статусу узла",
+        "explanation": "В отчёте Ready=True, MemoryPressure, DiskPressure, PIDPressure и NetworkUnavailable равны False.",
+        "command": "kubectl describe node labex-v135"
+      }
+    ]
   }
 ]

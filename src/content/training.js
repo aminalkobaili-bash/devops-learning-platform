@@ -36,10 +36,10 @@ export const lessons = Object.keys(routes).flatMap(source => {
   })
 })
 
-export const cases = incidents.map(({ topic, title, symptom, steps }) => ({
-  topic, title, symptom,
-  cards: steps.map(({ question, right, wrong, explanation }, i) => ({
-    uid: 'incident:' + topic + '/' + i, topic, title, explanation, incident: true,
+export const cases = incidents.map(({ topic, id = topic, title, symptom, steps, report }) => ({
+  id, topic, title, symptom,
+  cards: steps.map(({ question, right, wrong, explanation, command }, i) => ({
+    uid: 'incident:' + id + '/' + i, topic, title, explanation, command, report, incident: true,
     question: symptom + '\n\n' + question, options: [right, wrong], correctIndex: 0,
   })),
 }))

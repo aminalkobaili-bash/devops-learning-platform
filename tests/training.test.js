@@ -18,7 +18,7 @@ test('every lesson has questions, a route and an incident topic', () => {
     assert.ok(scenarioTopics.has(l.topic), l.key)
   }
   for (const source of Object.keys(sources)) assert.ok(bank.some(q => q.source === source))
-  for (const c of cases) assert.equal(c.cards.length, 3)
+  for (const c of cases) assert.equal(c.cards.length, c.id === 'kubernetes-context' ? 7 : 3)
 })
 
 test('all items are independently addressable and answerable', () => {
