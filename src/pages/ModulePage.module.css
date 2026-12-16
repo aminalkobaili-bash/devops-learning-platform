@@ -88,3 +88,5 @@
 @media (max-width: 760px) {
   .section { scroll-margin-top: 16px; }
 }
+
+.launch { display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; margin-block:12px; background:var(--accent-strong); color:white; border-radius:8px; text-decoration:none; font-weight:600; }

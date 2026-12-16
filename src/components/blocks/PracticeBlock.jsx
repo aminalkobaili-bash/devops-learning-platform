@@ -1,3 +1,4 @@
+import { useLanguage } from '../../language.jsx'
 import { useState } from 'react'
 import CodeBlock from '../CodeBlock.jsx'
 import useLocalStorage from '../../hooks/useLocalStorage.js'
@@ -33,25 +34,26 @@ function PracticeCheck({ check, markSolved, uid }) {
 }
 
 function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft, uid }) {
+  const ar = useLanguage().lang === "ar"
   const [showHint, setShowHint] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
 
   return (
     <article className={`${styles.card} ${solved ? styles.solved : ''}`}>
       <header className={styles.head}>
-        <span className={styles.num}>Задание {index + 1}</span>
+        <span className={styles.num}>{ar ? 'المهمة' : 'Задание'} {index + 1}</span>
         <label className={styles.check}>
           <input type="checkbox" checked={solved} onChange={onToggleSolved} />
-          решено
+          {ar ? 'تم الحل' : 'решено'}
         </label>
       </header>
 
       <p className={styles.task}>{task.task}</p>
       {onDraft && (
         <label className={styles.draft}>
-          Твой ход решения
+          {ar ? 'خطوات الحل' : 'Твой ход решения'}
           <textarea rows={3} value={draft} onChange={(event) => onDraft(event.target.value)}
-            placeholder="Запиши команды, наблюдение или объяснение" />
+            placeholder={ar ? 'دوّن الأوامر وملاحظاتك أو تفسيرك' : 'Запиши команды, наблюдение или объяснение'} />
         </label>
       )}
       {task.check && <PracticeCheck uid={uid} check={task.check} markSolved={() => {
@@ -70,7 +72,7 @@ function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft, uid }) 
           aria-expanded={showSolution}
           onClick={() => setShowSolution((v) => !v)}
         >
-          {showSolution ? 'Скрыть ответ' : 'Показать ответ'}
+          {showSolution ? (ar ? 'إخفاء الحل' : 'Скрыть ответ') : (ar ? 'عرض الحل' : 'Показать ответ')}
         </button>
       </div>
 
@@ -87,6 +89,7 @@ function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft, uid }) 
 }
 
 export default function PracticeBlock({ tasks, storageKey, writeAnswers = false }) {
+  const ar = useLanguage().lang === "ar"
   const [solvedIds, setSolvedIds] = useLocalStorage(storageKey, [])
   const [drafts, setDrafts] = useLocalStorage(`${storageKey}:drafts`, {})
 
@@ -103,7 +106,7 @@ export default function PracticeBlock({ tasks, storageKey, writeAnswers = false 
   return (
     <>
       <p className={styles.progress}>
-        Решено {solvedCount} из {tasks.length}
+        Решено {solvedCount} {ar ? 'من' : 'из'} {tasks.length}
       </p>
       <div className={styles.list}>
         {tasks.map((task, i) => (

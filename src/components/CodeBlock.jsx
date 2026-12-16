@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import styles from './CodeBlock.module.css'
 
+import { useLanguage } from '../language.jsx'
+
 export default function CodeBlock({ code, language }) {
+  const ar = useLanguage().lang === "ar"
   const [copied, setCopied] = useState(false)
 
   async function handleCopy() {
@@ -19,10 +22,10 @@ export default function CodeBlock({ code, language }) {
       <div className={styles.bar}>
         <span className={styles.lang}>{language || 'code'}</span>
         <button type="button" className={styles.copy} onClick={handleCopy}>
-          {copied ? 'Скопировано' : 'Копировать'}
+          {ar ? (copied ? 'تم النسخ' : 'نسخ') : (copied ? 'Скопировано' : 'Копировать')}
         </button>
       </div>
-      <pre className={styles.pre}>
+      <pre dir="ltr" className={styles.pre}>
         <code>{code}</code>
       </pre>
     </div>

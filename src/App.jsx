@@ -6,6 +6,7 @@ import ModulePage from './pages/ModulePage.jsx'
 import NotFound from './pages/NotFound.jsx'
 import StudyPage, { StudyIndex } from './pages/StudyPage.jsx'
 import StudyPlanPage from './pages/StudyPlanPage.jsx'
+import ContextIncident from './pages/ContextIncident.jsx'
 import Training from './pages/Training.jsx'
 
 const studySections = [
@@ -24,6 +25,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="training/cases/kubernetes-context" element={<ContextIncident />} />
         <Route path="training/:mode?" element={<Training />} />
         <Route path="roadmap" element={<StudyIndex />} />
         <Route path="study-plan" element={<StudyPlanPage />} />

@@ -73,3 +73,8 @@ h2,
 h3 {
   line-height: 1.25;
 }
+
+[dir=rtl] pre, [dir=rtl] code, [dir=rtl] figure img { direction:ltr; unicode-bidi:isolate; text-align:left; }
+[lang=ar] { line-height:1.8; }
+[lang=ar] h1 { letter-spacing:normal; }
+[lang=ar] button { text-align:start; }

@@ -2,7 +2,10 @@ import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import styles from './Layout.module.css'
 
+import { LanguageSwitch, useLanguage } from '../language.jsx'
+
 export default function Layout() {
+  const ar = useLanguage().lang === "ar"
   const { pathname } = useLocation()
 
   // При переходе на другую страницу начинать сверху, а не с прокрутки прошлой
@@ -19,17 +22,17 @@ export default function Layout() {
             DevOps Learning
           </Link>
           <nav className={styles.nav} aria-label="Разделы сайта">
-            <NavLink to="/" end>Главная</NavLink>
-            <NavLink to="/training">Тренировки</NavLink>
+            <NavLink to="/" end>{ar ? 'الرئيسية' : 'Главная'}</NavLink>
+            <NavLink to="/training">{ar ? 'التدريب' : 'Тренировки'}</NavLink>
             {pathname.startsWith('/learn/') || pathname === '/study-plan'
-              ? <Link to="/roadmap" aria-current="location">Маршрут Junior DevOps</Link>
-              : <NavLink to="/roadmap">Маршрут Junior DevOps</NavLink>}
-            <NavLink to="/hr-screening">HR-скрининг</NavLink>
-            <NavLink to="/interview">Техническое собеседование</NavLink>
-          </nav>
+              ? <Link to="/roadmap" aria-current="location">{ar ? 'مسار Junior DevOps' : 'Маршрут Junior DevOps'}</Link>
+              : <NavLink to="/roadmap">{ar ? 'مسار Junior DevOps' : 'Маршрут Junior DevOps'}</NavLink>}
+            <NavLink to="/hr-screening">{ar ? 'المقابلة الأولية' : 'HR-скрининг'}</NavLink>
+            <NavLink to="/interview">{ar ? 'المقابلة التقنية' : 'Техническое собеседование'}</NavLink>
+          </nav><LanguageSwitch />
         </div>
       </header>
-      <main className={styles.main}>
+      <main lang="ru" dir="ltr" className={styles.main}>
         <Outlet />
       </main>
     </div>

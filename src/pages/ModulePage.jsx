@@ -40,8 +40,13 @@ function ModuleNav({ basePath, prev, next }) {
   )
 }
 
+import { useLanguage } from '../language.jsx'
+import { arabicReport, titles } from '../content/healthArabic.js'
+import { incidentPath } from './ContextIncident.jsx'
+
 export default function ModulePage({ sectionId, basePath: sectionPath, course }) {
   const { projectId, moduleId } = useParams()
+  const ar = useLanguage().lang === "ar"
   const result = getModule(sectionId ?? projectId, moduleId)
 
   if (!result) return <NotFound />
@@ -66,6 +71,19 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
     </Section>
   )
 
+  const challenge = meta.id === 'k8s-health-challenge'
+  const launch = <Link className={styles.launch} to={incidentPath}>{ar ? 'بدء محاكاة الحادثة' : 'Пройти этот инцидент'}</Link>
+  if (ar && challenge) return <article className={styles.page} lang="ar" dir="rtl">
+    <Link to={basePath}>دورة Kubernetes</Link>
+    <h1>تمرين عملي لفحص حالة عنقود Kubernetes</h1>
+    {launch}<TheoryBlock markdown={arabicReport(theory)} />{launch}
+    <section><h2>اختبر فهمك</h2>
+      <WrittenQuestions questions={[{...data.writtenQuestions[0],question:'ما الذي تثبته استجابة خادم API وظهور Ready=True؟',answer:'استجاب خادم API وتعلن العُقدة جاهزيتها. اختبر التطبيق بطلب مباشر، وتحقق من DNS باستعلام من داخل Pod.'}]} storageKey={'written:' + project.id + '/' + meta.id} />
+    </section>
+    <section><h2>التطبيق العملي</h2>
+      <PracticeBlock tasks={data.practice.map((task,i)=>({...task,task:titles[i]+' — دوّن الأمر والنتيجة التي لاحظتها في المختبر.'}))} storageKey={'practice:' + project.id + '/' + meta.id} writeAnswers />
+    </section>
+  </article>
   return (
     <article className={styles.page}>
       <Link to={backPath} className={styles.back}>
@@ -79,7 +97,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
             : `Модуль ${String(course?.order ?? meta.order).padStart(2, '0')}`}</span>
           <LevelBadge level={meta.level} />
         </div>
-        <h1>{meta.title}</h1>
+        <h1>{meta.title}</h1>{challenge && launch}
         {data && (
           <nav className={styles.toc}>
             {/* Кнопки, а не <a href="#id">: в HashRouter часть URL после # занята маршрутом */}
@@ -111,7 +129,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
                 <DockerTopology />
               </Suspense>
             )}
-            <TheoryBlock markdown={theory} />
+            <TheoryBlock markdown={theory} />{challenge && launch}
           </Section>
           {!sectionId && practice}
           <Section id="quiz" title={quizTitle}>

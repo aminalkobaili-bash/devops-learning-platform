@@ -240,7 +240,7 @@ function Trainer({ mode, log, params, setParams, start }) {
         <small>{topics[c.topic]} · Верно {stats.correct} / {c.cards.length}</small>
         <h2>{c.title}</h2>
         <p>{c.symptom}</p>
-        <button className={styles.primary} onClick={() => start(c.cards, 0, c.title)}>Разобрать инцидент →</button>
+        {c.id === 'kubernetes-context' ? <Link className={styles.primary} to="/training/cases/kubernetes-context">Разобрать инцидент →</Link> : <button className={styles.primary} onClick={() => start(c.cards, 0, c.title)}>Разобрать инцидент →</button>}
       </section>
     })}</div>}
     {review && eligible.map(c => <div className={styles.row} key={c.uid}>
