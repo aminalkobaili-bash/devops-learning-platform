@@ -49,3 +49,85 @@ labex-v135   Ready    control-plane   2d    v1.35.5
 **Что сказать на собеседовании.** «Если вижу только версию клиента и ошибку соединения, проверю контекст и доступность API. Если сервер вернул Forbidden на get nodes, проверю права командой `kubectl auth can-i list nodes`».
 
 [Документация по kubeconfig](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/)
+
+
+## 1.Kubernetes и кластер
+
+**Контейнер** — приложение с библиотеками и настройками, запускается одинаково в разных средах.
+
+**Kubernetes** — оркестратор контейнеров. Вы задаёте желаемое состояние, Kubernetes приводит к нему фактическое (**согласование**).
+
+**Кластер** = узлы + плоскость управления.
+
+```mermaid
+graph LR
+    accTitle: 1.Kubernetes и кластер
+    C["Кластер"] --> CP["Плоскость управления"]
+    C --> N["Узлы"]
+    CP --> CP1["api-server / etcd / scheduler / controller-manager"]
+    N --> N1["CPU, память, сеть, среда выполнения"]
+    N --> P["Pod"]
+    D["Deployment"] --> RS["ReplicaSet"] --> P
+    S["Service"] -->|выбирает| P
+```
+
+- Плоскость управления управляет кластером.
+- Узлы дают CPU, память, сеть, среду выполнения контейнеров.
+- Объекты приложений: **Pod, Deployment, Service**.
+
+---
+
+## 2. Версии клиента и сервера
+
+```bash
+kubectl version
+```
+
+Вывод:
+```text
+Client Version: v1.35.5
+Kustomize Version: ...
+Server Version: v1.35.5
+```
+
+- `Client Version` — версия локального kubectl.
+- `Server Version` — версия API-сервера; подтверждает подключение к кластеру.
+- `Kustomize` — встроенная настройка манифестов, в лабе не нужна.
+
+---
+
+## 3. Контексты kubeconfig
+
+Контекст выбирает кластер, пользователя и namespace по умолчанию.
+
+```bash
+kubectl config current-context        # активный контекст
+kubectl config get-contexts           # все контексты, CURRENT отмечен *
+kubectl config use-context labex-v135 # переключить контекст
+```
+
+- `current-context` — какой выбран.
+- `get-contexts` — какие доступны.
+- `use-context NAME` — изменить выбор.
+
+Команды меняют только локальный выбор клиента, кластер не изменяют.
+
+---
+
+## 4. Просмотр узлов
+
+```bash
+kubectl get nodes
+```
+
+Вывод:
+```text
+NAME         STATUS   ROLES           AGE   VERSION
+labex-v135   Ready    control-plane   ...   v1.35.5
+```
+
+- `STATUS=Ready` — узел может запускать нагрузки.
+- `ROLES=control-plane` — на узле плоскость управления.
+- `VERSION` — версия kubelet.
+
+В лабе один узел совмещает плоскость управления и рабочие нагрузки. В продакшене функции обычно распределены.

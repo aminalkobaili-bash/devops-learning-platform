@@ -1,0 +1,20 @@
+{
+  "id": "k8s-inspection",
+  "theoryFile": "k8s-inspection.md",
+  "writtenQuestions": [
+    {
+      "id": "conditions",
+      "question": "Как читать Ready=True и DiskPressure=False?",
+      "answer": "Узел готов и не сообщает о нехватке дискового пространства."
+    }
+  ],
+  "practice": [
+    {
+      "id": "inventory",
+      "task": "Найди Service для CoreDNS и Deployment, управляющий его репликами.",
+      "solution": "kubectl get svc,deploy -n kube-system",
+      "language": "bash"
+    }
+  ],
+  "quiz": []
+}

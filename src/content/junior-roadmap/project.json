@@ -713,6 +713,7 @@
       ],
       "level": "intermediate",
       "order": 63
-    }
+    },
+    {"id": "k8s-inspection", "title": "Обзор кластера через kubectl", "topics": ["cluster-info", "Conditions", "get all"], "level": "beginner", "order": 64}
   ]
 }

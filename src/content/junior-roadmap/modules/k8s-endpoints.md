@@ -70,3 +70,261 @@ kubectl delete service/web deployment/web -n k8s-lab
 ```
 
 [EndpointSlice и готовность](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Диагностика Service](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
+
+
+## 15. Проверка совпадения селектора Service и меток Pod
+
+```mermaid
+graph LR
+    accTitle: 15. Проверка совпадения селектора Service и меток Pod
+    S["Service web<br/>selector: app=web"] -->|выбирает| P1["Pod app=web READY 1/1"]
+    S -.не выбирает.-> P2["Pod app=api"]
+    P1 --> ES["EndpointSlice: ready=true"]
+```
+
+```bash
+kubectl describe service web
+kubectl get pods --show-labels
+kubectl get pods -l app=web --show-labels
+kubectl get endpoints web
+kubectl get endpointslice -l kubernetes.io/service-name=web
+```
+
+У нужных Pod должны быть **все** пары «ключ=значение» из селектора. Если список пуст — проверьте namespace, написание меток, состояние Pod.
+
+---
+
+## 16. Почему у Service нет конечных точек при совпадении меток
+
+```mermaid
+graph LR
+    accTitle: 16. Почему у Service нет конечных точек при совпадении меток
+    S["Service"] --> C{Причины пустых endpoints}
+    C --> N["Другой namespace"]
+    C --> R["Pod не Ready"]
+    C --> P["publishNotReadyAddresses=false"]
+    C --> H["Service без селектора"]
+    C --> W["Не тот Service или устаревший объект"]
+```
+
+- Service и Pod в разных namespace: обычный Service выбирает Pod только в своём namespace.
+- Pod не запущен или не готов; неуспешная `readinessProbe` исключает из готовых.
+- `spec.publishNotReadyAddresses: false` по умолчанию — адрес может присутствовать с ready=false.
+- Service без селектора требует отдельных EndpointSlice. Headless Service с селектором также получает EndpointSlice.
+- Проверяете устаревший объект или не тот Service.
+
+```bash
+kubectl describe service web
+kubectl get pods -o wide --show-labels
+kubectl describe pod <имя-pod>
+kubectl get endpoints web
+kubectl get endpointslice -l kubernetes.io/service-name=web
+```
+
+В `describe pod` смотрите `Ready` и события. Проверьте, что Service и Pod в одном namespace.
+
+---
+
+## 17. Проверка одного namespace для Service и Pod
+
+```mermaid
+graph LR
+    accTitle: 17. Проверка одного namespace для Service и Pod
+    subgraph NS["Один namespace"]
+        S["Service web"] --> P["Pod app=web"]
+    end
+    subgraph OTHER["Другой namespace"]
+        S2["Service с тем же selector"] -.не видит.-> P
+    end
+```
+
+```bash
+kubectl get services -A --field-selector metadata.name=web
+kubectl get pods -n <namespace> --show-labels
+kubectl get endpoints web -n <namespace>
+```
+
+Столбец `NAMESPACE` покажет namespace Service. Подставьте его во вторую команду. Если селектор есть, а подходящих Pod в его namespace нет — конечные точки пустые. Селекторы обычного Service выбирают Pod только внутри namespace самого Service.
+
+---
+
+## 18. Пустой список конечных точек
+
+Service сейчас не направляет трафик ни на один Pod. Часто причина — нет готовых Pod под селектор.
+
+```bash
+kubectl describe service <имя> -n <namespace>
+kubectl get endpoints <имя> -n <namespace>
+kubectl get pods -n <namespace> --show-labels
+kubectl describe pod <имя-pod> -n <namespace>
+```
+
+Сравните селектор с метками, проверьте namespace, статус `Running` и `READY` (например `1/1`). Пустые конечные точки не всегда ошибка: Pod могли ещё не запустить, либо Service без селектора управляется вручную.
+
+---
+
+## 19. Исправление несоответствия селектора и меток
+
+```mermaid
+graph LR
+    accTitle: 19. Исправление несоответствия селектора и меток
+    A["Селектор не совпадает"] --> B{Как исправить}
+    B --> L["Добавить метку Pod<br/>kubectl label pod"]
+    B --> S["Изменить selector Service<br/>kubectl apply -f"]
+    B --> D["Править spec.template.metadata.labels<br/>в Deployment"]
+```
+
+```bash
+kubectl describe service <имя-service> -n <namespace>
+kubectl get pods -n <namespace> --show-labels
+```
+
+Варианты:
+
+```bash
+kubectl label pod <имя-pod> app=web -n <namespace>
+kubectl apply -f service.yaml
+```
+
+Если ключ уже есть, для `label` используйте `--overwrite`.
+
+Если Pod созданы через Deployment — правьте метки в `spec.template.metadata.labels` Deployment, иначе контроллер вернёт прежние метки при пересоздании. Проверка:
+
+```bash
+kubectl get pods -n <namespace> --show-labels
+kubectl get endpoints <имя-service> -n <namespace>
+```
+
+---
+
+## 20. Почему селектор Service не находит Pod
+
+```mermaid
+graph LR
+    accTitle: 20. Почему селектор Service не находит Pod
+    S["Service selector"] --> M{Сравнить с метками Pod}
+    M -->|нет совпадения| E["Опечатка / неверное значение"]
+    M -->|нет совпадения| N["Другой namespace"]
+    M -->|совпало, но endpoints пусто| R["Pod не Ready / readinessProbe"]
+```
+
+```bash
+kubectl describe service <имя-service> -n <namespace>
+kubectl get pods -n <namespace> --show-labels
+kubectl get pods -n <namespace> -l 'app=web,tier=frontend'
+kubectl describe pod <имя-pod> -n <namespace>
+kubectl get endpoints <имя-service> -n <namespace>
+```
+
+Частые причины: опечатка или неверное значение метки, пропущенная метка, другой namespace, неверный Service. Если Pod найден, но конечных точек нет — проверьте `Ready` и события readiness-пробы.
+
+---
+
+## 21. Как Service связан с Pod через селектор
+
+```mermaid
+graph LR
+    accTitle: 21. Как Service связан с Pod через селектор
+    S["Service<br/>spec.selector app=web"] --> K["Kubernetes находит Pod<br/>в том же namespace"]
+    K --> ES["EndpointSlice<br/>адреса и targetPort"]
+    ES --> T["Трафик направляется на Pod"]
+    P["Pod удалён / пересоздан / сменил Ready"] -.автообновление.-> ES
+```
+
+Service не подключается к конкретным Pod. В `spec.selector` указаны метки, например `app: web`. Kubernetes находит Pod в том же namespace со всеми этими метками и обновляет **EndpointSlice**; старый интерфейс — Endpoints.
+
+```yaml
+spec:
+  selector:
+    app: web
+```
+
+Когда Pod готовы, их адреса и целевые порты попадают в конечные точки, и трафик направляется на них. При удалении, пересоздании или смене готовности набор конечных точек обновляется автоматически.
+
+```bash
+kubectl describe service <имя> -n <namespace>
+kubectl get pods -n <namespace> -l app=web --show-labels
+kubectl get endpoints <имя> -n <namespace>
+```
+
+---
+
+## 22. EndpointSlice vs Endpoints
+
+```mermaid
+graph LR
+    accTitle: 22. EndpointSlice vs Endpoints
+    subgraph Endpoints
+        E1["Один объект со всеми адресами"]
+    end
+    subgraph EndpointSlice
+        S1["Slice 1"]
+        S2["Slice 2"]
+        S3["Slice 3"]
+    end
+    EndpointSlice -->|обновляются только нужные слайсы| F["Быстрее при большом числе Pod"]
+```
+
+- **Endpoints** — все адреса Service в одном объекте; при большом числе Pod обновления громоздкие.
+- **EndpointSlice** — разбивает адреса на небольшие части; обновляются только нужные части; хранит дополнительные сведения, например семейство IP и готовность.
+
+Kubernetes автоматически создаёт EndpointSlice для Service с селектором.
+
+```bash
+kubectl get endpointslice -n <namespace> \
+  -l kubernetes.io/service-name=<имя-service>
+```
+
+Endpoints доступен для совместимости, но для проверки новых кластеров предпочтительнее EndpointSlice.
+
+---
+
+## 23. Как Kubernetes выбирает Pod для EndpointSlice
+
+```mermaid
+graph LR
+    accTitle: 23. Как Kubernetes выбирает Pod для EndpointSlice
+    SEL["spec.selector"] --> F["Фильтр Pod в том же namespace"]
+    F --> L["Метки совпадают"]
+    F --> R["Учёт состояния Ready"]
+    L --> C["Кандидаты в EndpointSlice"]
+    R --> C
+    C --> E["ready=true / ready=false"]
+```
+
+Для обычного Service с селектором Kubernetes находит Pod в том же namespace, чьи метки соответствуют всем условиям `spec.selector`. Контроллер учитывает состояние Pod: готовность `Ready` отражается в состоянии конечной точки. Неготовый Pod обычно не используется для маршрутизации, хотя его адрес может отображаться как неготовая конечная точка. При изменении меток, готовности или жизненного цикла Pod набор EndpointSlice обновляется автоматически.
+
+```bash
+kubectl describe service <имя-service> -n <namespace>
+kubectl get pods -n <namespace> -l '<селектор>' --show-labels
+kubectl get endpointslice -n <namespace> \
+  -l kubernetes.io/service-name=<имя-service> -o yaml
+```
+
+Если у Service нет селектора, Kubernetes не выбирает Pod автоматически.
+
+---
+
+## 24. Как Ready влияет на маршрутизацию
+
+```mermaid
+graph LR
+    accTitle: 24. Как Ready влияет на маршрутизацию
+    P["Pod Running"] --> R{Ready?}
+    R -->|да| T["EndpointSlice ready=true → получает трафик"]
+    R -->|нет, readinessProbe failed| F["EndpointSlice ready=false → не маршрутизируется"]
+    F -.становится Ready.-> T
+```
+
+`Ready` сообщает, что Pod готов принимать трафик. Если Pod подходит под селектор, но не готов, например не прошёл `readinessProbe`, его конечная точка помечается `ready: false` и не выбирается для обычной маршрутизации. Когда Pod становится готовым, конечная точка обновляется и Pod получает трафик.
+
+`Running` ≠ `Ready`: контейнер может работать, но приложение ещё не готово обслуживать запросы.
+
+```bash
+kubectl get pods -n <namespace>
+kubectl get endpointslice -n <namespace> \
+  -l kubernetes.io/service-name=<имя-service> -o yaml
+kubectl describe pod <имя-pod> -n <namespace>
+```
+
+Если Pod долго не готов — смотрите события и настройку readiness-пробы.
