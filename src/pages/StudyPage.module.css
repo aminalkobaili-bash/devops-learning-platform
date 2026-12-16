@@ -102,3 +102,5 @@
 .planDays small a { display:inline-flex; align-items:center; min-height:44px; }
 .planDays { padding-inline-start: 28px; }
 .courseRow, .lessons a { overflow-wrap:anywhere; }
+
+.checkpoint { margin: 0 16px 16px; padding: 12px 16px; background: var(--accent-soft); border-radius: 8px; line-height: 1.6; }

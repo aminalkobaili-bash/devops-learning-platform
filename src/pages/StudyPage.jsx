@@ -5,6 +5,14 @@ import ModulePage from './ModulePage.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './StudyPage.module.css'
 
+const do10 = {
+  "k8s-minikube": "Уроки 1–4 → Часть 1, пункты 1–5. Если можешь проследить путь запроса до Pod, открой DO10. Запусти кластер с 4 ГБ памяти, примени готовый пример, проверь Dashboard, туннели и страницу Apache. Сохрани доказательства в отчёте.",
+  "k8s-images": "Уроки 5–6 → Часть 2, пункты 1–2. Если умеешь передать настройку и секрет в учебный Pod и проверить его образ, составь свои манифесты для девяти компонентов по одной реплике. Применяй их последовательно.",
+  "k8s-inspection": "Уроки 7–8 → Часть 2, пункты 3–5. Объясни, как отличить ошибку селектора от сбоя приложения. Проверь объекты через get и describe, значения секретов и логи. Скрой чувствительные данные в отчёте.",
+  "k8s-release": "Уроки 9–10 → Часть 2, пункты 6–9. Проверь туннели gateway и session, прогони коллекцию Postman и собери скриншоты Dashboard. Затем измени зависимость в pom, пересобери приложение и сравни время Recreate и RollingUpdate.",
+  "12-kubernetes": "Урок 11 → Защита. Без подсказок объясни путь запроса, восстановление Pod и разницу между длительностью обновления и простоем. Покажи доказательства в REPORT.MD."
+}
+
 const stages = [
   { title: 'Основы', from: 0, to: 4 },
   { title: 'Автоматизация и доставка', from: 4, to: 7 },
@@ -101,6 +109,7 @@ export default function StudyPage() {
               <div><strong>{title}</strong><span>{topics?.join(' · ')}</span></div>
               <span className={styles.forward} aria-hidden="true">→</span>
             </Link>
+            {courseId === 'kubernetes' && do10[id] && <p className={styles.checkpoint}>{do10[id]}</p>}
           </li>
         ))}
       </ol>

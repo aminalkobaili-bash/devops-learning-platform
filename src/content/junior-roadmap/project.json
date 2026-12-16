@@ -718,6 +718,7 @@
     {"id": "k8s-health-challenge", "title": "Практикум · Проверка состояния Kubernetes", "topics": ["LabEx", "kubeconfig", "Ready", "Conditions"], "level": "beginner", "order": 65},
     {"id":"k8s-minikube","title":"Minikube от старта до браузера","topics":["Minikube","Dashboard"],"level":"beginner","order":66},
     {"id":"k8s-config","title":"От application.properties до работающего Pod","topics":["ConfigMap","Secret"],"level":"beginner","order":67},
-    {"id":"k8s-release","title":"Образы, Postman и сравнение обновлений","topics":["Postman","RollingUpdate"],"level":"beginner","order":68}
+    {"id":"k8s-release","title":"Postman и сравнение обновлений","topics":["Postman","RollingUpdate"],"level":"beginner","order":68},
+    {"id":"k8s-images","title":"От Maven до образа в Minikube","topics":["JAR","imageID","ImagePullBackOff"],"level":"beginner","order":69}
   ]
 }

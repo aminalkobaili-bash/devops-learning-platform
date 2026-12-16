@@ -1,0 +1,31 @@
+{
+  "id": "k8s-images",
+  "theoryFile": "k8s-images.md",
+  "writtenQuestions": [
+    {
+      "id": "tag",
+      "question": "Зачем различать тег и imageID?",
+      "answer": "Тег можно назначить другой сборке. Идентификатор помогает проверить, какой образ запущен."
+    }
+  ],
+  "practice": [
+    {
+      "id": "local",
+      "task": "Найди свой учебный образ на узле и сравни его с описанием Pod.",
+      "solution": "minikube image ls\nkubectl describe pod ИМЯ_POD",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "pull",
+      "question": "Где искать причину ImagePullBackOff?",
+      "options": [
+        "В логах Java",
+        "В событиях Pod"
+      ],
+      "correctIndex": 1,
+      "explanation": "Контейнер ещё не запущен. Проверь имя образа, доступность и политику загрузки."
+    }
+  ]
+}
