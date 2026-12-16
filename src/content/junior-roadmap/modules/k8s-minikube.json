@@ -1,0 +1,32 @@
+{
+  "id": "k8s-minikube",
+  "theoryFile": "k8s-minikube.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Почему после удаления Pod сайт снова доступен?",
+      "answer": "Service существует отдельно и выбирает подходящие Pod по меткам. ReplicaSet восстанавливает реплику."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Закрой терминал с туннелем. Как отличить потерю доступа от падения приложения?",
+      "solution": "Сравни Ready, логи и адреса EndpointSlice до и после. Повторно открой туннель и проверь HTTP. На некоторых драйверах адрес доступен напрямую.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Что сохранится при замене Pod за Service?",
+      "options": [
+        "Имя Pod",
+        "Имя Service",
+        "IP Pod гарантированно"
+      ],
+      "correctIndex": 1,
+      "explanation": "Service существует отдельно и выбирает подходящие Pod по меткам."
+    }
+  ]
+}
