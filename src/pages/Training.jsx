@@ -1,3 +1,4 @@
+import { useLocaleState } from '../hooks/useLocaleState.js'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useParams, useSearchParams } from 'react-router'
 import { topics, sources, lessons, cases, bank, allCards, read, record, shuffle, summarize, planProgress } from '../content/training.js'
@@ -82,21 +83,21 @@ function Dashboard({ log }) {
 }
 
 function Round({ round, onClose }) {
-  const [index, setIndex] = useState(0)
-  const [score, setScore] = useState(0)
-  const [feedback, setFeedback] = useState(null)
-  const [draft, setDraft] = useState('')
-  const [revealed, setRevealed] = useState(false)
-  const [remaining, setRemaining] = useState(round.seconds)
+  const [index, setIndex] = useLocaleState('Training.jsx.index', 0)
+  const [score, setScore] = useLocaleState('Training.jsx.score', 0)
+  const [feedback, setFeedback] = useLocaleState('Training.jsx.feedback', null)
+  const [draft, setDraft] = useLocaleState('Training.jsx.draft', '')
+  const [revealed, setRevealed] = useLocaleState('Training.jsx.revealed', false)
+  const [remaining, setRemaining] = useLocaleState('Training.jsx.remaining', round.seconds)
+  const [deadline, setDeadline] = useLocaleState("training.deadline", () => Date.now() + round.seconds * 1000)
   const [warning, setWarning] = useState(false)
   const card = round.cards[index]
   const expired = round.seconds > 0 && remaining === 0
 
   useEffect(() => {
     if (!card || !round.seconds || feedback || revealed) return
-    const end = Date.now() + round.seconds * 1000
     const timer = setInterval(() => {
-      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000))
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
       setRemaining(left)
       if (!left) {
         clearInterval(timer)
@@ -105,7 +106,7 @@ function Round({ round, onClose }) {
       }
     }, 200)
     return () => clearInterval(timer)
-  }, [card, round.seconds, feedback, revealed])
+  }, [card, round.seconds, feedback, revealed, deadline, setRemaining, setFeedback])
 
   function grade(ok, choice) {
     if (feedback) return
@@ -120,6 +121,7 @@ function Round({ round, onClose }) {
       try { localStorage.setItem('training:history', JSON.stringify([item, ...read('training:history', [])].slice(0, 10))) }
       catch { setWarning(true) }
     }
+    setDeadline(Date.now() + round.seconds * 1000)
     setRemaining(round.seconds)
     setFeedback(null)
     setRevealed(false)
@@ -179,8 +181,8 @@ function Round({ round, onClose }) {
 }
 
 function Trainer({ mode, log, params, setParams, start }) {
-  const [size, setSize] = useState(10)
-  const [seconds, setSeconds] = useState(mode === 'session' ? 60 : 0)
+  const [size, setSize] = useLocaleState('Training.jsx.size', 10)
+  const [seconds, setSeconds] = useLocaleState('Training.jsx.seconds', mode === 'session' ? 60 : 0)
   const topic = params.get('topic') || ''
   const source = params.get('source') || ''
   const lesson = params.get('lesson') || ''
@@ -258,7 +260,12 @@ export default function Training() {
 
 function TrainingMode({ mode }) {
   const [params, setParams] = useSearchParams()
-  const [round, setRound] = useState(null)
+  const [round, setRound] = useLocaleState('training.round', null, saved => {
+    if (!saved) return null
+    const lookup = new Map(allCards.map(card => [card.uid,card]))
+    const cards = saved.cards.map(({uid,order}) => ({...lookup.get(uid),order}))
+    return {...saved, cards, name: mode === 'cases' ? cards[0].title : modes[mode]}
+  })
   const [log, setLog] = useState(() => read('training:answers', {}))
   useEffect(() => {
     const update = () => setLog(read('training:answers', {}))

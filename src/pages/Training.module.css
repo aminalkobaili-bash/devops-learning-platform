@@ -58,7 +58,7 @@
 .wrap textarea { margin:20px 0; }
 .top { justify-content:space-between; margin-bottom:12px; }
 .top b { font-variant-numeric:tabular-nums; color:var(--accent-strong); }
-.option { display:block; text-align:left; width:100%; margin:12px 0; padding:16px; }
+.option { display:block; text-align:start; width:100%; margin:12px 0; padding:16px; }
 .option:disabled { cursor:default; color:var(--muted); }
 .feedback, .wrap blockquote { background:var(--accent-soft); border-radius:12px; padding:18px; margin:18px 0; }
 .feedback .links { margin-top:12px; }

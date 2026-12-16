@@ -8,7 +8,10 @@
     "build": "vite build",
     "lint": "oxlint",
     "test": "node --test tests/training.test.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "node scripts/arabic.mjs",
+    "prebuild": "node scripts/arabic.mjs",
+    "pretest": "node scripts/arabic.mjs"
   },
   "dependencies": {
     "mermaid": "^11.17.2",

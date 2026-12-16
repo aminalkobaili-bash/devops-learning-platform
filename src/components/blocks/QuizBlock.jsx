@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useLocaleState } from '../../hooks/useLocaleState.js'
+import { useEffect } from 'react'
 import useLocalStorage from '../../hooks/useLocalStorage.js'
 import styles from './QuizBlock.module.css'
 import { record } from '../../content/training.js'
@@ -45,7 +46,7 @@ function Question({ q, index, picked, onPick }) {
 
 export default function QuizBlock({ questions, storageKey }) {
   // answers: { [questionId]: индекс выбранного варианта }
-  const [answers, setAnswers] = useState({})
+  const [answers, setAnswers] = useLocaleState('QuizBlock.jsx.answers', {})
   const [best, setBest] = useLocalStorage(storageKey, null)
 
   const answeredCount = Object.keys(answers).length

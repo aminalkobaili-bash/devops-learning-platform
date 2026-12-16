@@ -41,7 +41,6 @@ function ModuleNav({ basePath, prev, next }) {
 }
 
 import { useLanguage } from '../language.jsx'
-import { arabicReport, titles } from '../content/healthArabic.js'
 import { incidentPath } from './ContextIncident.jsx'
 
 export default function ModulePage({ sectionId, basePath: sectionPath, course }) {
@@ -73,17 +72,6 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
 
   const challenge = meta.id === 'k8s-health-challenge'
   const launch = <Link className={styles.launch} to={incidentPath}>{ar ? 'بدء محاكاة الحادثة' : 'Пройти этот инцидент'}</Link>
-  if (ar && challenge) return <article className={styles.page} lang="ar" dir="rtl">
-    <Link to={basePath}>دورة Kubernetes</Link>
-    <h1>تمرين عملي لفحص حالة عنقود Kubernetes</h1>
-    {launch}<TheoryBlock markdown={arabicReport(theory)} />{launch}
-    <section><h2>اختبر فهمك</h2>
-      <WrittenQuestions questions={[{...data.writtenQuestions[0],question:'ما الذي تثبته استجابة خادم API وظهور Ready=True؟',answer:'استجاب خادم API وتعلن العُقدة جاهزيتها. اختبر التطبيق بطلب مباشر، وتحقق من DNS باستعلام من داخل Pod.'}]} storageKey={'written:' + project.id + '/' + meta.id} />
-    </section>
-    <section><h2>التطبيق العملي</h2>
-      <PracticeBlock tasks={data.practice.map((task,i)=>({...task,task:titles[i]+' — دوّن الأمر والنتيجة التي لاحظتها في المختبر.'}))} storageKey={'practice:' + project.id + '/' + meta.id} writeAnswers />
-    </section>
-  </article>
   return (
     <article className={styles.page}>
       <Link to={backPath} className={styles.back}>

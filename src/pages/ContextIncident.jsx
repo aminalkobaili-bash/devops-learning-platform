@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLocaleState } from '../hooks/useLocaleState.js'
 import { Link } from 'react-router'
 import { cases, record, shuffle } from '../content/training.js'
 import { steps, caseTitle, symptom } from '../content/healthArabic.js'
@@ -11,9 +11,9 @@ export const incidentPath = '/training/cases/kubernetes-context'
 const report = '/learn/kubernetes/k8s-health-challenge'
 export default function ContextIncident() {
   const ar = useLanguage().lang === 'ar'
-  const [order] = useState(() => steps.map(() => shuffle([0,1])))
-  const [answers,setAnswers] = useState([])
-  const [index,setIndex] = useState(0)
+  const [order] = useLocaleState('ContextIncident.jsx.order', () => steps.map(() => shuffle([0,1])))
+  const [answers,setAnswers] = useLocaleState('ContextIncident.jsx.answers', [])
+  const [index,setIndex] = useLocaleState('ContextIncident.jsx.index', 0)
   const card = incident.cards[index]
   const answered = answers.length > index
   const mixed = value => ar ? value.split(/([A-Za-z][A-Za-z0-9_=-]*)/g).map((part,i)=>i%2 ? <bdi dir="ltr" key={i}>{part}</bdi> : part) : value

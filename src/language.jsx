@@ -12,7 +12,7 @@ export function LanguageProvider({children}) {
 }
 export function LanguageSwitch() {
   const {lang,setLang} = useLanguage()
-  return <select aria-label="Язык / اللغة" dir="auto" value={lang} onChange={e=>setLang(e.target.value)}>
+  return <select aria-label="Язык / اللغة" dir="auto" value={lang} onChange={e=>{ window.dispatchEvent(new Event("language-changing")); setLang(e.target.value) }}>
     <option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option>
   </select>
 }
