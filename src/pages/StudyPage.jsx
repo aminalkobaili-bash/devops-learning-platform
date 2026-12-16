@@ -18,8 +18,8 @@ export function StudyIndex() {
         <div>
           <h1>Маршрут Junior DevOps</h1>
           <p>От Linux и сетей до доставки и эксплуатации сервиса. В каждом уроке — теория, вопросы и практика.</p>
-          <div className={styles.actions}>
-            <Link className={styles.primary} to="/learn/linux">Начать с Linux <span aria-hidden="true">→</span></Link>
+          <div className={`actionGroup ${styles.actions}`}>
+            <Link className="action primary" to="/learn/linux">Начать с Linux <span aria-hidden="true">→</span></Link>
             <Link to="/study-plan">План на 90 дней</Link>
             <Link to="/roadmap/review-exams">Повторить перед экзаменом</Link>
           </div>
@@ -53,7 +53,7 @@ export function StudyIndex() {
           </ol>
         </section>
       ))}
-      <footer className={styles.next}>
+      <footer className={`actionGroup ${styles.next}`}>
         <Link to="/hr-screening">HR-скрининг</Link>
         <Link to="/interview">Техническое собеседование →</Link>
       </footer>
@@ -104,7 +104,7 @@ export default function StudyPage() {
           </li>
         ))}
       </ol>
-      <footer className={styles.next}>
+      <footer className={`actionGroup ${styles.next}`}>
         {course.project && <Link to={`/p/${course.project[0]}`}>{course.project[1]}</Link>}
         <Link to={next.to}>Дальше — {next.title} →</Link>
       </footer>

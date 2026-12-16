@@ -36,7 +36,7 @@
   align-items: center;
   min-height: 44px;
   padding-inline: 9px;
-  border-radius: 8px;
+  border-radius: 24px;
   color: var(--muted);
   text-decoration: none;
   font-size: .87rem;
@@ -102,4 +102,47 @@
 
 @media (max-width: 360px) {
   .logo { font-size: .82rem; gap: 6px; }
+}
+.menu { display:none; }
+@media(max-width:760px) {
+  .headerInner {
+    grid-template-columns:minmax(0,1fr) auto auto;
+    gap:8px;
+    padding-block:10px;
+  }
+  .logo { font-size:.9rem; gap:6px; }
+  .menu {
+    display:grid;
+    grid-column:3;
+    grid-row:1;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    color:var(--accent-strong);
+    background:var(--bg);
+    cursor:pointer;
+  }
+  .menu span, .menu span::before, .menu span::after {
+    display:block;
+    width:18px;
+    height:2px;
+    border-radius:2px;
+    background:currentColor;
+  }
+  .menu span::before, .menu span::after { content:""; transform:translateY(-6px); }
+  .menu span::after { transform:translateY(4px); }
+  .menu[aria-expanded=true] { color:white; background:var(--accent-strong); }
+  .menu[aria-expanded=true] span { background:transparent; }
+  .menu[aria-expanded=true] span::before { transform:rotate(45deg); }
+  .menu[aria-expanded=true] span::after { transform:translateY(-2px) rotate(-45deg); }
+  .nav { display:none; }
+  .nav[data-open=true] { display:grid; padding-top:8px; border-top:1px solid var(--border); }
+  .nav a { padding-inline:16px; font-weight:600; }
+}
+@media(max-width:385px) {
+  .headerInner { gap:5px; padding-inline:10px; }
+  .logo { font-size:.78rem; }
+  .prompt { width:26px; height:26px; }
 }

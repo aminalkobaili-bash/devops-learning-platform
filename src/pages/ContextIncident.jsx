@@ -25,7 +25,7 @@ export default function ContextIncident() {
       <progress max={steps.length} value={index + Number(answered)} aria-label={text('Прогресс','التقدّم')} />
       <small>{text('Шаг','الخطوة')} {index+1} / {steps.length}</small>
       <h2>{mixed(ar ? steps[index][0] : card.question.split('\n\n').at(-1))}</h2>
-      {order[index].map(i=><button key={i} className={styles.option} disabled={answered} onClick={()=>{
+      {order[index].map(i=><button key={i} className={`choice ${styles.option}`} data-result={answered ? i === 0 ? "correct" : i === answers[index] ? "wrong" : undefined : undefined} disabled={answered} onClick={()=>{
         record(card.uid,i===0)
         setAnswers([...answers,i])
       }}>{mixed(ar ? steps[index][i+1] : card.options[i])}</button>)}
@@ -33,7 +33,7 @@ export default function ContextIncident() {
         <strong>{answers[index]===0 ? text('Верно','إجابة صحيحة') : text('Нужно повторить','تحتاج هذه الخطوة إلى مراجعة')}</strong>
         <p>{mixed(ar ? steps[index][3] : card.explanation)}</p>
         <CodeBlock code={card.command} language="bash" />
-        <button className={styles.primary} onClick={()=>setIndex(index+1)}>{index===6 ? text('Итоги','عرض النتيجة') : text('Следующий шаг','الخطوة التالية')}</button>
+        <button className="action primary" onClick={()=>setIndex(index+1)}>{index===6 ? text('Итоги','عرض النتيجة') : text('Следующий шаг','الخطوة التالية')}</button>
       </div>}
     </section> : <h2>{text('Верно','الإجابات الصحيحة')} {answers.filter(i=>i===0).length} / 7</h2>}
     <Link to={report}>{text('Свериться с отчётом и схемой','مراجعة التقرير والمخطط')}</Link>

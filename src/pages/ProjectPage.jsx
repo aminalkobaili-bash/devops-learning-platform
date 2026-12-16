@@ -50,7 +50,7 @@ function InterviewTopics({ project, path }) {
       <p className={styles.countSummary}><strong>{formatInterviewCounts(sumCounts(project.modules))}</strong>
         <span>Во всём разделе. Вопросы включают открытые ответы и квизы.</span>
       </p>
-      <nav className={styles.topicsNav} aria-label="Темы технического собеседования">
+      <nav className={`actionGroup ${styles.topicsNav}`} aria-label="Темы технического собеседования">
         <Link to={path} aria-current={!selected ? 'page' : undefined}>Все темы</Link>
         {project.topicGroups.map(({ id, title }) => (
           <Link key={id} to={{ pathname: path, search: `?topic=${id}` }}

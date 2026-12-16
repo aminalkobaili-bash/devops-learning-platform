@@ -18,8 +18,8 @@ export function PlanCard() {
       <small>{next ? 'День ' + day + ' · ' + next.mode : 'Маршрут завершён'}</small>
       <h2>{next?.topic ?? 'Все 90 дней пройдены'}</h2>
       <p>{next?.task ?? 'Закрепи материал на пробном собеседовании.'}</p>
-      <div className={styles.links}>
-        <Link className={styles.primary} to={next?.to ?? '/training/session'}>{next ? 'Открыть занятие' : 'К вопросам'} →</Link>
+      <div className={`actionGroup ${styles.links}`}>
+        <Link className="action primary" to={next?.to ?? '/training/session'}>{next ? 'Открыть занятие' : 'К вопросам'} →</Link>
         <Link to="/study-plan">Весь план</Link>
       </div>
     </div>
@@ -58,7 +58,7 @@ function Dashboard({ log }) {
       <div><strong>Начни повторение с темы «{focus.name}»</strong>
         <div>Осталось исправить {focus.errors.length} из {focus.seen} проверенных ответов.</div>
       </div>
-      <Link className={styles.primary} to={'/training/review?topic=' + focus.id}>К ошибкам →</Link>
+      <Link className="action primary" to={'/training/review?topic=' + focus.id}>К ошибкам →</Link>
     </div>}
     <section className={styles.panel}>
       <h2>Прогресс по темам</h2>
@@ -135,8 +135,8 @@ function Round({ round, onClose }) {
     {!card ? <>
       <h2>Верно {counts(score, round.cards.length)}</h2>
       <p>{score === round.cards.length ? 'Все ответы верны.' : 'Ошибки и пропуски доступны для повторения.'}</p>
-      <div className={styles.links}>
-        <button className={styles.primary} onClick={onClose}>К выбору заданий</button>
+      <div className={`actionGroup ${styles.links}`}>
+        <button className="action primary" onClick={onClose}>К выбору заданий</button>
         <Link to="/training/review" onClick={onClose}>Мои ошибки</Link>
         {round.cards[0]?.report && <Link to={'/learn/kubernetes/' + round.cards[0].report}>Свериться с командами и схемой отчёта →</Link>}
         <Link to="/training">Мой прогресс</Link>
@@ -145,34 +145,35 @@ function Round({ round, onClose }) {
       <div className={styles.top}>
         <strong>{round.name} · {counts(index + 1, round.cards.length)}</strong>
         {!!round.seconds && <b role="timer">{remaining} с</b>}
-        <button className={styles.plain} onClick={onClose}>Завершить</button>
+        <button className="action" onClick={onClose}>Завершить</button>
       </div>
       <progress value={index + Number(!!feedback)} max={round.cards.length} aria-label="Ход тренировки" />
       <p>{topics[card.topic]} · {card.incident && round.cards.length === 3 ? ['Диагностика', 'Исправление', 'Проверка результата'][index] : card.title}</p>
       <h2 tabIndex={-1} key={card.uid} ref={el => { if (el && document.activeElement === document.body) el.focus({ preventScroll: true }) }}>{card.question}</h2>
       {card.accepted ? <form onSubmit={e => { e.preventDefault(); grade(card.accepted.includes(draft.trim())) }}>
         <textarea required rows={2} aria-label="Твой ответ" disabled={!!feedback} value={draft} onChange={e => setDraft(e.target.value)} />
-        {!feedback && <button className={styles.primary}>Проверить</button>}
-      </form> : card.options ? card.order.map(i => <button key={i} className={styles.option}
+        {!feedback && <button className="action primary">Проверить</button>}
+      </form> : card.options ? card.order.map(i => <button key={i} className={`choice ${styles.option}`}
+        data-result={feedback ? i === card.correctIndex ? "correct" : i === feedback.choice ? "wrong" : undefined : undefined}
         disabled={!!feedback || expired} onClick={() => grade(i === card.correctIndex, i)}>
-        {feedback && (i === card.correctIndex ? '✓ Верно · ' : i === feedback.choice ? '✕ Твой ответ · ' : '')}{card.options[i]}
+        {feedback && (i === card.correctIndex ? 'Верно · ' : i === feedback.choice ? 'Твой ответ · ' : '')}{card.options[i]}
       </button>) : <>
         <textarea aria-label="Твой ответ" rows={4} value={draft} disabled={revealed || !!feedback}
           placeholder="Ответь вслух или запиши свой вариант…" onChange={e => setDraft(e.target.value)} />
-        {!revealed && !feedback && <button className={styles.primary} onClick={() => setRevealed(true)}>Сравнить с примером</button>}
+        {!revealed && !feedback && <button className="action primary" onClick={() => setRevealed(true)}>Сравнить с примером</button>}
         {(revealed || feedback) && <blockquote>{card.answer}</blockquote>}
-        {revealed && !feedback && <div className={styles.links}>
-          <button className={styles.primary} onClick={() => grade(true)}>Ответил верно</button>
-          <button className={styles.plain} onClick={() => grade(false)}>Нужно повторить</button>
+        {revealed && !feedback && <div className={`actionGroup ${styles.links}`}>
+          <button className="action primary" onClick={() => grade(true)}>Ответил верно</button>
+          <button className="action" onClick={() => grade(false)}>Нужно повторить</button>
         </div>}
       </>}
-      {!feedback && !revealed && <button className={styles.plain} onClick={() => grade(false)}>Пропустить и повторить</button>}
+      {!feedback && !revealed && <button className="action" onClick={() => grade(false)}>Пропустить и повторить</button>}
       {feedback && <div className={styles.feedback} role="status">
         <strong>{feedback.ok ? 'Верно' : (feedback.timeout ? 'Время вышло. ' : '') + 'Добавлено в повторение'}</strong>
         {card.command && <pre style={{overflowX: "auto"}}><code>{card.command}</code></pre>}
         {card.explanation && <p>{card.explanation}</p>}
-        <div className={styles.links}>
-          <button className={styles.primary} onClick={next}>{index + 1 === round.cards.length ? 'Итоги' : card.incident ? 'Следующий шаг' : 'Дальше'} →</button>
+        <div className={`actionGroup ${styles.links}`}>
+          <button className="action primary" onClick={next}>{index + 1 === round.cards.length ? 'Итоги' : card.incident ? 'Следующий шаг' : 'Дальше'} →</button>
           {card.to && <Link target="_blank" rel="noreferrer" to={card.to}>Открыть урок ↗</Link>}
         </div>
       </div>}
@@ -227,12 +228,12 @@ function Trainer({ mode, log, params, setParams, start }) {
           </select></label>
         </>}
       </div>
-      <div className={styles.links}>
-        {!incident && (eligible.length ? <button className={styles.primary}
+      <div className={`actionGroup ${styles.links}`}>
+        {!incident && (eligible.length ? <button className="action primary"
           onClick={() => start((review ? shuffle(eligible) : [...new Map(shuffle(eligible).map(c => [c.question, c])).values()]).slice(0, size), seconds, modes[mode] + ' · ' + (selected?.title ?? topics[topic] ?? sources[source] ?? 'Все темы'))}>
           Начать · {Math.min(review ? eligible.length : new Set(eligible.map(c => c.question)).size, size)} из {eligible.length}
         </button> : <span role="status">{review ? 'Нет ошибок в этой выборке.' : 'Здесь нет вопросов. Измени фильтры.'}</span>)}
-        {params.size > 0 && <button className={styles.plain} onClick={() => setParams({})}>Сбросить фильтры</button>}
+        {params.size > 0 && <button className="action" onClick={() => setParams({})}>Сбросить фильтры</button>}
         {review && !eligible.length && <Link to="/training/session">К собеседованию →</Link>}
       </div>
     </section>
@@ -242,13 +243,13 @@ function Trainer({ mode, log, params, setParams, start }) {
         <small>{topics[c.topic]} · Верно {stats.correct} / {c.cards.length}</small>
         <h2>{c.title}</h2>
         <p>{c.symptom}</p>
-        {c.id === 'kubernetes-context' ? <Link className={styles.primary} to="/training/cases/kubernetes-context">Разобрать инцидент →</Link> : <button className={styles.primary} onClick={() => start(c.cards, 0, c.title)}>Разобрать инцидент →</button>}
+        {c.id === 'kubernetes-context' ? <Link className="action primary" to="/training/cases/kubernetes-context">Разобрать инцидент →</Link> : <button className="action primary" onClick={() => start(c.cards, 0, c.title)}>Разобрать инцидент →</button>}
       </section>
     })}</div>}
     {review && eligible.map(c => <div className={styles.row} key={c.uid}>
       <small>{topics[c.topic]} · Ошибок {log[c.uid].misses}</small>
       <span>{c.question}</span>
-      <button className={styles.plain} onClick={() => start([c], seconds, 'Повторение')}>Ответить →</button>
+      <button className="action" onClick={() => start([c], seconds, 'Повторение')}>Ответить →</button>
     </div>)}
   </>
 }
@@ -282,7 +283,7 @@ function TrainingMode({ mode }) {
   }
   return <div className={styles.wrap}>
     <h1>Тренировки</h1>
-    <nav className={styles.tabs} aria-label="Тренировки">
+    <nav className={`actionGroup ${styles.tabs}`} aria-label="Тренировки">
       {Object.entries(modes).map(([id,name]) => <NavLink key={id} end onClick={() => setRound(null)}
         to={id === 'dashboard' ? '/training' : '/training/' + id}>
         {name}{id === 'review' && ' · ' + summarize(allCards, log).errors.length}

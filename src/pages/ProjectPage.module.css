@@ -66,21 +66,6 @@
   margin-top: 4px;
 }
 
-.topicsNav a {
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-}
-
-.topicsNav a:hover,
-.topicsNav a[aria-current='page'] {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-
 .list {
   display: flex;
   flex-direction: column;
@@ -121,6 +106,7 @@ a.row:focus-visible {
 }
 
 .info {
+  overflow-wrap:anywhere;
   flex: 1;
   min-width: 0;
   display: flex;

@@ -29,7 +29,7 @@ function Section({ id, title, children }) {
 
 function ModuleNav({ basePath, prev, next }) {
   return (
-    <nav className={styles.pager}>
+    <nav className={`actionGroup ${styles.pager}`}>
       {prev ? (
         <Link to={`${basePath}/${prev.id}`}>← {prev.title}</Link>
       ) : (
@@ -71,7 +71,7 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
   )
 
   const challenge = meta.id === 'k8s-health-challenge'
-  const launch = <Link className={styles.launch} to={incidentPath}>{ar ? 'بدء محاكاة الحادثة' : 'Пройти этот инцидент'}</Link>
+  const launch = <Link className="action primary launch" to={incidentPath}>{ar ? 'بدء محاكاة الحادثة' : 'Пройти этот инцидент'}</Link>
   return (
     <article className={styles.page}>
       <Link to={backPath} className={styles.back}>
@@ -95,12 +95,13 @@ export default function ModulePage({ sectionId, basePath: sectionPath, course })
                 type="button"
                 onClick={() => document.getElementById(s.id)?.scrollIntoView()}
               >
-                {s.title}
+                <span className={styles.fullLabel}>{s.title}</span>
+                <span className={styles.shortLabel}>{s.id === 'quiz' ? (ar ? 'اختبار' : 'Тест') : s.title}</span>
               </button>
             ))}
           </nav>
         )}
-        {lesson && <nav className={styles.actions} aria-label="Тренировка по уроку">
+        {lesson && <nav className={`actionGroup ${styles.actions}`} aria-label="Тренировка по уроку">
           <Link to={'/training/session?lesson=' + lesson.key}>Собеседование по уроку</Link>
           <Link to={'/training/review?lesson=' + lesson.key}>Мои ошибки</Link>
           <Link to={'/training/cases?topic=' + lesson.topic}>Инцидент по теме</Link>

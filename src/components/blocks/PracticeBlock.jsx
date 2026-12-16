@@ -27,7 +27,7 @@ function PracticeCheck({ check, markSolved, uid }) {
           setFeedback('')
         }} />
       </label>
-      <button type="submit" className={styles.btn}>Проверить</button>
+      <button type="submit" className="primary">Проверить</button>
       <p role="status">{feedback}</p>
     </form>
   )
@@ -62,13 +62,13 @@ function TaskCard({ task, index, solved, onToggleSolved, draft, onDraft, uid }) 
 
       <div className={styles.actions}>
         {task.hint && (
-          <button type="button" className={styles.btnGhost} onClick={() => setShowHint((v) => !v)}>
+          <button type="button" aria-expanded={showHint} onClick={() => setShowHint((v) => !v)}>
             {showHint ? 'Скрыть подсказку' : 'Подсказка'}
           </button>
         )}
         <button
           type="button"
-          className={styles.btn}
+          className="primary"
           aria-expanded={showSolution}
           onClick={() => setShowSolution((v) => !v)}
         >

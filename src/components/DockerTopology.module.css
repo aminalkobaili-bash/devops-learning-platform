@@ -40,22 +40,4 @@
   gap: .5rem;
   margin-top: .75rem;
 }
-
-.controls button {
-  padding: .4rem .7rem;
-  border: 1px solid #abc2d7;
-  border-radius: .45rem;
-  background: #fff;
-  color: #17314d;
-  font: inherit;
-  cursor: pointer;
-}
-
-.controls button:hover {
-  background: #e5f0fa;
-}
-
-.controls button:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-}
+.controls button { flex:1 1 auto; }

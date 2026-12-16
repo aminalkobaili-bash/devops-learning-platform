@@ -41,7 +41,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  gap: 10px;
 }
 
 .shortcuts a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -58,21 +58,6 @@
 .result span { color: var(--muted); font-size: .92rem; }
 .result strong { font-size: 1.1rem; }
 .result:hover, .result:focus-visible { background: var(--accent-soft); }
-
-.primary {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  color: var(--surface);
-  background: var(--accent-strong);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.primary:hover { background: var(--accent); }
 
 .catalogHeader {
   display: flex;
@@ -147,4 +132,8 @@ a.card:hover {
   background: var(--accent-soft);
   font-family: var(--font-mono);
   font-size: 0.72rem;
+}
+@media(max-width:640px) {
+  .shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .shortcuts a:first-child { grid-column:1/-1; }
 }

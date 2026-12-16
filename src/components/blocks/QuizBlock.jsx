@@ -7,13 +7,6 @@ import { record } from '../../content/training.js'
 function Question({ q, index, picked, onPick }) {
   const answered = picked !== undefined
 
-  function optionClass(i) {
-    if (!answered) return styles.option
-    if (i === q.correctIndex) return `${styles.option} ${styles.correct}`
-    if (i === picked) return `${styles.option} ${styles.wrong}`
-    return `${styles.option} ${styles.dim}`
-  }
-
   return (
     <fieldset className={styles.question}>
       <legend className={styles.legend}>
@@ -25,7 +18,8 @@ function Question({ q, index, picked, onPick }) {
           <button
             key={i}
             type="button"
-            className={optionClass(i)}
+            className={`choice ${styles.option}`}
+            data-result={answered ? i === q.correctIndex ? "correct" : i === picked ? "wrong" : undefined : undefined}
             disabled={answered}
             onClick={() => onPick(i)}
           >
@@ -87,7 +81,7 @@ export default function QuizBlock({ questions, storageKey }) {
           <span>
             {score === questions.length ? 'Тема закрыта 🎉' : 'Перечитай теорию по ошибкам и попробуй снова.'}
           </span>
-          <button type="button" className={styles.retry} onClick={() => setAnswers({})}>
+          <button type="button" className="primary" onClick={() => setAnswers({})}>
             Пройти заново
           </button>
         </div>

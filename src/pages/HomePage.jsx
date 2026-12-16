@@ -47,8 +47,8 @@ export default function HomePage() {
         <input id="lesson-search" className={styles.search} type="search"
           placeholder="kubectl, git rebase, DNS…" value={query}
           onChange={({ target }) => setParams(target.value ? { q: target.value } : {}, { replace: true })} />
-        <div className={styles.shortcuts}>
-          <Link to="/roadmap" className={styles.primary}>Маршрут Junior DevOps <span aria-hidden="true">→</span></Link>
+        <div className={`actionGroup ${styles.shortcuts}`}>
+          <Link to="/roadmap" className="action primary">Маршрут Junior DevOps <span aria-hidden="true">→</span></Link>
           <Link to="/learn/kubernetes">Kubernetes</Link>
           <Link to="/study-plan">План на 90 дней</Link>
         </div>
