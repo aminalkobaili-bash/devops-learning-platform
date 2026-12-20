@@ -1,3 +1,21 @@
+## Куда делся ответ сайта?
+
+Вернись к demo. Начни с одного вопроса. Есть ли у Service готовый получатель? Запусти в контексте lab.
+
+~~~bash
+kubectl get endpointslice -l kubernetes.io/service-name=demo -o yaml
+~~~
+
+**EndpointSlice** хранит адреса получателей. `-l` выбирает записи по метке, ключ kubernetes.io/service-name связывает их с именем demo. `-o yaml` даёт подробный вывод. Найди addresses, conditions.ready и ports. Для нашего Nginx ожидай IP Pod, true и 80.
+
+Если адреса нет, сравни Selector из `kubectl describe service demo` с метками `kubectl get pods --show-labels`. Если адрес есть, но ready равен false, изучи события через `kubectl describe pod ИМЯ`. Проверка готовности (readinessProbe) сообщает, можно ли направлять приложению новые запросы. Если адрес готов, проверь порт назначения и логи.
+
+**Самопроверка.** Что изменится, если Service ищет app=shop, а на Pod написано app=demo? Дальше проверим здоровье всего узла.
+
+<!-- deeper -->
+
+Следующие упражнения используют второй стенд web из дополнительного раздела про Service. Сначала создай его, если хочешь повторять команды. `-A` ищет во всех пространствах, `--field-selector metadata.name=web` отбирает по полю имени, `-o wide` добавляет столбцы, `--tail=30` ограничивает журнал. У wget параметр `-T 5` задаёт тайм-аут в секундах. Команда delete удаляет указанные объекты. Применяй её только при завершении работы со своим стендом web. В командах без -n указывай `-n k8s-lab` для этого стенда. Значения в угловых скобках заменяй своими. Обратная косая черта в конце строки переносит команду в Bash. В PowerShell собери строку без неё.
+
 **Сначала локализуй сбой.** Если у Service нет адресов, сравни namespace и метки. Если адрес есть, проверь готовность. Если адрес готов, переходи к порту, процессу и сети.
 
 ## За минуту проверь путь запроса
@@ -23,7 +41,7 @@ flowchart TD
   C -->|Да| E[targetPort, адрес привязки и сеть]
 ```
 
-## 1. Нет подходящих адресов
+## Нет подходящих адресов
 
 Сравни `Selector` из describe с метками Pod. Для `app=web,tier=frontend` нужны **обе** пары в том же namespace. Лишние метки не мешают. Если команда с фильтром пуста, убери фильтр и проверь написание.
 
@@ -31,7 +49,7 @@ flowchart TD
 
 У Service без селектора адреса нужно организовать отдельно. У headless Service (`clusterIP: None`) с селектором EndpointSlice создаются, хотя общего виртуального IP нет.
 
-## 2. Адрес есть, но ready равен false
+## Адрес есть, но ready равен false
 
 Фрагмент вывода для приложения с проверкой готовности:
 
@@ -51,7 +69,7 @@ kubectl describe pods -n k8s-lab -l app=web
 kubectl logs -n k8s-lab -l app=web --tail=30
 ```
 
-## 3. Адрес готов, но запрос не проходит
+## Адрес готов, но запрос не проходит
 
 Сравни `targetPort` с портом процесса. Из клиентского Pod сравни запросы к IP Pod на 8080 и к `web:80`. Если первый работает, проверь DNS, Service и правила сети. Если оба не проходят, проверь привязку к loopback и NetworkPolicy.
 
@@ -72,7 +90,7 @@ kubectl delete service/web deployment/web -n k8s-lab
 [EndpointSlice и готовность](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Диагностика Service](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
 
 
-## 15. Проверка совпадения селектора Service и меток Pod
+## Проверка совпадения селектора Service и меток Pod
 
 ```mermaid
 graph LR
@@ -94,7 +112,7 @@ kubectl get endpointslice -l kubernetes.io/service-name=web
 
 ---
 
-## 16. Почему у Service нет конечных точек при совпадении меток
+## Почему у Service нет конечных точек при совпадении меток
 
 ```mermaid
 graph LR
@@ -125,7 +143,7 @@ kubectl get endpointslice -l kubernetes.io/service-name=web
 
 ---
 
-## 17. Проверка одного namespace для Service и Pod
+## Проверка одного namespace для Service и Pod
 
 ```mermaid
 graph LR
@@ -148,7 +166,7 @@ kubectl get endpoints web -n <namespace>
 
 ---
 
-## 18. Пустой список конечных точек
+## Пустой список конечных точек
 
 Service сейчас не направляет трафик ни на один Pod. Часто причина — нет готовых Pod под селектор.
 
@@ -163,7 +181,7 @@ kubectl describe pod <имя-pod> -n <namespace>
 
 ---
 
-## 19. Исправление несоответствия селектора и меток
+## Исправление несоответствия селектора и меток
 
 ```mermaid
 graph LR
@@ -197,7 +215,7 @@ kubectl get endpoints <имя-service> -n <namespace>
 
 ---
 
-## 20. Почему селектор Service не находит Pod
+## Почему селектор Service не находит Pod
 
 ```mermaid
 graph LR
@@ -220,7 +238,7 @@ kubectl get endpoints <имя-service> -n <namespace>
 
 ---
 
-## 21. Как Service связан с Pod через селектор
+## Как Service связан с Pod через селектор
 
 ```mermaid
 graph LR
@@ -249,7 +267,7 @@ kubectl get endpoints <имя> -n <namespace>
 
 ---
 
-## 22. EndpointSlice vs Endpoints
+## EndpointSlice vs Endpoints
 
 ```mermaid
 graph LR
@@ -279,7 +297,7 @@ Endpoints доступен для совместимости, но для про
 
 ---
 
-## 23. Как Kubernetes выбирает Pod для EndpointSlice
+## Как Kubernetes выбирает Pod для EndpointSlice
 
 ```mermaid
 graph LR
@@ -305,7 +323,7 @@ kubectl get endpointslice -n <namespace> \
 
 ---
 
-## 24. Как Ready влияет на маршрутизацию
+## Как Ready влияет на маршрутизацию
 
 ```mermaid
 graph LR

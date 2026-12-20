@@ -1,4 +1,10 @@
-## 25. Поиск конечных точек кластера
+## Когда проблема шире одного приложения
+
+Если перестали отвечать сразу несколько сервисов, проверь узел. Начни с `kubectl get nodes -o wide`. Флаг `-o` выбирает формат, wide добавляет сведения об IP, системе и среде запуска. Из первого столбца возьми имя узла для `kubectl describe node ИМЯ`. В Conditions найди Ready и признаки нехватки ресурсов.
+
+В примерах ниже labex-v135 — имя узла автора. Подставляй своё. `cluster-info` показывает адреса компонентов кластера, а `-A` у get расширяет поиск на все namespace. Команды get pods, get deployments и get services задают разные типы объектов. Читай вывод по одному типу за раз. Следующий практикум покажет, почему иногда причина находится в настройках клиента.
+
+## Поиск конечных точек кластера
 
 ```bash
 kubectl cluster-info
@@ -18,7 +24,7 @@ CoreDNS is running at https://...
 
 ---
 
-## 26. Расширенный список узлов
+## Расширенный список узлов
 
 ```bash
 kubectl get nodes -o wide
@@ -38,7 +44,7 @@ labex-v135   Ready    control-plane   ...   v1.35.5   192.168.49.2   ...   Debia
 
 ---
 
-## 27. Подробное описание узла
+## Подробное описание узла
 
 Формат: `kubectl describe <resource-type> <name>`.
 
@@ -78,7 +84,7 @@ Ready                True     ...   KubeletReady
 
 ---
 
-## 28. Взаимосвязи объектов
+## Взаимосвязи объектов
 
 ```mermaid
 graph LR
@@ -103,7 +109,7 @@ graph LR
 
 ---
 
-## 29. Просмотр Pod во всех пространствах имён
+## Просмотр Pod во всех пространствах имён
 
 Без `-n` `kubectl get pods` ищет Pod только в текущем namespace. `-A` = `--all-namespaces`.
 
@@ -122,7 +128,7 @@ kubectl get pods -A
 
 ---
 
-## 30. Просмотр Deployment
+## Просмотр Deployment
 
 ```bash
 kubectl get deployments -A
@@ -145,7 +151,7 @@ Pod `coredns-...` поддерживается Deployment `coredns`.
 
 ---
 
-## 31. Просмотр Service
+## Просмотр Service
 
 ```bash
 kubectl get services -A
@@ -171,7 +177,7 @@ ingress-nginx   ingress-nginx-controller   NodePort    ...           <none>     
 
 ---
 
-## 32. Сводное представление
+## Сводное представление
 
 ```bash
 kubectl get all -A

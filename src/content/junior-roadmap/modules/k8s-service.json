@@ -4,8 +4,8 @@
   "writtenQuestions": [
     {
       "id": "written-0",
-      "question": "Почему localhost работает, а IP Pod нет?",
-      "answer": "Сервер может слушать только loopback. Проверь адрес привязки и фактический порт."
+      "question": "Почему localhost в другом Pod не ведёт к Nginx?",
+      "answer": "У другого Pod своя сеть. Для обращения к сайту используй demo:8080."
     },
     {
       "id": "written-1",
@@ -16,10 +16,10 @@
   "practice": [
     {
       "id": "task-0",
-      "task": "Приложение переехало на 9090. Клиент всё ещё обращается к web:80. Какое поле Service изменить?",
+      "task": "Nginx теперь слушает 9090. Клиент продолжает обращаться к demo:8080. Какое поле Service изменить?",
       "hint": "Поменяй порт назначения.",
-      "solution": "# В service.yaml задай targetPort: 9090\nkubectl apply -n k8s-lab -f service.yaml",
-      "language": "bash",
+      "solution": "targetPort: 9090",
+      "language": "yaml",
       "check": {
         "prompt": "Название поля с учётом регистра",
         "accepted": [
@@ -29,9 +29,9 @@
     },
     {
       "id": "task-1",
-      "task": "Проверь ответ из другого Pod и назови признак успеха.",
-      "hint": "Запроси /hostname по имени Service.",
-      "solution": "kubectl run client -n k8s-lab --image=busybox:1.36 --restart=Never --rm -i -- wget -qO- http://web:80/hostname\n# Ответ содержит имя Pod web-…",
+      "task": "Сравни условие выбора Service demo с метками Pod.",
+      "hint": "Найди Selector и LABELS.",
+      "solution": "kubectl describe service demo\nkubectl get pods --show-labels",
       "language": "bash"
     }
   ],
@@ -49,11 +49,11 @@
     },
     {
       "id": "quiz-1",
-      "question": "Что вводит клиент в том же namespace?",
+      "question": "По какому имени и порту клиент в том же namespace обратится к Service demo?",
       "options": [
-        "web:8080",
+        "demo:80",
         "localhost:80",
-        "web:80"
+        "demo:8080"
       ],
       "correctIndex": 2,
       "explanation": "Клиент использует port, а приложение слушает targetPort."

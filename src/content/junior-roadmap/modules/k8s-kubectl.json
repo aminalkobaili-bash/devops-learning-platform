@@ -29,9 +29,9 @@
     },
     {
       "id": "task-1",
-      "task": "Посмотри узлы labex-v135, сохранив текущий контекст. Проверь выбор до и после запроса.",
+      "task": "Посмотри узлы lab, сохранив текущий контекст. Проверь выбор до и после запроса.",
       "hint": "Передай контекст только одной команде.",
-      "solution": "kubectl config current-context\nkubectl --context labex-v135 get nodes\nkubectl config current-context",
+      "solution": "kubectl config current-context\nkubectl --context lab get nodes\nkubectl config current-context",
       "language": "bash"
     }
   ],

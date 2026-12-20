@@ -93,6 +93,19 @@ function ExternalLink({ href, children }) {
 const components = { pre: Pre, a: ExternalLink }
 
 export default function TheoryBlock({ markdown }) {
+  const marker = '<!-- deeper -->'
+  const boundary = markdown.indexOf(marker)
+  if (boundary >= 0) {
+    return (
+      <>
+        <TheoryBlock markdown={markdown.slice(0, boundary)} />
+        <details>
+          <summary style={{ cursor: 'pointer', paddingBlock: '1rem' }}>Дополнительно · примеры и подробный разбор</summary>
+          <TheoryBlock markdown={markdown.slice(boundary + marker.length)} />
+        </details>
+      </>
+    )
+  }
   if (!markdown.trim()) {
     return <p className={styles.empty}>Теория ещё не написана.</p>
   }

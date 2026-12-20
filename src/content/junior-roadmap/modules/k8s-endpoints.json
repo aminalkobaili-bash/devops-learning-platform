@@ -40,8 +40,15 @@
   ],
   "practice": [
     {
+      "id": "demo",
+      "task": "Узнай, какие порты и адреса видит Service demo. Объясни значение ready.",
+      "hint": "Укажи имя Service в фильтре меток.",
+      "solution": "kubectl get endpointslice -l kubernetes.io/service-name=demo -o yaml",
+      "language": "bash"
+    },
+    {
       "id": "task-0",
-      "task": "У Service selector app=web,tier=frontend. У Pod метки app=web,tier=api. Проверь полное условие.",
+      "task": "Дополнительно · стенд web. У Service selector app=web,tier=frontend. У Pod метки app=web,tier=api. Проверь полное условие.",
       "hint": "Запятая объединяет требования по И.",
       "solution": "kubectl get pods -n k8s-lab -l 'app=web,tier=frontend'\n# Указанный Pod не пройдёт фильтр.",
       "language": "bash",
@@ -54,7 +61,7 @@
     },
     {
       "id": "task-1",
-      "task": "У web есть адрес с ready: false. Найди причину и выбери следующую проверку после исправления.",
+      "task": "Дополнительно · стенд web. У web есть адрес с ready: false. Найди причину и выбери следующую проверку после исправления.",
       "hint": "Посмотри события Pod, затем условие готовности и ответ клиенту.",
       "solution": "kubectl describe pods -n k8s-lab -l app=web\nkubectl get endpointslice -n k8s-lab -l kubernetes.io/service-name=web -o yaml\n# Повтори запрос из client к http://web/hostname",
       "language": "bash"

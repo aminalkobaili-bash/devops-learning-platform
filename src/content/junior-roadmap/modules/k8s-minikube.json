@@ -12,7 +12,7 @@
     {
       "id": "lab",
       "task": "Закрой терминал с туннелем. Как отличить потерю доступа от падения приложения?",
-      "solution": "Сравни Ready, логи и адреса EndpointSlice до и после. Повторно открой туннель и проверь HTTP. На некоторых драйверах адрес доступен напрямую.",
+      "solution": "Проверь kubectl get pods и kubectl logs deployment/demo --tail=5. Повторно открой адрес через Minikube. При прямом доступе туннель может не требоваться.",
       "language": "text"
     }
   ],
@@ -27,6 +27,17 @@
       ],
       "correctIndex": 1,
       "explanation": "Service существует отдельно и выбирает подходящие Pod по меткам."
+    },
+    {
+      "id": "profile",
+      "question": "В записи minikube start -p lab --memory=4096 что означает lab?",
+      "options": [
+        "Имя профиля",
+        "Объём памяти",
+        "Номер порта"
+      ],
+      "correctIndex": 0,
+      "explanation": "-p сокращает --profile. Имя идёт сразу после флага."
     }
   ]
 }
