@@ -1,0 +1,32 @@
+{
+  "id": "k8s-quick",
+  "theoryFile": "k8s-quick.md",
+  "writtenQuestions": [
+    {
+      "id": "role",
+      "question": "Кто выбирает узел, а кто запускает контейнер?",
+      "answer": "Узел выбирает kube-scheduler. Kubelet поручает запуск среде выполнения контейнеров."
+    }
+  ],
+  "practice": [
+    {
+      "id": "recall",
+      "task": "По памяти нарисуй три копии сайта. Покажи, кто создаст замену удалённому Pod и куда обращается клиент.",
+      "solution": "Deployment → ReplicaSet → три Pod. ReplicaSet создаёт замену. Клиент → Service → готовый Pod.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "replica",
+      "question": "У приложения было три Pod, один удалили. Кто поддерживает число копий?",
+      "options": [
+        "Service",
+        "ReplicaSet",
+        "Планировщик"
+      ],
+      "correctIndex": 1,
+      "explanation": "ReplicaSet замечает нехватку копии и создаёт новый Pod."
+    }
+  ]
+}

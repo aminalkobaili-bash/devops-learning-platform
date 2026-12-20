@@ -6,6 +6,7 @@ import NotFound from './NotFound.jsx'
 import styles from './StudyPage.module.css'
 
 const kubernetesChapters = {
+  "k8s-quick": "Коротко о главном",
   "k8s-overview": "Как устроен Kubernetes",
   "k8s-kubectl": "Связь с кластером и запуск приложения",
   "k8s-network": "Сеть и доступ к приложению",
