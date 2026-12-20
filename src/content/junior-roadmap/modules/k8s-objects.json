@@ -1,0 +1,32 @@
+{
+  "id": "k8s-objects",
+  "theoryFile": "k8s-objects.md",
+  "writtenQuestions": [
+    {
+      "id": "explain",
+      "question": "Что останется неизменным при замене одного Pod?",
+      "answer": "В типичном случае останутся Deployment, требуемое число копий и Service. У нового Pod будут другой идентификатор и, возможно, другой IP."
+    }
+  ],
+  "practice": [
+    {
+      "id": "transfer",
+      "task": "Поиск имеет две готовые копии, а сайт перестал находить их через Service. Назови проверку, которая не требует пересоздания приложения.",
+      "solution": "Сравнить пространство имён и селектор Service с метками Pod. Проверить, есть ли у Service готовые адреса.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "reason",
+      "question": "Где пользователь задаёт желаемое число копий Deployment?",
+      "options": [
+        "spec",
+        "status",
+        "metadata.name"
+      ],
+      "correctIndex": 0,
+      "explanation": "Поле spec описывает цель. Поле status заполняют компоненты кластера."
+    }
+  ]
+}

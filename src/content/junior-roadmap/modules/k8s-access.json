@@ -1,0 +1,32 @@
+{
+  "id": "k8s-access",
+  "theoryFile": "k8s-access.md",
+  "writtenQuestions": [
+    {
+      "id": "explain",
+      "question": "Чем Role отличается от RoleBinding?",
+      "answer": "Role описывает разрешения. RoleBinding указывает, кому они предоставлены в данном пространстве."
+    }
+  ],
+  "practice": [
+    {
+      "id": "transfer",
+      "task": "Поддержке нужны список Pod и их логи только в library. Какие права стоит проверить?",
+      "solution": "list для pods и get для pods/log в library. Для инструментов, которые сначала читают Pod, может требоваться get pods. Чтение Secret для этой задачи не нужно.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "reason",
+      "question": "Что проверить при Forbidden от API на чтение лога?",
+      "options": [
+        "Лимит CPU",
+        "Право get для pods/log",
+        "HTTP-путь сайта"
+      ],
+      "correctIndex": 1,
+      "explanation": "Журнал — отдельный подресурс API."
+    }
+  ]
+}

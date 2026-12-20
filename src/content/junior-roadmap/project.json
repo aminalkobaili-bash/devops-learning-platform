@@ -670,55 +670,26 @@
       "topics": ["Nano", "Vim", "vimtutor"],
       "order": 59
     },
-    {
-      "id": "k8s-kubectl",
-      "title": "Первое подключение к кластеру",
-      "topics": [
-        "kubectl",
-        "kubeconfig",
-        "узлы"
-      ],
-      "level": "beginner",
-      "order": 60
-    },
-    {
-      "id": "k8s-control",
-      "title": "Как Kubernetes запускает Pod",
-      "topics": [
-        "kube-system",
-        "control plane",
-        "метки"
-      ],
-      "level": "beginner",
-      "order": 61
-    },
-    {
-      "id": "k8s-service",
-      "title": "Как Service находит сайт",
-      "topics": [
-        "Pod",
-        "ClusterIP",
-        "port и targetPort"
-      ],
-      "level": "beginner",
-      "order": 62
-    },
-    {
-      "id": "k8s-endpoints",
-      "title": "Pod запущен, но Service не отвечает",
-      "topics": [
-        "EndpointSlice",
-        "selector",
-        "readinessProbe"
-      ],
-      "level": "intermediate",
-      "order": 63
-    },
-    {"id": "k8s-inspection", "title": "Обзор кластера через kubectl", "topics": ["cluster-info", "Conditions", "get all"], "level": "intermediate", "order": 64},
-    {"id": "k8s-health-challenge", "title": "Практикум · Проверка состояния Kubernetes", "topics": ["LabEx", "kubeconfig", "Ready", "Conditions"], "level": "intermediate", "order": 65},
-    {"id":"k8s-minikube","title":"Как открыть сайт из Minikube в браузере","topics":["Minikube","Dashboard"],"level":"beginner","order":66},
-    {"id":"k8s-config","title":"От команды к YAML, ConfigMap и Secret","topics":["ConfigMap","Secret"],"level":"intermediate","order":67},
-    {"id":"k8s-release","title":"Postman и сравнение обновлений","topics":["Postman","RollingUpdate"],"level":"intermediate","order":68},
-    {"id":"k8s-images","title":"От Maven до образа в Minikube","topics":["JAR","imageID","ImagePullBackOff"],"level":"intermediate","order":69}
+    {"id":"k8s-overview","title":"Что такое Kubernetes и зачем он нужен","topics":["Контейнеры","Оркестрация","Состояние"],"level":"beginner","order":60},
+    {"id":"k8s-architecture","title":"Кластер изнутри. Плоскость управления и узлы","topics":["Кластер","Control plane","Node"],"level":"beginner","order":61},
+    {"id":"k8s-objects","title":"Как Kubernetes описывает приложение","topics":["Объекты API","Deployment","ReplicaSet","Service"],"level":"beginner","order":62},
+    {"id":"k8s-kubectl","title":"Первое подключение к кластеру","topics":["kubectl","kubeconfig","узлы"],"level":"beginner","order":63},
+    {"id":"k8s-control","title":"Как Kubernetes запускает Pod","topics":["kube-system","control plane","метки"],"level":"beginner","order":64},
+    {"id":"k8s-network","title":"Как запрос доходит до приложения","topics":["IP","DNS","Порт","TCP"],"level":"beginner","order":65},
+    {"id":"k8s-service","title":"Как Service находит сайт","topics":["Pod","ClusterIP","port и targetPort"],"level":"beginner","order":66},
+    {"id":"k8s-minikube","title":"Как открыть сайт из Minikube в браузере","topics":["Minikube","Dashboard"],"level":"beginner","order":67},
+    {"id":"k8s-config","title":"От команды к YAML, ConfigMap и Secret","topics":["ConfigMap","Secret"],"level":"intermediate","order":68},
+    {"id":"k8s-images","title":"От Maven до образа в Minikube","topics":["JAR","imageID","ImagePullBackOff"],"level":"intermediate","order":69},
+    {"id":"k8s-workloads","title":"Как выбрать способ запуска приложения","topics":["Deployment","StatefulSet","DaemonSet","Job"],"level":"intermediate","order":70},
+    {"id":"k8s-storage","title":"Где живут данные после замены Pod","topics":["Тома","PVC","PV","StorageClass"],"level":"intermediate","order":71},
+    {"id":"k8s-resources","title":"Как выбирается узел и почему Pod ждёт","topics":["CPU","Память","requests","limits"],"level":"intermediate","order":72},
+    {"id":"k8s-probes","title":"Когда приложение готово принимать запросы","topics":["startupProbe","readinessProbe","livenessProbe"],"level":"intermediate","order":73},
+    {"id":"k8s-endpoints","title":"Pod запущен, но Service не отвечает","topics":["EndpointSlice","selector","readinessProbe"],"level":"intermediate","order":74},
+    {"id":"k8s-inspection","title":"Обзор кластера через kubectl","topics":["cluster-info","Conditions","get all"],"level":"intermediate","order":75},
+    {"id":"k8s-health-challenge","title":"Практикум · Проверка состояния Kubernetes","topics":["LabEx","kubeconfig","Ready","Conditions"],"level":"intermediate","order":76},
+    {"id":"k8s-routing","title":"Как трафик попадает в кластер","topics":["NodePort","LoadBalancer","Ingress","Gateway"],"level":"intermediate","order":77},
+    {"id":"k8s-access","title":"Кто имеет право обращаться к API","topics":["ServiceAccount","RBAC","NetworkPolicy"],"level":"intermediate","order":78},
+    {"id":"k8s-release","title":"Postman и сравнение обновлений","topics":["Postman","RollingUpdate"],"level":"intermediate","order":79},
+    {"id":"k8s-scale","title":"Как масштабировать приложение по метрикам","topics":["Реплики","HPA","Загрузка CPU"],"level":"intermediate","order":80}
   ]
 }

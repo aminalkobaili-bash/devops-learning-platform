@@ -1,0 +1,32 @@
+{
+  "id": "k8s-network",
+  "theoryFile": "k8s-network.md",
+  "writtenQuestions": [
+    {
+      "id": "explain",
+      "question": "Что проверять первым при ошибке разрешения имени?",
+      "answer": "Имя, namespace клиента и Service, затем работу DNS."
+    }
+  ],
+  "practice": [
+    {
+      "id": "transfer",
+      "task": "Клиент в другом Pod запрашивает localhost:9000. В каких условиях он вообще получит ответ?",
+      "solution": "Если на этом порту слушает программа в его собственной сети. Для поиска в соседнем Pod нужен адрес, ведущий к нему.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "reason",
+      "question": "Service слушает 8080 и направляет на 9000. Какой порт указывает клиент Service?",
+      "options": [
+        "9000",
+        "8080",
+        "Оба одновременно"
+      ],
+      "correctIndex": 1,
+      "explanation": "Клиент видит port, а получатель слушает targetPort."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "k8s-routing",
+  "theoryFile": "k8s-routing.md",
+  "writtenQuestions": [
+    {
+      "id": "explain",
+      "question": "Почему внешнего адреса может не быть при исправном Service?",
+      "answer": "В окружении может отсутствовать реализация внешнего балансировщика или доступ к узлам."
+    }
+  ],
+  "practice": [
+    {
+      "id": "transfer",
+      "task": "Нарисуй путь запроса от внешнего браузера до Pod каталога через HTTPRoute. Где выбирается /catalog?",
+      "solution": "Браузер обращается к адресу Gateway. Реализация применяет HTTPRoute, выбирает Service каталога и доставляет запрос к его получателю. Путь проверяется по правилам HTTPRoute.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "reason",
+      "question": "Кто реализует правила Ingress?",
+      "options": [
+        "Сам файл YAML",
+        "Ingress-контроллер",
+        "ReplicaSet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Контроллер наблюдает за правилами и настраивает обработку трафика."
+    }
+  ]
+}

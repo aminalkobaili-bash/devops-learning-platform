@@ -1,0 +1,32 @@
+{
+  "id": "k8s-workloads",
+  "theoryFile": "k8s-workloads.md",
+  "writtenQuestions": [
+    {
+      "id": "explain",
+      "question": "Почему один Deployment с числом реплик по числу узлов не заменяет DaemonSet?",
+      "answer": "Количество копий не гарантирует по одному экземпляру на каждой машине и не меняется автоматически вслед за числом узлов."
+    }
+  ],
+  "practice": [
+    {
+      "id": "transfer",
+      "task": "Выбери объект для миграции схемы базы, для API и для агента на каждом узле. Объясни критерий успеха.",
+      "solution": "Job должен завершиться, Deployment поддерживает доступные копии API, DaemonSet размещает агента на подходящих узлах.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "reason",
+      "question": "Кто создаёт Job по расписанию?",
+      "options": [
+        "StatefulSet",
+        "CronJob",
+        "DaemonSet"
+      ],
+      "correctIndex": 1,
+      "explanation": "CronJob отвечает за расписание, а Job следит за завершением."
+    }
+  ]
+}

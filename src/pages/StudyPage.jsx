@@ -5,6 +5,15 @@ import ModulePage from './ModulePage.jsx'
 import NotFound from './NotFound.jsx'
 import styles from './StudyPage.module.css'
 
+const kubernetesChapters = {
+  "k8s-overview": "Как устроен Kubernetes",
+  "k8s-kubectl": "Связь с кластером и запуск приложения",
+  "k8s-network": "Сеть и доступ к приложению",
+  "k8s-config": "Описание и хранение данных",
+  "k8s-resources": "Ресурсы, готовность и диагностика",
+  "k8s-routing": "Публикация, доступ и эксплуатация"
+}
+
 const stages = [
   { title: 'Основы', from: 0, to: 4 },
   { title: 'Автоматизация и доставка', from: 4, to: 7 },
@@ -96,6 +105,7 @@ export default function StudyPage() {
       <ol className={styles.lessons}>
         {lessons.map(({ id, title, topics }, index) => (
           <li key={id}>
+            {courseId === 'kubernetes' && kubernetesChapters[id] && <h2 className={styles.chapter}>{kubernetesChapters[id]}</h2>}
             <Link to={`${basePath}/${id}`}>
               <span className={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <div><strong>{title}</strong><span>{topics?.join(' · ')}</span></div>

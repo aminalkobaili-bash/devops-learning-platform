@@ -1,0 +1,32 @@
+{
+  "id": "k8s-probes",
+  "theoryFile": "k8s-probes.md",
+  "writtenQuestions": [
+    {
+      "id": "explain",
+      "question": "Почему Running и READY 0/1 могут появиться вместе?",
+      "answer": "Процесс уже запущен, но контейнер пока не подтвердил готовность."
+    }
+  ],
+  "practice": [
+    {
+      "id": "transfer",
+      "task": "Нарисуй поведение сервера, который запускается минуту, затем обслуживает запросы, а позже зависает.",
+      "solution": "Сначала работает startupProbe. После успешного старта readiness разрешает трафик. При зависании liveness может вызвать перезапуск.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "reason",
+      "question": "Какая проверка сама по себе не вызывает перезапуск?",
+      "options": [
+        "startupProbe",
+        "livenessProbe",
+        "readinessProbe"
+      ],
+      "correctIndex": 2,
+      "explanation": "Она управляет готовностью к трафику."
+    }
+  ]
+}
