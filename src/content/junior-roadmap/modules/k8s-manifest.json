@@ -1,0 +1,67 @@
+{
+  "id": "k8s-manifest",
+  "theoryFile": "k8s-manifest.md",
+  "writtenQuestions": [
+    {
+      "id": "evidence",
+      "question": "Почему восемь строк created и четыре готовых Pod согласуются друг с другом?",
+      "answer": "В манифесте четыре Deployment и четыре Service. У каждого Deployment одна реплика. Контроллеры создают Pod отдельно."
+    },
+    {
+      "id": "ports",
+      "question": "Как связаны 80, 31783 и 46203 в примере Apache?",
+      "answer": "80 — порт Service, 31783 — NodePort, 46203 — локальный порт туннеля этого запуска. Используй адрес, который вернула команда service --url."
+    }
+  ],
+  "practice": [
+    {
+      "id": "before",
+      "task": "В текущем каталоге лежат microservices.yml и tests.json. Как проверить назначение запроса и применить только манифест приложения?",
+      "hint": "Определи контекст и путь до применения. Сравни точку с именем файла.",
+      "solution": "kubectl config current-context\npwd\nls -la\n# Только после проверки контекста и содержимого файла\nkubectl apply -f microservices.yml",
+      "language": "bash"
+    },
+    {
+      "id": "isolate",
+      "task": "Вчерашний URL каталога не открывается. Pod готов, внешний адрес ожидает назначения. Проверь получателей и получи свежий URL, не пересоздавая приложение.",
+      "hint": "В этом примере профиль labe. Проверь, что он выбран и в kubectl.",
+      "solution": "kubectl config current-context\nkubectl describe service catalog\n# Если получатели и порты верны, открой новый туннель\nminikube -p labe service catalog --url",
+      "language": "bash"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "scope",
+      "question": "Что обозначает точка в kubectl apply -f .?",
+      "options": [
+        "Текущий namespace",
+        "Текущий каталог",
+        "Все файлы во всех подкаталогах"
+      ],
+      "correctIndex": 1,
+      "explanation": "-f принимает путь. Обычная точка указывает текущий каталог без рекурсивного обхода."
+    },
+    {
+      "id": "filter",
+      "question": "Что делает grep -i apache после символа |?",
+      "options": [
+        "Запускает Apache",
+        "Выбирает профиль Minikube",
+        "Фильтрует текст без учёта регистра"
+      ],
+      "correctIndex": 2,
+      "explanation": "Оболочка передаёт вывод kubectl программе grep. Объекты кластера не меняются."
+    },
+    {
+      "id": "http",
+      "question": "На странице order появилось No orders. Что доказано?",
+      "options": [
+        "Сервис отдал страницу с пустым списком",
+        "Все операции с заказами работают",
+        "Туннель не запустился"
+      ],
+      "correctIndex": 0,
+      "explanation": "Для проверки создания заказа нужен отдельный запрос и проверка результата."
+    }
+  ]
+}
