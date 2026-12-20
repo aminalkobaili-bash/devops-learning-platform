@@ -3,7 +3,7 @@
   "theoryFile": "k8s-service.md",
   "writtenQuestions": [
     {
-      "id": "written-0",
+      "id": "demo-written-0",
       "question": "Почему localhost в другом Pod не ведёт к Nginx?",
       "answer": "У другого Pod своя сеть. Для обращения к сайту используй demo:8080."
     },
@@ -11,11 +11,16 @@
       "id": "written-1",
       "question": "Зачем Service, если известен IP Pod?",
       "answer": "У нового Pod может быть другой IP. Имя Service остаётся тем же."
+    },
+    {
+      "id": "written-0",
+      "question": "Почему localhost работает, а IP Pod нет?",
+      "answer": "Сервер может слушать только loopback. Проверь адрес привязки и фактический порт."
     }
   ],
   "practice": [
     {
-      "id": "task-0",
+      "id": "demo-task-0",
       "task": "Nginx теперь слушает 9090. Клиент продолжает обращаться к demo:8080. Какое поле Service изменить?",
       "hint": "Поменяй порт назначения.",
       "solution": "targetPort: 9090",
@@ -28,10 +33,30 @@
       }
     },
     {
-      "id": "task-1",
+      "id": "demo-task-1",
       "task": "Сравни условие выбора Service demo с метками Pod.",
       "hint": "Найди Selector и LABELS.",
       "solution": "kubectl describe service demo\nkubectl get pods --show-labels",
+      "language": "bash"
+    },
+    {
+      "id": "task-0",
+      "task": "Стенд web в k8s-lab. Приложение переехало на 9090. Клиент всё ещё обращается к web:80. Какое поле Service изменить?",
+      "hint": "Поменяй порт назначения.",
+      "solution": "# В service.yaml задай targetPort: 9090\nkubectl apply -n k8s-lab -f service.yaml",
+      "language": "bash",
+      "check": {
+        "prompt": "Название поля с учётом регистра",
+        "accepted": [
+          "targetPort"
+        ]
+      }
+    },
+    {
+      "id": "task-1",
+      "task": "Стенд web в k8s-lab. Проверь ответ из другого Pod и назови признак успеха.",
+      "hint": "Запроси /hostname по имени Service.",
+      "solution": "kubectl run client -n k8s-lab --image=busybox:1.36 --restart=Never --rm -i -- wget -qO- http://web:80/hostname\n# Ответ содержит имя Pod web-…",
       "language": "bash"
     }
   ],
@@ -48,12 +73,23 @@
       "explanation": "Контейнеры Pod делят сетевое пространство."
     },
     {
-      "id": "quiz-1",
+      "id": "demo-quiz-1",
       "question": "По какому имени и порту клиент в том же namespace обратится к Service demo?",
       "options": [
         "demo:80",
         "localhost:80",
         "demo:8080"
+      ],
+      "correctIndex": 2,
+      "explanation": "Клиент использует port, а приложение слушает targetPort."
+    },
+    {
+      "id": "quiz-1",
+      "question": "На стенде web порт Service равен 80, targetPort равен 8080. Что вводит клиент в том же namespace?",
+      "options": [
+        "web:8080",
+        "localhost:80",
+        "web:80"
       ],
       "correctIndex": 2,
       "explanation": "Клиент использует port, а приложение слушает targetPort."

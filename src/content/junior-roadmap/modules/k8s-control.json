@@ -8,9 +8,14 @@
       "answer": "kubelet поручит это среде выполнения на выбранном узле."
     },
     {
-      "id": "written-1",
+      "id": "demo-written-1",
       "question": "Зачем нужен ReplicaSet?",
       "answer": "Он поддерживает нужное количество Pod и заменяет исчезнувшие копии."
+    },
+    {
+      "id": "written-1",
+      "question": "Почему scheduler может стартовать до планирования Pod?",
+      "answer": "В лабораторной это статический Pod. Его запускает kubelet из локального манифеста."
     }
   ],
   "practice": [
@@ -19,6 +24,26 @@
       "task": "Найди Pod сайта и назови метку приложения.",
       "hint": "Добавь к списку Pod столбец меток.",
       "solution": "kubectl get pods --show-labels",
+      "language": "bash"
+    },
+    {
+      "id": "task-0",
+      "task": "Найди только API-сервер по метке component.",
+      "hint": "Используй -l в системном namespace.",
+      "solution": "kubectl get pods -n kube-system -l component=kube-apiserver",
+      "language": "bash",
+      "check": {
+        "prompt": "Как называется системный namespace?",
+        "accepted": [
+          "kube-system"
+        ]
+      }
+    },
+    {
+      "id": "task-1",
+      "task": "Выбери одной командой Pod Calico и kube-proxy.",
+      "hint": "У метки k8s-app два допустимых значения.",
+      "solution": "kubectl get pods -n kube-system -l 'k8s-app in (kube-proxy,calico-node)'",
       "language": "bash"
     }
   ],
