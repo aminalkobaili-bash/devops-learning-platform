@@ -1,3 +1,4 @@
+import FlowScene from './FlowScene.jsx'
 import { useEffect, useId, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -24,7 +25,13 @@ function loadMermaid() {
         edgeLabelBackground: '#f7f9fc',
       },
       htmlLabels: false,
-      flowchart: { useMaxWidth: false, curve: 'monotoneX', padding: 14, nodeSpacing: 28, rankSpacing: 42 },
+      flowchart: {
+        useMaxWidth: false,
+        curve: 'monotoneX',
+        padding: 14,
+        nodeSpacing: 28,
+        rankSpacing: 42,
+      },
     })
     return mermaid
   })
@@ -33,34 +40,77 @@ function loadMermaid() {
 
 function MermaidDiagram({ source }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const horizontal = /(?:graph|flowchart)\s+LR\b/.test(source)
+  const lab =
+    source.includes('subgraph CL[') &&
+    source.includes('RS -.-> P1') &&
+    source.includes('CLIENT[')
   const caption = source.match(/^\s*accTitle:\s*(.+)$/m)?.[1] ?? 'Диаграмма'
   const [result, setResult] = useState(null)
 
   useEffect(() => {
     let active = true
     loadMermaid()
-      .then((mermaid) => mermaid.render(`diagram-${id}`, source))
+      .then((mermaid) =>
+        mermaid.render(
+          `diagram-${id}`,
+          horizontal
+            ? '---\nconfig:\n  flowchart:\n    padding: 36\n    nodeSpacing: 22\n    rankSpacing: 55\n    wrappingWidth: 160\n---\n' +
+                source
+            : source,
+        ),
+      )
       .then(({ svg }) => {
         if (!active) return
-        const element = new DOMParser().parseFromString(svg, 'text/html').querySelector('svg')
+        const element = new DOMParser()
+          .parseFromString(svg, 'text/html')
+          .querySelector('svg')
         if (!element) throw new Error('Mermaid did not return an SVG')
         const image = new XMLSerializer().serializeToString(element)
-        setResult(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(image)}`)
+        setResult({
+          markup: image,
+          url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(image)}`,
+        })
       })
       .catch(() => {
         if (active) setResult(false)
       })
-    return () => { active = false }
-  }, [id, source])
+    return () => {
+      active = false
+    }
+  }, [id, source, horizontal])
 
+  const fallback = result && (
+    <div
+      className={styles.diagramViewport}
+      tabIndex={0}
+      role="region"
+      aria-label={caption}
+    >
+      <img src={result.url} alt={caption} />
+    </div>
+  )
   return (
     <figure className={styles.diagram}>
       <figcaption>{caption}</figcaption>
-      {result
-        ? <div className={styles.diagramViewport} tabIndex={0} role="region" aria-label={caption}>
-            <img src={result} alt={caption} />
-          </div>
-        : <p role="status">{result === false ? 'Диаграмму не удалось отобразить.' : 'Загружается диаграмма…'}</p>}
+      {result ? (
+        horizontal ? (
+          <FlowScene
+            source={result.markup}
+            caption={caption}
+            lab={lab}
+            fallback={fallback}
+          />
+        ) : (
+          fallback
+        )
+      ) : (
+        <p role="status">
+          {result === false
+            ? 'Диаграмму не удалось отобразить.'
+            : 'Загружается диаграмма…'}
+        </p>
+      )}
     </figure>
   )
 }

@@ -1,0 +1,77 @@
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-block: 10px;
+  font-size: 0.86rem;
+}
+.tools button {
+  font-size: inherit;
+}
+.tools span {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.field,
+.lab {
+  border-radius: 12px;
+  background: #fff;
+  display: block;
+  width: 100%;
+}
+.field {
+  overflow: auto;
+  cursor: grab;
+  background:
+    radial-gradient(circle, #dce6ed 0.9px, transparent 1px) 0 0/18px 18px,
+    #fcfdff;
+  padding: 12px;
+}
+.field:active {
+  cursor: grabbing;
+}
+.layer {
+  width: max-content;
+  margin: auto;
+}
+.layer :global(g.node:focus-visible) {
+  outline: 2px solid #1369c8;
+  outline-offset: 2px;
+}
+.layer :global(g.node:hover) {
+  filter: brightness(0.91);
+}
+.layer :global(.cluster rect) {
+  fill: #edf4f9aa !important;
+  stroke: #becfdf !important;
+  rx: 15px;
+}
+.layer :global(.edgeLabel text) {
+  fill: #19304a !important;
+}
+.lab {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.status,
+.hint {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 10px;
+}
+.status {
+  min-height: 3em;
+}
+@media (max-width: 540px) {
+  .tools {
+    gap: 5px;
+  }
+  .tools button {
+    padding: 8px 10px;
+  }
+  .tools span {
+    margin-inline-start: 0;
+  }
+}
