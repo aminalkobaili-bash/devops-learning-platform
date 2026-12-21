@@ -2,10 +2,47 @@
 
 Программа может подключиться к серверу и получить database does not exist. Раздели две задачи — запустить процесс PostgreSQL и подготовить нужные базы.
 
+## Зачем второй ConfigMap, если уже есть app-config?
+
+Первый передаёт строку users_db клиенту. От этого база с таким именем не появится. Представь, что тебе выдали адрес квартиры в ещё не построенном доме. Клиент уже знает адрес, но серверу ещё нужно подготовить место для данных.
+
+**SQL-скрипт** — текстовый файл с командами для сервера БД. ConfigMap умеет хранить целый файл как одно значение. При подключении тома kubelet представляет этот ключ контейнеру в виде файла. Запускать SQL будет программа инициализации образа PostgreSQL.
+
+```mermaid
+graph LR
+  accTitle: От одного имени к двум разным действиям
+  A[users_db] --> C[Настройка Session]
+  A --> S[CREATE DATABASE]
+  S --> D[База создана]
+  C --> E[Клиент подключается]
+  D --> E
+  %% booking-flat
+  style A fill:#2563eb,stroke:#2563eb,color:#fff
+  style C fill:#6d28d9,stroke:#6d28d9,color:#fff
+  style S fill:#0e7490,stroke:#0e7490,color:#fff
+  style D fill:#b45309,stroke:#b45309,color:#fff
+  style E fill:#1d4ed8,stroke:#1d4ed8,color:#fff
+```
+
+| Где видим init.sql | Что это означает |
+|---|---|
+| services/database/init.sql | Исходный файл на компьютере |
+| data → init.sql | Имя ключа внутри db-init |
+| subPath | Какой файл из тома выбрать |
+| /docker-entrypoint-initdb.d/init.sql | Где его увидит процесс внутри контейнера |
+
+Если в ConfigMap один ключ и внутри шесть CREATE DATABASE, в колонке DATA появится 1. Kubernetes считает ключи, не команды SQL.
+
 ## Что делает скрипт
+### Шаг 1. Изучить SQL до запуска
+
+Что именно произойдёт с существующими базами?
+
 ```bash
 grep -E '^(DROP|CREATE) DATABASE' services/database/init.sql
 ```
+
+Здесь grep только читает файл. DROP DATABASE означает удаление, даже если рядом написано IF EXISTS. Этот скрипт допустим лишь на новой изолированной базе. Проверь роль после OWNER.
 
 -E даёт выбор DROP или CREATE, ^ ограничивает начало строки. DROP удаляет базу, CREATE создаёт её. Не запускай скрипт вручную на действующем сервере. В этом примере используется только новый учебный том. Проверь имена и OWNER postgres. Если исходный файл содержит пароли, сначала отдели их от SQL.
 
@@ -18,20 +55,70 @@ graph LR
   P --> B[balances_db]
   P --> T[statistics_db]
   P --> M[payments_db]
+  %% booking-flat
+  style P fill:#b45309,stroke:#b45309,color:#fff
+  style U fill:#6d28d9,stroke:#6d28d9,color:#fff
+  style H fill:#0e7490,stroke:#0e7490,color:#fff
+  style R fill:#047857,stroke:#047857,color:#fff
+  style B fill:#b45309,stroke:#b45309,color:#fff
+  style T fill:#2563eb,stroke:#2563eb,color:#fff
+  style M fill:#047857,stroke:#047857,color:#fff
 ```
 
 ## Превращение файла в объект
+
+### Шаг 2. Собрать YAML из файла
+
+Как передать SQL контейнеру, не встраивая его в образ?
 
 ```bash
 kubectl create configmap db-init -n booking \
   --from-file=init.sql=services/database/init.sql \
   --dry-run=client -o yaml > k8s/00-db-init-configmap.yaml
+```
+
+create configmap задаёт тип и имя db-init. В --from-file=init.sql=services/database/init.sql первое init.sql станет ключом, второй путь указывает на диск. --dry-run=client и -o yaml превращают запрос в текст. Перенаправление > перезапишет файл назначения, если он существует.
+
+| Часть | Откуда берётся значение |
+|---|---|
+| db-init | Выбираем имя ConfigMap и сохраняем его для volumes |
+| -n booking | Пространство будущего PostgreSQL |
+| --from-file | Взять байты из локального файла |
+| init.sql перед вторым равенством | Имя будущего ключа |
+| services/database/init.sql | Существующий путь на диске |
+| -o yaml | Вывести документ в формате, который читает apply |
+
+### Шаг 3. Проверить получившийся документ
+
+Что стоит увидеть до обращения к API?
+
+```bash
 cat k8s/00-db-init-configmap.yaml
+```
+
+cat читает локальный файл. Найди metadata.name со значением db-init и data с ключом init.sql. Символ вертикальной черты в YAML сохраняет многострочный текст. Здесь он не является конвейером Bash.
+
+### Шаг 4. Поместить SQL в кластер
+
+Создастся ли users_db после этой команды?
+
+```bash
 kubectl apply -n booking -f k8s/00-db-init-configmap.yaml
+```
+
+apply записывает ConfigMap из файла -f. Для выполнения SQL потребуется запустить PostgreSQL с подключённым файлом. Ответ created пока относится только к ConfigMap.
+
+### Шаг 5. Проверить имя ключа
+
+Почему опечатка на один символ важна?
+
+```bash
 kubectl describe cm db-init -n booking
 ```
 
-create configmap собирает объект с именем db-init. -n задаёт область. Обратный слеш в конце строки продолжает команду Bash. У --from-file слева от второго равенства ключ init.sql, справа путь к файлу. --dry-run=client оставляет объект локальным, -o yaml выбирает формат. Символ > создаёт или перезаписывает файл, поэтому сначала проверь путь. cat показывает результат. Ожидай одну запись с текстом SQL. apply сохраняет её в кластере. describe подтверждает наличие. SQL при этом ещё не выполнялся.
+cm сокращает configmap. Сверь имя init.sql с будущим subPath. При несовпадении контейнер не увидит ожидаемый файл.
+
+**Проверь себя.** В YAML есть весь SQL, но на сервере пока нет таблиц. Какое действие заставит образ PostgreSQL прочитать этот текст?
 
 ```mermaid
 graph LR
@@ -41,6 +128,13 @@ graph LR
   V --> E[Старт PostgreSQL]
   E -->|Пустой каталог| S[Создание баз]
   E -->|Есть данные| K[Обычный запуск]
+  %% booking-flat
+  style F fill:#2563eb,stroke:#2563eb,color:#fff
+  style C fill:#1d4ed8,stroke:#1d4ed8,color:#fff
+  style V fill:#0e7490,stroke:#0e7490,color:#fff
+  style E fill:#b45309,stroke:#b45309,color:#fff
+  style S fill:#b45309,stroke:#b45309,color:#fff
+  style K fill:#047857,stroke:#047857,color:#fff
 ```
 
 ## Не перепутай два тома

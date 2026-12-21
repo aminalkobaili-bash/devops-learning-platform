@@ -2,6 +2,37 @@
 
 Если приложение отказалось стартовать, прочитай первое сообщение о причине. При перезапуске последние строки текущего процесса могут скрыть предыдущую ошибку.
 
+## Где искать причину, когда процесс уже завершился?
+
+Вспомни запуск Session. Сначала Kubernetes должен получить образ и настройки. Затем Java стартует и подключается к базе. Ошибка на каждом шаге оставляет след в своём месте.
+
+```mermaid
+graph LR
+  accTitle: Две точки наблюдения
+  K[kubelet] --> M{Процесс запустился?}
+  M -->|Нет| E[Events в describe]
+  M -->|Да| L[stdout и stderr]
+  L --> C[logs]
+  L --> P[logs --previous]
+  %% booking-flat
+  style K fill:#2563eb,stroke:#2563eb,color:#fff
+  style M fill:#6d28d9,stroke:#6d28d9,color:#fff
+  style E fill:#0e7490,stroke:#0e7490,color:#fff
+  style L fill:#047857,stroke:#047857,color:#fff
+  style C fill:#b45309,stroke:#b45309,color:#fff
+  style P fill:#047857,stroke:#047857,color:#fff
+```
+
+| Пример сообщения | Что оно говорит | Следующая проверка |
+|---|---|---|
+| secret not found | Не получается собрать окружение | Имя и namespace |
+| UnknownHostException | Программа не разрешила имя | POSTGRES_HOST и DNS Service |
+| Connection refused | По выбранному адресу порт отверг соединение | Слушатель, цели и порт |
+| password authentication failed | Сервер ответил отказом | Роль и пароль в инициализированной базе |
+| database does not exist | Сервер не видит требуемой базы | Список баз и POSTGRES_DB |
+
+Первая строка со словом ERROR иногда обобщает проблему. Прочитай цепочку Caused by до ошибки конкретного клиента. Не публикуй полный журнал без просмотра.
+
 ```mermaid
 graph LR
   accTitle: Разделяй причины
@@ -10,15 +41,55 @@ graph LR
   P --> L[Логи]
   L --> B[БД или брокер]
   L --> X[Предыдущий запуск]
+  %% booking-flat
+  style P fill:#2563eb,stroke:#2563eb,color:#fff
+  style E fill:#6d28d9,stroke:#6d28d9,color:#fff
+  style C fill:#1d4ed8,stroke:#1d4ed8,color:#fff
+  style L fill:#047857,stroke:#047857,color:#fff
+  style B fill:#b45309,stroke:#b45309,color:#fff
+  style X fill:#047857,stroke:#047857,color:#fff
 ```
 
 Сначала выполни `kubectl get pods -n booking`. Скопируй имя одного Pod.
+### Шаг 1. Запомнить имя Pod
+
+Как не переписывать длинное имя трижды?
+
 ```bash
 read -rp 'Имя Pod из get pods: ' POD
+```
+
+read ожидает ввод. -r сохраняет обратные косые черты, -p показывает приглашение. После Enter имя доступно в переменной POD текущей оболочки.
+
+### Шаг 2. Проверить выбранный Pod
+
+Не успел ли он смениться?
+
+```bash
 kubectl get pod "$POD" -n booking
+```
+
+Двойные кавычки сохраняют значение одним аргументом. При NotFound снова получи список и выбери актуальное имя.
+
+### Шаг 3. Отделить запуск от ошибки приложения
+
+Запускалась ли Java вообще?
+
+```bash
 kubectl describe pod "$POD" -n booking
+```
+
+В describe найди State, Last State и Events. Если kubelet не нашёл Secret, приложение не успело ничего написать в лог.
+
+### Шаг 4. Прочитать последние строки
+
+Какая ошибка возникла первой?
+
+```bash
 kubectl logs "$POD" -n booking --tail=80
 ```
+
+--tail=80 берёт последние 80 строк вывода процесса. Для длинной трассировки увеличь число. Ищи Caused by и имя зависимости. Если процесс уже заменён, используй --previous.
 
 read записывает введённое имя в переменную POD, -r сохраняет обратные косые черты, -p показывает приглашение. "$POD" подставляет введённое имя. logs читает вывод процесса, --tail=80 ограничивает его последними 80 строками. Для нескольких контейнеров добавь -c и имя контейнера. При перезапуске добавь --previous для предыдущего экземпляра. Для публикации закрой токены и персональные данные.
 
@@ -29,6 +100,21 @@ read записывает введённое имя в переменную POD,
 | CreateContainerConfigError | Имя ConfigMap или Secret, ключ и namespace |
 | CrashLoopBackOff | logs с --previous, параметры подключения |
 | Running, но запрос не проходит | READY, EndpointSlice, targetPort, логи приложения |
+
+## Как увидеть предыдущий запуск
+
+```bash
+kubectl logs "$POD" -n booking --previous --tail=80
+```
+
+| Часть | Роль |
+|---|---|
+| logs | Прочитать вывод контейнера |
+| "$POD" | Имя текущего Pod из переменной Bash |
+| --previous | Выбрать предыдущий экземпляр контейнера внутри того же Pod |
+| --tail=80 | Оставить последние 80 строк |
+
+Если предыдущего запуска нет, Kubernetes сообщит об этом. После удаления всего Pod этот флаг не восстанавливает историю удалённого объекта.
 
 ## Проверка значения Secret в Bash для однострочного пароля
 
@@ -84,6 +170,13 @@ graph LR
   B --> C[Сравнение]
   D --> C
   C --> S[OK или DIFF]
+  %% booking-flat
+  style A fill:#2563eb,stroke:#2563eb,color:#fff
+  style B fill:#6d28d9,stroke:#6d28d9,color:#fff
+  style R fill:#0e7490,stroke:#0e7490,color:#fff
+  style D fill:#047857,stroke:#047857,color:#fff
+  style C fill:#b45309,stroke:#b45309,color:#fff
+  style S fill:#047857,stroke:#047857,color:#fff
 ```
 
 ## Перед следующим шагом
