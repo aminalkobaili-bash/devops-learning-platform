@@ -23,7 +23,6 @@ graph LR
   B --> C[Контейнер в Pod]
   U[Клиент] --> S[Service]
   S --> C
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff
@@ -53,7 +52,6 @@ graph LR
   B --> L[Loyalty]
   B --> Q[RabbitMQ]
   Q --> R[Report]
-  %% booking-flat
   style U fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style S fill:#6d28d9,stroke:#6d28d9,color:#fff
   style G fill:#0e7490,stroke:#0e7490,color:#fff
@@ -207,7 +205,6 @@ graph LR
   W --> D[database на 5432]
   C[POSTGRES_HOST] --> J[Драйвер JDBC]
   J --> D
-  %% booking-flat
   style E fill:#2563eb,stroke:#2563eb,color:#fff
   style W fill:#b45309,stroke:#b45309,color:#fff
   style D fill:#0e7490,stroke:#0e7490,color:#fff

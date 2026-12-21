@@ -24,7 +24,6 @@ graph LR
   E --> B[Очередь уведомлений]
   A --> R[Report]
   B --> N[Уведомления]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style E fill:#6d28d9,stroke:#6d28d9,color:#fff
   style A fill:#b45309,stroke:#b45309,color:#fff
@@ -41,7 +40,6 @@ graph LR
   B[Booking] -->|AMQP 5672| X[booking_exchange]
   X -->|Привязка| Q[booking_queue]
   Q --> R[Report]
-  %% booking-flat
   style B fill:#2563eb,stroke:#2563eb,color:#fff
   style X fill:#b45309,stroke:#b45309,color:#fff
   style Q fill:#0e7490,stroke:#0e7490,color:#fff
@@ -116,7 +114,6 @@ graph LR
   D --> S[Брокер]
   K --> C[Клиент Booking]
   C --> S
-  %% booking-flat
   style K fill:#b45309,stroke:#b45309,color:#fff
   style D fill:#b45309,stroke:#b45309,color:#fff
   style S fill:#0e7490,stroke:#0e7490,color:#fff

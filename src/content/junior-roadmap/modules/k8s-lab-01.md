@@ -21,7 +21,6 @@ graph LR
   K --> B[booking]
   D --> S[database для старого приложения]
   B --> T[database для бронирования]
-  %% booking-flat
   style K fill:#2563eb,stroke:#2563eb,color:#fff
   style D fill:#6d28d9,stroke:#6d28d9,color:#fff
   style B fill:#0e7490,stroke:#0e7490,color:#fff
@@ -39,7 +38,6 @@ graph LR
   C --> A[API сервера]
   C --> U[Учётная запись]
   C --> N[Namespace по умолчанию]
-  %% booking-flat
   style K fill:#2563eb,stroke:#2563eb,color:#fff
   style F fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff
@@ -234,7 +232,6 @@ graph LR
   B --> E[Старые приложения]
   C --> F[Новые приложения]
   D --> G[CoreDNS]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff

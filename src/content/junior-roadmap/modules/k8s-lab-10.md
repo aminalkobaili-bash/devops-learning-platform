@@ -12,7 +12,6 @@ graph LR
   A[Компьютер] -->|35421| T[Туннель Minikube]
   T --> S[Service 8081]
   S -->|targetPort| P[Контейнер 8081]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style T fill:#6d28d9,stroke:#6d28d9,color:#fff
   style S fill:#0e7490,stroke:#0e7490,color:#fff
@@ -30,7 +29,6 @@ graph LR
   T --> S[Session 8081]
   P -->|Запрос отелей| U[Локальный порт B]
   U --> G[Gateway 8087]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style T fill:#6d28d9,stroke:#6d28d9,color:#fff
   style S fill:#0e7490,stroke:#0e7490,color:#fff

@@ -21,7 +21,6 @@ graph LR
   R -->|Да| S[Остановить старый Pod]
   R -->|Нет| W[Старая версия продолжает работать]
   W --> E[Проверить события и пробы]
-  %% booking-flat
   style D fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style P fill:#6d28d9,stroke:#6d28d9,color:#fff
   style R fill:#0e7490,stroke:#0e7490,color:#fff
@@ -73,7 +72,6 @@ graph LR
   B --> C[Нет готовой копии]
   C --> D[Запуск v2]
   D --> E[Готова v2]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#b91c1c,stroke:#b91c1c,color:#fff
   style C fill:#b91c1c,stroke:#b91c1c,color:#fff
@@ -163,7 +161,6 @@ graph LR
   B --> C[Проверка готовности]
   C --> D[Остановка baseline]
   D --> E[Работает v2]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff

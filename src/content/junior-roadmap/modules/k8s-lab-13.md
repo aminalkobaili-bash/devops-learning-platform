@@ -17,7 +17,6 @@ graph LR
   N --> B{Образ обновлён?}
   B -->|Нет| I[Старый образ]
   B -->|Да| V[Кандидат v2]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style M fill:#6d28d9,stroke:#6d28d9,color:#fff
   style O fill:#0e7490,stroke:#0e7490,color:#fff
@@ -45,7 +44,6 @@ graph LR
   J --> I[Образ v2]
   I --> N[Узел Minikube]
   N --> D[Deployment]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style M fill:#6d28d9,stroke:#6d28d9,color:#fff
   style J fill:#0e7490,stroke:#0e7490,color:#fff

@@ -22,7 +22,6 @@ graph LR
   C -->|Да| E[Сохранить состояние]
   D --> F[Проверить готовность]
   F --> G[Цель Service]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff
@@ -77,7 +76,6 @@ graph LR
   R -->|Поддерживает одну копию| P[Pod]
   S[Service] -->|По меткам| P
   P --> C[Контейнер]
-  %% booking-flat
   style D fill:#2563eb,stroke:#2563eb,color:#fff
   style R fill:#6d28d9,stroke:#6d28d9,color:#fff
   style P fill:#0e7490,stroke:#0e7490,color:#fff
@@ -318,7 +316,6 @@ graph LR
   R --> G[Gateway]
   B --> G
   S[Session] --> G
-  %% booking-flat
   style D fill:#b45309,stroke:#b45309,color:#fff
   style H fill:#6d28d9,stroke:#6d28d9,color:#fff
   style L fill:#0e7490,stroke:#0e7490,color:#fff

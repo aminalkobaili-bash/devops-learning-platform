@@ -14,7 +14,6 @@ graph LR
   D --> M[API метрик]
   M --> S[Metrics Server]
   S --> K[kubelet узла]
-  %% booking-flat
   style D fill:#2563eb,stroke:#2563eb,color:#fff
   style A fill:#6d28d9,stroke:#6d28d9,color:#fff
   style P fill:#0e7490,stroke:#0e7490,color:#fff
@@ -48,7 +47,6 @@ graph LR
   A --> T[kubectl top]
   A --> D[Dashboard]
   L[Логи Pod] --> D
-  %% booking-flat
   style K fill:#2563eb,stroke:#2563eb,color:#fff
   style M fill:#6d28d9,stroke:#6d28d9,color:#fff
   style A fill:#0e7490,stroke:#0e7490,color:#fff

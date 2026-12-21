@@ -15,7 +15,6 @@ graph LR
   B[Новый Pod] --> C
   C --> V[PersistentVolume]
   V --> D[Файлы PostgreSQL]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style C fill:#6d28d9,stroke:#6d28d9,color:#fff
   style B fill:#0e7490,stroke:#0e7490,color:#fff
@@ -75,7 +74,6 @@ graph LR
   C[db-init] --> P
   P --> V[PVC pg-data]
   V --> D[Том данных]
-  %% booking-flat
   style A fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style P fill:#0e7490,stroke:#0e7490,color:#fff

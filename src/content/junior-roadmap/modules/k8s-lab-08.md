@@ -13,7 +13,6 @@ graph LR
   T --> S[Service port 8081]
   S -->|targetPort 8081| P[IP Pod]
   P --> J[Java слушает 8081]
-  %% booking-flat
   style A fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style T fill:#6d28d9,stroke:#6d28d9,color:#fff
   style S fill:#0e7490,stroke:#0e7490,color:#fff
@@ -40,7 +39,6 @@ graph LR
   S --> E[EndpointSlice]
   E --> P[Готовый Pod]
   P --> A[Процесс на 8081]
-  %% booking-flat
   style C fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style S fill:#6d28d9,stroke:#6d28d9,color:#fff
   style E fill:#0e7490,stroke:#0e7490,color:#fff
@@ -223,7 +221,6 @@ graph LR
   P[labels Pod] --> M
   M --> E[EndpointSlice]
   R[Readiness] --> E
-  %% booking-flat
   style S fill:#2563eb,stroke:#2563eb,color:#fff
   style M fill:#6d28d9,stroke:#6d28d9,color:#fff
   style P fill:#0e7490,stroke:#0e7490,color:#fff

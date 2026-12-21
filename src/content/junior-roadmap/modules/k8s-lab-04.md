@@ -16,7 +16,6 @@ graph LR
   S --> D[База создана]
   C --> E[Клиент подключается]
   D --> E
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style C fill:#6d28d9,stroke:#6d28d9,color:#fff
   style S fill:#0e7490,stroke:#0e7490,color:#fff
@@ -55,7 +54,6 @@ graph LR
   P --> B[balances_db]
   P --> T[statistics_db]
   P --> M[payments_db]
-  %% booking-flat
   style P fill:#b45309,stroke:#b45309,color:#fff
   style U fill:#6d28d9,stroke:#6d28d9,color:#fff
   style H fill:#0e7490,stroke:#0e7490,color:#fff
@@ -128,7 +126,6 @@ graph LR
   V --> E[Старт PostgreSQL]
   E -->|Пустой каталог| S[Создание баз]
   E -->|Есть данные| K[Обычный запуск]
-  %% booking-flat
   style F fill:#2563eb,stroke:#2563eb,color:#fff
   style C fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style V fill:#0e7490,stroke:#0e7490,color:#fff

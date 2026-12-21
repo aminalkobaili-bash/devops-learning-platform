@@ -40,7 +40,7 @@ function loadMermaid() {
 
 function MermaidDiagram({ source }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const horizontal = !source.includes('%% booking-flat') && /(?:graph|flowchart)\s+LR\b/.test(source)
+  const horizontal = /(?:graph|flowchart)\s+LR\b/.test(source)
   const lab =
     source.includes('subgraph CL[') &&
     source.includes('RS -.-> P1') &&

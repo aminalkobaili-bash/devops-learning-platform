@@ -15,7 +15,6 @@ graph LR
   B --> C[Скрипт сохраняет BEARER]
   C --> D[Заголовок Authorization]
   D --> E[Gateway]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff

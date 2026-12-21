@@ -29,7 +29,6 @@ graph LR
   D[ConfigMap тестовый] --> B
   A --> E[users_db]
   B --> F[users_test]
-  %% booking-flat
   style I fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style A fill:#6d28d9,stroke:#6d28d9,color:#fff
   style B fill:#0e7490,stroke:#0e7490,color:#fff
@@ -52,7 +51,6 @@ graph LR
   A --> S[Secret]
   C --> H[Хосты и порты]
   S --> K[Пароли и ключи]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style A fill:#6d28d9,stroke:#6d28d9,color:#fff
   style D fill:#0e7490,stroke:#0e7490,color:#fff
@@ -147,7 +145,6 @@ graph LR
   E --> J[Spring Boot]
   J --> D[database на 5432]
   D --> U[users_db]
-  %% booking-flat
   style C fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style E fill:#6d28d9,stroke:#6d28d9,color:#fff
   style J fill:#0e7490,stroke:#0e7490,color:#fff
@@ -166,7 +163,6 @@ graph LR
   B -->|ClusterIP| A
   A -->|TCP 5432| C[Service database]
   C --> D[Pod PostgreSQL]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff
@@ -284,7 +280,6 @@ graph LR
   P[Pod в booking] --> R[configMapRef]
   R -->|В том же пространстве| B[app-config в booking]
   R -.->|Ссылка недоступна| D[app-config в default]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style R fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style B fill:#0e7490,stroke:#0e7490,color:#fff
@@ -308,7 +303,6 @@ graph LR
   M --> X[booking_exchange]
   X --> Q[booking_queue]
   Q --> R[Report]
-  %% booking-flat
   style B fill:#2563eb,stroke:#2563eb,color:#fff
   style M fill:#6d28d9,stroke:#6d28d9,color:#fff
   style X fill:#b45309,stroke:#b45309,color:#fff
@@ -330,7 +324,6 @@ graph LR
   E --> G
   F --> G
   G --> H[(PostgreSQL)]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style D fill:#6d28d9,stroke:#6d28d9,color:#fff
   style B fill:#0e7490,stroke:#0e7490,color:#fff
@@ -365,7 +358,6 @@ graph LR
   S --> U[POSTGRES_DB = users_db]
   B[HOTELS_DB] --> H[Hotel]
   H --> D[POSTGRES_DB = hotels_db]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style S fill:#6d28d9,stroke:#6d28d9,color:#fff
   style U fill:#0e7490,stroke:#0e7490,color:#fff
@@ -492,7 +484,6 @@ graph LR
   K --> A[API server]
   A -->|dry-run server| V[Проверка]
   A -->|apply| E[etcd]
-  %% booking-flat
   style Y fill:#2563eb,stroke:#2563eb,color:#fff
   style K fill:#6d28d9,stroke:#6d28d9,color:#fff
   style L fill:#0e7490,stroke:#0e7490,color:#fff

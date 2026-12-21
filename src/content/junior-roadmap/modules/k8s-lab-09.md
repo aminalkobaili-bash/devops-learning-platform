@@ -14,7 +14,6 @@ graph LR
   M -->|Да| L[stdout и stderr]
   L --> C[logs]
   L --> P[logs --previous]
-  %% booking-flat
   style K fill:#2563eb,stroke:#2563eb,color:#fff
   style M fill:#6d28d9,stroke:#6d28d9,color:#fff
   style E fill:#0e7490,stroke:#0e7490,color:#fff
@@ -41,7 +40,6 @@ graph LR
   P --> L[Логи]
   L --> B[БД или брокер]
   L --> X[Предыдущий запуск]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style E fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#1d4ed8,stroke:#1d4ed8,color:#fff
@@ -170,7 +168,6 @@ graph LR
   B --> C[Сравнение]
   D --> C
   C --> S[OK или DIFF]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style R fill:#0e7490,stroke:#0e7490,color:#fff

@@ -15,7 +15,6 @@ graph LR
   K --> D[PostgreSQL при инициализации]
   K --> S[Session при подключении]
   S -->|Вход| D
-  %% booking-flat
   style A fill:#b91c1c,stroke:#b91c1c,color:#fff
   style K fill:#6d28d9,stroke:#6d28d9,color:#fff
   style D fill:#b45309,stroke:#b45309,color:#fff
@@ -46,7 +45,6 @@ graph LR
   H --> M{UUID совпадает?}
   M -->|Да| A[Дальнейшая проверка]
   M -->|Нет| X[Отказ в доступе]
-  %% booking-flat
   style G fill:#2563eb,stroke:#2563eb,color:#fff
   style H fill:#6d28d9,stroke:#6d28d9,color:#fff
   style M fill:#0e7490,stroke:#0e7490,color:#fff
@@ -65,7 +63,6 @@ graph LR
   V --> D{Подпись верна?}
   D -->|Да| E[Проверка срока и прав]
   D -->|Нет| X[Отклонить токен]
-  %% booking-flat
   style P fill:#2563eb,stroke:#2563eb,color:#fff
   style T fill:#6d28d9,stroke:#6d28d9,color:#fff
   style K fill:#b91c1c,stroke:#b91c1c,color:#fff
@@ -84,7 +81,6 @@ graph LR
   S[Secret] -->|Логин и пароль| P
   S --> D[PostgreSQL]
   P -->|JDBC| D
-  %% booking-flat
   style C fill:#1d4ed8,stroke:#1d4ed8,color:#fff
   style P fill:#6d28d9,stroke:#6d28d9,color:#fff
   style S fill:#b91c1c,stroke:#b91c1c,color:#fff
@@ -130,7 +126,6 @@ graph LR
   accTitle: Преобразование обратимо
   A[hello] -->|base64| B[aGVsbG8=]
   B -->|decode| C[hello]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#047857,stroke:#047857,color:#fff
@@ -174,7 +169,6 @@ graph LR
   C --> K[API Kubernetes]
   B --> K
   K --> S[Одинаковые байты Secret]
-  %% booking-flat
   style A fill:#2563eb,stroke:#2563eb,color:#fff
   style B fill:#6d28d9,stroke:#6d28d9,color:#fff
   style C fill:#0e7490,stroke:#0e7490,color:#fff
@@ -212,7 +206,6 @@ graph LR
   A --> B[BOOKING_SERVICE_UUID]
   J --> K[privateKey]
   J --> V[publicKey]
-  %% booking-flat
   style S fill:#b91c1c,stroke:#b91c1c,color:#fff
   style D fill:#b45309,stroke:#b45309,color:#fff
   style M fill:#b45309,stroke:#b45309,color:#fff
@@ -481,7 +474,6 @@ graph LR
   K --> R[secretKeyRef]
   R --> E[Окружение контейнера]
   E --> J[Spring Boot]
-  %% booking-flat
   style S fill:#b91c1c,stroke:#b91c1c,color:#fff
   style K fill:#6d28d9,stroke:#6d28d9,color:#fff
   style R fill:#b91c1c,stroke:#b91c1c,color:#fff
