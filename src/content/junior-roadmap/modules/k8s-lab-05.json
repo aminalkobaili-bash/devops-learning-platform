@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-05",
+  "theoryFile": "k8s-lab-05.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Почему Service database может выбирать Pod postgres?",
+      "answer": "Service находит Pod по меткам selector, имена объектов могут различаться."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Найди в YAML три места с app: postgres и объясни роль каждого.",
+      "solution": "Селектор Service выбирает получателей, matchLabels задаёт область контроллера, labels назначает метку будущим Pod.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Почему Service database может выбирать Pod postgres?",
+      "options": [
+        "Service находит Pod по меткам selector, имена объектов могут различаться.",
+        "PostgreSQL автоматически создаёт запись DNS.",
+        "Service отправляет трафик любому Pod на узле."
+      ],
+      "correctIndex": 0,
+      "explanation": "Service находит Pod по меткам selector, имена объектов могут различаться."
+    }
+  ]
+}

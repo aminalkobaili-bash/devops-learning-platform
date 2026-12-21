@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-08",
+  "theoryFile": "k8s-lab-08.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Что проверять при пустом списке целей?",
+      "answer": "Совпадение меток, namespace и готовность Pod."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Сравни database и session-service по имени, selector, IP и порту.",
+      "solution": "Сопоставь app=postgres с адресом на 5432, app=session-service с адресом на 8081. Сверь IP по get pods -o wide.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Что проверять при пустом списке целей?",
+      "options": [
+        "Совпадение меток, namespace и готовность Pod.",
+        "Сначала поменять пароль БД.",
+        "Удалить namespace и создать заново."
+      ],
+      "correctIndex": 0,
+      "explanation": "Совпадение меток, namespace и готовность Pod."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-09",
+  "theoryFile": "k8s-lab-09.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Как получить ошибку уже завершившегося контейнера в том же Pod?",
+      "answer": "Добавить --previous к kubectl logs."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Отличи сбой до запуска от исключения Spring. Выбери команду для каждого случая.",
+      "solution": "До запуска смотри Events через describe pod. После падения Spring открой logs --previous и найди первую причину.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Как получить ошибку уже завершившегося контейнера в том же Pod?",
+      "options": [
+        "Использовать только top nodes.",
+        "Добавить --previous к kubectl logs.",
+        "Получить YAML Service."
+      ],
+      "correctIndex": 1,
+      "explanation": "Добавить --previous к kubectl logs."
+    }
+  ]
+}

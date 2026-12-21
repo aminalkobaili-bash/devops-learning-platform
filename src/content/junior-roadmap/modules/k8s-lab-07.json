@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-07",
+  "theoryFile": "k8s-lab-07.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Почему одного envFrom с app-config мало?",
+      "answer": "Нужны отдельный POSTGRES_DB и ссылки на Secret."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Собери карту замены полей для Hotel. Найди все места, где должен измениться порт.",
+      "solution": "В Hotel замени образ и метки, ключ на HOTELS_DB, тип на ClusterIP. Сверь 8082 в containerPort, tcpSocket, port и targetPort.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Почему одного envFrom с app-config мало?",
+      "options": [
+        "Все переменные автоматически берутся из Docker Hub.",
+        "Kubernetes не поддерживает envFrom.",
+        "Нужны отдельный POSTGRES_DB и ссылки на Secret."
+      ],
+      "correctIndex": 2,
+      "explanation": "Нужны отдельный POSTGRES_DB и ссылки на Secret."
+    }
+  ]
+}

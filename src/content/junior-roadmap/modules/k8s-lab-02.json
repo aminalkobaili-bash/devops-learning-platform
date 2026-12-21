@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-02",
+  "theoryFile": "k8s-lab-02.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Как Hotel получает свою базу?",
+      "answer": "В env переменная POSTGRES_DB ссылается на ключ HOTELS_DB."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Объясни происхождение 24 ключей и предскажи строку JDBC для Hotel.",
+      "solution": "Ожидай jdbc:postgresql://database:5432/hotels_db. Сумма ключей равна 2 + 6 + 4 + 12.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Как Hotel получает свою базу?",
+      "options": [
+        "В env переменная POSTGRES_DB ссылается на ключ HOTELS_DB.",
+        "Все клиенты берут USERS_DB.",
+        "DNS выбирает базу по имени Pod."
+      ],
+      "correctIndex": 0,
+      "explanation": "В env переменная POSTGRES_DB ссылается на ключ HOTELS_DB."
+    }
+  ]
+}

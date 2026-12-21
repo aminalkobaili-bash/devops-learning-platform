@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-00",
+  "theoryFile": "k8s-lab-00.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Почему изменения POSTGRES_HOST может оказаться мало?",
+      "answer": "Скрипт запуска может использовать адрес, зашитый в образ."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Найди имя БД в команде запуска и сравни его с адресом приложения.",
+      "solution": "В образе ищи database:5432, в приложении — POSTGRES_HOST и POSTGRES_PORT. Обе проверки должны привести к Service database на 5432.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Почему изменения POSTGRES_HOST может оказаться мало?",
+      "options": [
+        "DNS всегда берёт адрес из Docker Hub.",
+        "Скрипт запуска может использовать адрес, зашитый в образ.",
+        "ConfigMap меняет содержимое образа."
+      ],
+      "correctIndex": 1,
+      "explanation": "Скрипт запуска может использовать адрес, зашитый в образ."
+    }
+  ]
+}

@@ -692,6 +692,21 @@
     {"id":"k8s-routing","title":"Как трафик попадает в кластер","topics":["NodePort","LoadBalancer","Ingress","Gateway"],"level":"intermediate","order":79},
     {"id":"k8s-access","title":"Кто имеет право обращаться к API","topics":["ServiceAccount","RBAC","NetworkPolicy"],"level":"intermediate","order":80},
     {"id":"k8s-release","title":"Postman и сравнение обновлений","topics":["Postman","RollingUpdate"],"level":"intermediate","order":81},
-    {"id":"k8s-scale","title":"Как масштабировать приложение по метрикам","topics":["Реплики","HPA","Загрузка CPU"],"level":"intermediate","order":82}
+    {"id":"k8s-scale","title":"Как масштабировать приложение по метрикам","topics":["Реплики","HPA","Загрузка CPU"],"level":"intermediate","order":82},
+    {"id":"k8s-lab-00","title":"Практикум 0 · От исходников к карте приложения","topics":["Docker","Spring Boot","Minikube"],"level":"beginner","order":83},
+    {"id":"k8s-lab-01","title":"Практикум 1 · Контекст, ресурсы и Namespace","topics":["kubectl","Namespace"],"level":"beginner","order":84},
+    {"id":"k8s-lab-02","title":"Практикум 2 · ConfigMap от первой строки до проверки","topics":["ConfigMap","YAML","DNS"],"level":"beginner","order":85},
+    {"id":"k8s-lab-03","title":"Практикум 3 · Secret, UUID и ключи JWT","topics":["Secret","Base64","JWT"],"level":"intermediate","order":86},
+    {"id":"k8s-lab-04","title":"Практикум 4 · Один PostgreSQL и шесть баз","topics":["SQL","ConfigMap","Volume"],"level":"intermediate","order":87},
+    {"id":"k8s-lab-05","title":"Практикум 5 · PostgreSQL от PVC до первой проверки","topics":["PostgreSQL","PVC","Service"],"level":"intermediate","order":88},
+    {"id":"k8s-lab-06","title":"Практикум 6 · RabbitMQ от подключения до очереди","topics":["RabbitMQ","AMQP","Readiness"],"level":"intermediate","order":89},
+    {"id":"k8s-lab-07","title":"Практикум 7 · Семь сервисов, один шаблон Deployment","topics":["Deployment","ReplicaSet","Service"],"level":"intermediate","order":90},
+    {"id":"k8s-lab-08","title":"Практикум 8 · От статуса Pod до EndpointSlice","topics":["Endpoints","Labels","Events"],"level":"intermediate","order":91},
+    {"id":"k8s-lab-09","title":"Практикум 9 · Логи, события и сверка Secret","topics":["Logs","Base64","Диагностика"],"level":"intermediate","order":92},
+    {"id":"k8s-lab-10","title":"Практикум 10 · Два туннеля к Session и Gateway","topics":["NodePort","Minikube"],"level":"intermediate","order":93},
+    {"id":"k8s-lab-11","title":"Практикум 11 · Сценарий Postman от входа до баланса","topics":["Postman","HTTP","JWT"],"level":"intermediate","order":94},
+    {"id":"k8s-lab-12","title":"Практикум 12 · Dashboard и проверка метрик","topics":["Dashboard","Metrics Server"],"level":"intermediate","order":95},
+    {"id":"k8s-lab-13","title":"Практикум 13 · От зависимости Maven к образу v2","topics":["Maven","Docker","Minikube"],"level":"intermediate","order":96},
+    {"id":"k8s-lab-14","title":"Практикум 14 · Recreate и RollingUpdate в одинаковых условиях","topics":["Recreate","RollingUpdate","Readiness"],"level":"intermediate","order":97}
   ]
 }

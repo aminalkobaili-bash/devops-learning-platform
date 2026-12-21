@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-13",
+  "theoryFile": "k8s-lab-13.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Почему docker build после изменения pom.xml может оставить старую программу?",
+      "answer": "Dockerfile с COPY берёт уже собранный JAR. Его нужно пересобрать."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Покажи три доказательства изменения версии — diff, дерево зависимостей и тег в Minikube.",
+      "solution": "Проверь добавленную строку git diff, координаты зависимости в dependency:tree и наличие отдельных тегов baseline и v2.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Почему docker build после изменения pom.xml может оставить старую программу?",
+      "options": [
+        "Maven всегда запускается внутри COPY.",
+        "Minikube автоматически читает pom.xml.",
+        "Dockerfile с COPY берёт уже собранный JAR. Его нужно пересобрать."
+      ],
+      "correctIndex": 2,
+      "explanation": "Dockerfile с COPY берёт уже собранный JAR. Его нужно пересобрать."
+    }
+  ]
+}

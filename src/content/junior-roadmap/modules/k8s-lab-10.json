@@ -1,0 +1,32 @@
+{
+  "id": "k8s-lab-10",
+  "theoryFile": "k8s-lab-10.md",
+  "writtenQuestions": [
+    {
+      "id": "defense",
+      "question": "Какой порт указать в клиенте на компьютере?",
+      "answer": "Порт из действующего URL туннеля."
+    }
+  ],
+  "practice": [
+    {
+      "id": "lab",
+      "task": "Подпиши локальный порт, port и targetPort в цепочке Gateway.",
+      "solution": "Порт туннеля выдаёт Minikube, port виден клиенту Service, targetPort указывает на слушатель в Pod.",
+      "language": "text"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "check",
+      "question": "Какой порт указать в клиенте на компьютере?",
+      "options": [
+        "Всегда 8087.",
+        "Всегда 5432.",
+        "Порт из действующего URL туннеля."
+      ],
+      "correctIndex": 2,
+      "explanation": "Порт из действующего URL туннеля."
+    }
+  ]
+}
