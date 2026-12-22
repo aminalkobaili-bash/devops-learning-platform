@@ -1,5 +1,25 @@
 **Этап 8 · Практикум по Kubernetes**
 
+## Сначала теория · Как Service находит работающую копию
+
+Service задаёт постоянный адрес. По его selector Kubernetes находит Pod с нужными метками и поддерживает сведения об адресах в EndpointSlice. Готовность процесса и правильность маршрута — разные свойства.
+
+## В проекте · Разбери один маршрут от Gateway до Hotel
+
+Пользователь открывает список отелей. Gateway должен дойти до hotel-service по порту 8082. Прежде чем искать ошибку в Java, проследи один запрос по объектам Kubernetes.
+
+```bash
+kubectl get svc hotel-service -n booking -o jsonpath='{.spec.selector.app}{" "}{.spec.ports[0].targetPort}{"\n"}'
+kubectl get pods -n booking -l app=hotel-service -o wide
+kubectl get endpointslice -n booking -l kubernetes.io/service-name=hotel-service
+```
+
+Первая строка извлекает значение метки и targetPort первого порта. Во второй -l выбирает Pod по этой метке, а -o wide добавляет IP. В третьей -l выбирает уже другой тип объекта по имени Service.
+
+**Пример чтения.** Если Pod имеет IP 10.244.0.12, ищи этот же адрес в ENDPOINTS и порт 8082 в PORTS. У тебя IP будет свой. Если адресов нет, проверь сначала готовность и метки. Если адрес совпадает, но порт другой, проверь targetPort.
+
+## Разбираем по шагам
+
 Раздели три вопроса. Создался ли объект? Готов ли процесс? Есть ли у Service адрес для пересылки?
 
 ## Как инженер локализует ошибку?
@@ -233,6 +253,15 @@ graph LR
 Допустим, у Service записано app=session, у Pod — app=session-service. Процесс слушает 8081, READY 1/1. Будет ли этот Pod целью Service?
 
 **Разбор.** Нет. Сравнение меток точное. Сначала исправь selector в исходном манифесте Service, затем повтори apply этого файла и проверь EndpointSlice. Пересборка образа не изменит метку в Service.
+
+## Перенеси проверку на второй маршрут
+
+```bash
+kubectl get pods -n booking -l app=postgres -o wide
+kubectl get endpointslice -n booking -l kubernetes.io/service-name=database
+```
+
+Ключевой вопрос для защиты — почему в фильтрах разные имена? postgres обозначает метку Pod, database — сетевое имя. Сверь IP готовой цели и порт 5432. В этапе 9 разберём случай, когда адрес и порт правильные, но приложение отказывает.
 
 ## Перед следующим шагом
 

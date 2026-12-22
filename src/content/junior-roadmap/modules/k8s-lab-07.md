@@ -1,5 +1,26 @@
 **Этап 7 · Практикум по Kubernetes**
 
+## Сначала теория · Как Kubernetes запускает приложение
+
+Deployment описывает желаемую версию и шаблон Pod. ReplicaSet поддерживает количество копий. kubelet на назначенном узле запускает контейнеры. Service выбирает подходящие Pod по меткам. Создание Service само по себе не запускает программу.
+
+## В проекте · Первое соединение Session с PostgreSQL
+
+Пока у нас есть сервер, шесть баз, брокер и два источника настроек. У этих объектов нет причины самостоятельно запустить Java. В Deployment мы впервые соединяем образ, адреса и пароли в описание одного контейнера.
+
+```bash
+kubectl get deployment postgres rabbitmq -n booking
+kubectl get svc database rabbitmq -n booking
+kubectl get cm app-config -n booking
+kubectl get secret app-secret -n booking
+```
+
+Каждый get читает состояние в booking. Для двух Deployment ожидай READY 1/1. В списке Service найди database и rabbitmq. Именно поэтому в первой команде написано postgres, а во второй database. Последние две команды проверяют наличие источников переменных.
+
+**Мысленно заполни три пропуска.** Session ожидает POSTGRES_HOST, POSTGRES_DB и POSTGRES_PASSWORD. Хост приходит из envFrom без переименования, для базы через configMapKeyRef выбираем USERS_DB, для пароля используем secretKeyRef. Найди эти три места в YAML ниже. Сначала добейся входа Session в users_db, затем переноси подход на остальные модули.
+
+## Разбираем по шагам
+
 Начни с Session. Если один сервис не может подключиться к БД, шесть похожих ошибок только усложнят поиск причины.
 
 ## Что именно мы повторим семь раз?
@@ -325,6 +346,16 @@ graph LR
   style G fill:#6d28d9,stroke:#6d28d9,color:#fff
   style S fill:#047857,stroke:#047857,color:#fff
 ```
+
+## Как увидеть, что Deployment действительно ссылается на Secret
+
+```bash
+kubectl get deployment session-service -n booking -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}{" <- "}{.valueFrom.secretKeyRef.name}{"/"}{.valueFrom.secretKeyRef.key}{"\n"}{end}'
+```
+
+containers[0] берёт первый контейнер. range перебирает его переменные. В выводе найди `POSTGRES_PASSWORD <- app-secret/POSTGRES_PASSWORD`. Для POSTGRES_DB справа будет только разделитель, потому что она ссылается на ConfigMap. Значения паролей не выводятся.
+
+Теперь видно, зачем мы создали Secret до Deployment. Если ссылка верна, но вход не проходит, следующая проверка — события и журнал реального Pod.
 
 ## Перед следующим шагом
 
